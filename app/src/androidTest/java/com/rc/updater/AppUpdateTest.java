@@ -27,6 +27,7 @@ import org.junit.Test;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -82,14 +83,19 @@ public class AppUpdateTest {
 	@After public void cleanup() throws Exception {
 		if (original == null) return;
 		Updater.IO.submit(() -> {}).get();
-		Ui.get(() -> {
+		UpdateActivity window = Ui.get(() -> {
 			Updater.source = original;
-			UpdateActivity window = UpdateActivity.visible.get();
-			if (window != null) window.finish();
+			UpdateActivity dialog = UpdateActivity.visible.get();
+			if (dialog != null) dialog.finish();
 			if (UpdateService.current != null) UpdateService.clear(app);
-			return null;
+			return dialog;
 		});
-		if (host != null) Ui.finish(host);
+		if (window != null) Ui.await("update dialog destruction", window::isDestroyed);
+		// On Android 5, removing the whole task after a dialog can strand its parent.
+		if (host != null) {
+			Ui.get(() -> { if (!host.isDestroyed()) host.finish(); return null; });
+			Ui.await("update host destruction", host::isDestroyed);
+		}
 		reset();
 		if (sha256 != null) {
 			File cached = new File(app.getCacheDir(), "app-updates/" + sha256 + ".apk");
@@ -197,8 +203,9 @@ public class AppUpdateTest {
 
 	private void click(int heading, int button) {
 		Ui.await(app.getString(heading), () -> item(heading) != null);
+		UpdateActivity dialog = Ui.get(() -> UpdateActivity.visible.get());
 		click(button);
-		Ui.await("return from update dialog", () -> UpdateActivity.visible.get() == null && host.hasWindowFocus());
+		Ui.await("return from update dialog", () -> dialog.isDestroyed() && host.hasWindowFocus());
 	}
 
 	private void release() throws Exception {
@@ -243,6 +250,36 @@ public class AppUpdateTest {
 		assertEquals(3, calls.size());
 	}
 
+	@Test public void installerRequiresMatchingEditionAndTagEvenForASignedApk() throws Exception {
+		release();
+		File file = File.createTempFile("candidate", ".apk", app.getCacheDir());
+		try {
+			try (FileOutputStream out = new FileOutputStream(file)) {
+				out.write(payload);
+			}
+			ApkInstaller.validate(app, file, candidate("v999.0", "lite"));
+			assertThrows(ApkInstaller.Rejected.class, () -> ApkInstaller.validate(app, file, candidate("v999.0", "all")));
+			assertThrows(ApkInstaller.Rejected.class, () -> ApkInstaller.validate(app, file, candidate("v999.1", "lite")));
+		} finally {
+			assertTrue(file.delete());
+		}
+	}
+
+	private Release.Apk candidate(String tag, String edition) {
+		return new Release.Apk(tag, edition, "universal", NAME, DOWNLOAD, sha256, payload.length);
+	}
+
+	private UpdateService.Job download(int expectedFailure) {
+		click(R.string.up_update);
+		UpdateService.Job job = Ui.get(() -> UpdateService.current);
+		assertNotNull("download job", job);
+		Ui.await("download and APK verification", () -> !job.downloading);
+		assertFalse("download paused", job.paused);
+		assertEquals("download result", expectedFailure == 0 ? "ok" : app.getString(expectedFailure),
+				job.failure == 0 ? "ok" : app.getString(job.failure));
+		return job;
+	}
+
 	@Test public void signedUpgradeDownloadsOnlyAfterConfirmationAndStopsBeforeInstall() throws Exception {
 		release();
 		settings();
@@ -251,10 +288,9 @@ public class AppUpdateTest {
 		assertEquals(Collections.singletonList(API + "/latest"), calls);
 		PackageManager manager = app.getPackageManager();
 		int sessions = manager.getPackageInstaller().getMySessions().size();
-		click(R.string.up_update);
-		Ui.await("verified signed candidate", () -> item(R.string.up_install) != null);
+		UpdateService.Job job = download(0);
+		Ui.await("install action", () -> item(R.string.up_install) != null && item(R.string.up_install).isEnabled());
 		assertEquals(java.util.Arrays.asList(API + "/latest", DOWNLOAD), calls);
-		UpdateService.Job job = Ui.get(() -> UpdateService.current);
 		assertNotNull(job.ready);
 		assertEquals(payload.length, job.ready.length());
 		assertEquals("lite", job.apk.edition);
@@ -271,7 +307,7 @@ public class AppUpdateTest {
 		payload[payload.length / 2] ^= 1;
 		settings();
 		manual();
-		click(R.string.up_update);
+		assertNull(download(R.string.up_corrupt).ready);
 		Ui.await("checksum rejection", () -> item(R.string.up_corrupt) != null);
 		assertNull(Ui.get(() -> item(R.string.up_install)));
 		assertFalse(new File(app.getCacheDir(), "app-updates/" + sha256 + ".apk").exists());

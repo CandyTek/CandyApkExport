@@ -30,7 +30,7 @@ Git Bash 下可使用 `DEVICE=emulator-5554 sh tools/devtest.sh --full`。全量
 
 ## 更新回归
 
-`python tools/devtest.py --device emulator-5554 com.rc.updater.AppUpdateTest` 运行更新专项用例。构建脚本用隔离 ID 和调试密钥生成一个版本名为 `999.0`、版本码递增的 APK，只放进测试运行器的 assets。用例在内存中模拟 GitHub 响应，通过真实更新服务下载测试包，确认摘要、签名、版本和清单校验通过后出现安装按钮，并检查损坏文件无法安装。用例停在安装确认之前，不访问 GitHub，也不修改设备的安装来源设置。
+`python tools/devtest.py --device emulator-5554 com.rc.updater.AppUpdateTest` 运行更新专项用例。构建脚本用隔离 ID 和调试密钥生成一个版本名为 `999.0`、版本码递增的 APK，只放进测试运行器的 assets。用例在内存中模拟 GitHub 响应，通过真实更新服务下载测试包，确认摘要、签名、版本和清单校验通过后出现安装按钮，并检查损坏文件无法安装。独立用例还会用同一份签名有效的 APK 验证版本标签或功能版本不符时会拒绝安装。用例停在安装确认之前，不访问 GitHub，也不修改设备的安装来源设置。
 
 `--r8` 另测精简后的设置项、非导出组件和安装元数据。更新库自己的 JVM 测试覆盖版本比较、渠道、限流、备用清单与断点续传，执行 `bash gradlew :updater:testDebugUnitTest :updater:lintDebug` 可单独复查。
 
