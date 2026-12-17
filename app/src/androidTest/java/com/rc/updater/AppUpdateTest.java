@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.preference.PreferenceFragment;
 import android.preference.SwitchPreference;
 import android.view.View;
@@ -91,10 +93,17 @@ public class AppUpdateTest {
 			return dialog;
 		});
 		if (window != null) Ui.await("update dialog destruction", window::isDestroyed);
-		// On Android 5, removing the whole task after a dialog can strand its parent.
 		if (host != null) {
-			Ui.get(() -> { if (!host.isDestroyed()) host.finish(); return null; });
-			Ui.await("update host destruction", host::isDestroyed);
+			InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+			if (Build.VERSION.SDK_INT == 21) {
+				// Lollipop can defer destruction of the parent of a translucent activity
+				// until another task draws. Ensure the host has actually left the foreground.
+				Ui.get(() -> { host.finishAndRemoveTask(); return null; });
+				Ui.await("update host closed", () -> host.isDestroyed()
+						|| (host.isFinishing() && !host.hasWindowFocus()));
+			} else {
+				Ui.finish(host);
+			}
 		}
 		reset();
 		if (sha256 != null) {
@@ -257,6 +266,10 @@ public class AppUpdateTest {
 			try (FileOutputStream out = new FileOutputStream(file)) {
 				out.write(payload);
 			}
+			PackageManager pm = app.getPackageManager();
+			ApplicationInfo archive = pm.getPackageArchiveInfo(file.getPath(), 0).applicationInfo;
+			archive.flags = 0; // Also exercise the Android 15 fallback on older versions.
+			assertTrue(ApkInstaller.archiveDebuggable(pm, file, archive));
 			ApkInstaller.validate(app, file, candidate("v999.0", "lite"));
 			assertThrows(ApkInstaller.Rejected.class, () -> ApkInstaller.validate(app, file, candidate("v999.0", "all")));
 			assertThrows(ApkInstaller.Rejected.class, () -> ApkInstaller.validate(app, file, candidate("v999.1", "lite")));
