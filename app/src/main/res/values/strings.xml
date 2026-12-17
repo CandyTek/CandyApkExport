@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+	<string name="app_name">APK导出工具</string>
+	<string name="set01">设置</string>
+	<string name="filter_label_number">筛选 (%d)</string>
+
+	<string name="action_search">搜索</string>
+
+	<string name="action_confirm">确定</string>
+	<string name="action_help">帮助</string>
+	<string name="action_ap">热点配置</string>
+	<string name="action_file_info">文件信息</string>
+
+	<string name="activity_detail_package_name">应用包名</string>
+	<string name="activity_detail_version_name">版本名</string>
+	<string name="activity_detail_version_code">版本号</string>
+	<string name="activity_detail_package_size">应用包大小</string>
+	<string name="activity_detail_first_install_time">首次安装时间</string>
+	<string name="activity_detail_last_update_time">上次更新时间</string>
+	<string name="activity_detail_installer_name">安装来源</string>
+	<string name="activity_detail_minimum_api">最低API</string>
+	<string name="activity_detail_target_api">目标API</string>
+	<string name="activity_detail_is_system_app">系统应用</string>
+	<string name="activity_detail_uid" translatable="false">UID</string>
+	<string name="activity_detail_path">路径/Uri</string>
+	<string name="activity_detail_launch_intent">主启动类</string>
+
+	<string name="activity_detail_signature_head">签名信息</string>
+	<string name="activity_detail_signature_issuer">证书发行者</string>
+	<string name="activity_detail_signature_subject">证书所有者</string>
+	<string name="activity_detail_signature_serial">序列号</string>
+	<string name="activity_detail_signature_start">起始时间</string>
+	<string name="activity_detail_signature_end">结束时间</string>
+
+	<string name="activity_detail_hash_md5">MD5</string>
+	<string name="activity_detail_hash_sha1">SHA-1</string>
+	<string name="activity_detail_hash_sha256">SHA-256</string>
+
+	<string name="activity_settings_title">设置</string>
+
+	<string name="dialog_button_confirm">确定</string>
+	<string name="dialog_button_accept"> 接受 </string>
+	<string name="dialog_button_share_this_app">分享本应用</string>
+
+	<string name="share_title">分享</string>
+
+	<string name="activity_detail_permissions">权限</string>
+	<string name="activity_detail_activities">活动组件</string>
+	<string name="activity_detail_receivers">广播接收器</string>
+	<string name="activity_detail_services">服务</string>
+	<string name="activity_detail_providers">内容提供者</string>
+
+	<string name="dialog_filename_apk_att">APK命名规则</string>
+	<string name="dialog_filename_zip_att">压缩包命名规则</string>
+	<string name="dialog_filename_variables">插入变量</string>
+	<string name="dialog_filename_button_appname">应用名称(?N)</string>
+	<string name="dialog_filename_button_packagename">包名(?P)</string>
+	<string name="dialog_filename_button_version">版本(?V)</string>
+	<string name="dialog_filename_button_versioncode">版本号(?C)</string>
+	<string name="dialog_filename_button_year">年(?Y)</string>
+	<string name="dialog_filename_button_month">月(?M)</string>
+	<string name="dialog_filename_button_day_of_month">日(?D)</string>
+	<string name="dialog_filename_button_hour_of_day">时(?H)</string>
+	<string name="dialog_filename_button_minute">分(?I)</string>
+	<string name="dialog_filename_button_second">秒(?S)</string>
+	<string name="dialog_filename_button_sequence_number">序号(?A)</string>
+	<string name="dialog_filename_preview_appname">示例应用</string>
+	<string name="dialog_filename_preview_packagename">com.example</string>
+	<string name="dialog_filename_preview_version">1.0</string>
+	<string name="dialog_filename_preview_versioncode">1</string>
+	<string name="dialog_filename_toast_blank">命名规则不能为空</string>
+	<string name="dialog_filename_warn_no_variables">没有独特变量(应用名，包名，序号)</string>
+
+	<string name="activity_send_title">发送文件</string>
+	<string name="activity_send_by_title">使用APK导出工具发送</string>
+	<string name="dialog_send_title">发送文件</string>
+	<string name="toast_sending_complete">文件发送完成</string>
+	<string name="toast_receive_refuse">对方拒绝了接收文件</string>
+	<string name="toast_receive_interrupt">对方终止了接收文件</string>
+
+	<string name="activity_receive_title">接收文件</string>
+	<string name="dialog_file_receiving_title">接收文件</string>
+	<string name="toast_receiving_complete">文件接收完成，请到安装包界面或导出路径查看</string>
+	<string name="toast_send_canceled">对方取消了发送文件</string>
+
+	<string name="activity_send_file_info_head">发送的文件信息</string>
+	<string name="dialog_receive_error_title">错误信息</string>
+	<string name="dialog_receive_error_message">文件在接收时发生错误，错误信息如下:\n\n</string>
+
+	<string name="activity_send_no_device_att1">没有发现设备</string>
+	<string name="activity_send_no_device_att2"><u>查看帮助？</u></string>
+
+<string name="help_send">
+请对方安装好本软件(相同版本)，并和当前设备处于同一个局域网(相同Wifi&#160;或&#160;开启热点让对方连接)，打开本软件后在左侧边栏选择“接收文件”。
+\n\n如果对方连接的是本设备的热点，可以尝试勾选“热点模式”。
+</string>
+
+<string name="help_receive">
+请对方安装好本软件(相同版本)，并和当前设备处于同一个局域网(相同WiFi&#160;或&#160;开启热点让对方连接)，发送端选择需分享的应用后点击“直接发送”，再选择本设备即可。
+\n\n如果本设备连接的是发送端的热点，可尝试勾选“热点模式”。
+\n\n如果发送端未检测到本设备，试试“重新广播”按钮，若处于同一个Wifi请检查路由是否有“AP隔离”。
+\n\n文件将保存至“导出路径”，重复名称文件将自动重命名保存。
+\n\n软件暂无查看安装包功能(后续添加)，通过其他文件管理器到导出路径查看接收到的文件。
+\n\n传输速度存在木桶效应：网络带宽(100Mbps/1000Mbps,&#160;&#160;2.4GHz/5GHz…)、储存读写速度(UFS/EMMC…)、CPU处理速度、手机心情…
+</string>
+<string name="app_PrivacyPolicy">【隐私政策】\n\n接受后读取已安装应用列表，在本机缓存名称、包名和隐藏名单。拒绝存储权限仍可浏览列表。导出和接收文件需要可写目录，导出的文件在卸载后可能保留。\n\n仅在主动使用市场查询或打开市场网页时向对应站点提供包名。冻结功能调用黑阈。\n\n设备直传会在局域网广播设备名，经对端确认后传输。网页分享通过 HTTP 提供所选安装包或 WebShare 目录。两种方式均未加密，请仅在可信网络使用并在完成后关闭。</string>
+<string name="updateLog" tools:ignore="Typos">
+2.0 RC4（待发布）\n
+直传需要双方升级并确认接收。修复升级保留隐藏名单、批量导出重试、分包安装校验及横屏分享。图标导出重名时保留原文件，文本预览支持页面重建。\n\n
+2.0 RC3 更新日志\n
+【增加】简单浏览文件夹\n
+【增加】网页分享添加下载此页\n
+【修复】自定义名称分享在部分软件失效问题\n
+【修复】关闭二维码分享服务概率失败问题\n
+【修复】重新适配 Android 5.0+\n
+【修复】二维码分享横屏布局问题\n
+【修复】部分 Android TV 上崩溃问题\n\n
+2.0 RC2 更新日志\n
+【增加】自定义分享应用名称\n
+【增加】随机主题模式\n
+【优化】列表连选逻辑\n
+【修复】网页端传输密码登录不可用\n
+【修复】其他ListItem风格颜色异常\n
+【修复】点击直达-复制包名不可用（未）\n
+【修复】端对端传输,端口冲突时闪退\n
+【修复】端对端传输,横竖屏转换时概率闪退\n
+【修复】无图标时,二维码分享闪退\n
+【修复】批量任务时,中止任务后闪退\n
+【修复】提取资源概率闪退\n
+【修复】重名文件命名错误\n\n
+2.0 RC1 更新日志\n
+【增加】更多主题\n
+【更改】启动页为白屏\n\n
+2.0 Beta5 更新日志\n
+【增加】二维码零流量分享安装包\n
+【增加】二维码零流量分享本地文件\n
+【增加】批量系统分享\n
+【增加】活动列表\n
+【增加】可通知媒体更新接收到的文件\n
+【增加】查看 AndroidManifest 文件\n
+【增加】查看包内XML,文本,图片\n
+【增加】提取包内文件\n
+【增加】冻结/解冻(黑阈API)\n
+【增加】更多筛选条件\n
+【增加】全局适配主题\n
+【增加】全局适配夜间模式\n
+【增加】导出任务进度显示\n
+【增加】显示导出具体失败项\n
+【增加】批量复制包名\n
+【增加】部分按钮长按快捷功能\n
+【增加】查看,复制安装包部分参数\n
+【增加】简单查看谷歌套件\n
+【增加】更多主题\n
+【优化】抽屉打开动画,速度\n
+【优化】软件缓存占用\n
+【优化】端对端传输,加快查找设备速度\n
+【更改】重整设置页面\n
+【更改】取消-接受文件弹窗(降低传输失败概率)\n
+【修复】彻底解决图库缓存可见\n
+【修复】首次接收文件时未创文件夹问题\n
+【修复】部分图标包闪退\n
+【修复】切换夜间概率闪退\n
+【修复】设置返回概率闪退\n\n
+2.0 Beta4 更新日志\n
+【增加】更多主题\n\n
+2.0 Beta3 更新日志\n
+【优化】优化启动速度\n
+【增加】文件传输\n
+【增加】批量发送安装包\n
+【增加】导出名称自定义\n
+【增加】筛选功能\n
+【增加】拼音搜索(+双拼)\n
+【增加】图标包显示\n
+【增加】点击直达功能\n
+【增加】夜间模式\n
+【增加】白色主题\n
+【增加】沉浸透明模式\n
+【增加】多种卡片显示\n
+【增加】自定义主界面背景\n
+【更改】美化界面\n
+【更改】Aide转Android Studio\n
+【修复】文件重名覆盖问题\n
+【修复】图像过大oom闪退\n
+【修复】卸载应用没更新列表\n
+【修复】适配 Android 5.0+\n
+【修复】图库里缓存可见\n\n
+2.0 Beta2 更新日志\n
+【增加】图标缓存功能，打开提速\n
+【增加】提取所有应用图标\n
+【优化】列表连选逻辑\n
+【修复】权限申请错误致命BUG\n\n
+2.0 Beta1 更新日志\n
+【增加】全新版本2.0 发布\n
+【增加】多种颜色主题\n
+【增加】隐藏功能\n\n
+1.0.3 更新日志\n
+【增加】批量导出\n
+【增加】自定义字体显示\n\n
+1.0.2 更新日志\n
+【更改】小改动\n\n
+1.0.1 更新日志\n
+【增加】显示应用图标\n
+【修复】一个致命BUG\n\n
+1.0.0 更新日志\n
+【增加】简陋版本发布\n
+</string>
+
+	<string name="snack_bar_clipboard">已复制到剪贴板</string>
+
+	<string name="hint_filename_apk">&#160;导出&#160;APK&#160;命名规则&#160;</string>
+
+	<string name="zip_level_att">压缩包压缩级别</string>
+	<string name="zip_level_default">默认</string>
+	<string name="zip_level_stored">存储</string>
+	<string name="zip_level_low">低</string>
+	<string name="zip_level_normal">普通</string>
+	<string name="zip_level_high">高</string>
+
+	<string name="file_invalid_name">名称包含非法字符</string>
+
+	<string name="word_unknown">未知</string>
+	<string name="word_preview">预览</string>
+	<string name="word_yes">是</string>
+	<string name="word_no">否</string>
+	<string name="word_none">无</string>
+	<string name="word_stop">停止</string>
+	<string name="word_ap_mode">热点模式</string>
+
+	<string name="info_udp_too_long">文件请求数据报过长，请尝试减少要发送的文件数量，然后重试</string>
+	<string name="info_no_files_to_send">没有有效的文件信息</string>
+
+<string name="dialog_help_message">一款导出本机已安装应用的小工具，不支持备份应用数据。\n\n接收到的文件存放在“导出文件夹”。需手机的[储存]权限，可在杂项里重新拉取权限。
+\n\n软件采用 1KB=1024B。在Android 7以后，系统内置的Formatter.formatFileSize计算大小方法采用国际单位制，即 1KB=1000B，与 1024 相比，前者的计量结果高于后者；
+	\n\n端对端文件传输和二维码文件传输，均需要双方处于同一网络 或 一方开启热点让对方连接。
+	\n\n本软件不是反编译工具，XML文件查看仅供参考。\n\n软件有三个分享功能：\n1.端对端传输（功能栏里的直接发送 及 侧栏的接收文件）；
+	\n2.网页端传输（功能栏里的 二维码分享 及 侧栏的 二维码分享）；\n3.调起系统分享。
+	\n\n冻结应用需要黑阈为可用且允许“停止应用”，也需要授予黑阈权限，在软件设置的杂项页面里点击授予黑阈权限。黑阈文档声明该功能需要 Android 版本大于 7。
+	\n\n授予黑阈权限无反应：部分厂家深度定制的 Android 系统砍掉了获取第三方软件特殊权限的弹窗，获取第三方应用特殊权限只能通过 adb shell 等工具进行授权，需要在 adb shell 终端里敲入以下命令： 
+	\n\npm grant com.lrqibazc.apkexport me.piebridge.brevent.permission.BREVENT_DISABLED
+	\n\n
+	
+</string>
+
+	<string name="open_permission_tips">\n软件需要用户允许 [储存] [读取所有应用列表] 权限，不给的话，软件的主要功能将无法使用。\n\n软件不能备份应用的数据，只支持备份 APK 文件。\nʕ•ᴥ•ʔ</string>
+
+	<string name="picture" tools:ignore="ExtraTranslation">图片</string>
+	<string name="start_server">启动服务</string>
+	<string name="genqr_fail">无法生成二维码，点我重试。也可以通过访问%s访问您共享的文件。</string>
+	<string name="server_started">在同一可信网络中扫描二维码或打开 %1$s，输入本机显示的配对码。退出登录或关闭服务后，原下载链接失效。</string>
+	<string name="no_internet">您的设备似乎没有有效的ipv4连接，请连接WiFi或打开WiFi热点后点本段文字重试</string>
+	<string name="dot">.</string>
+	<string name="url">链接</string>
+	<string name="activity_detail_is_debuggable">调试应用</string>
+
+	<string name="bundle_install_action">安装</string>
+	<string name="bundle_install_reading">正在读取安装包…</string>
+	<string name="bundle_install_confirm">此 .apks 文件包含 %1$d 个 APK。将一起安装主包和分包，是否继续？</string>
+	<string name="bundle_install_writing">正在安装…</string>
+	<string name="bundle_install_done">安装完成</string>
+	<string name="bundle_install_failed">安装失败：%1$s</string>
+	<string name="bundle_install_invalid">这个文件里没有可安装的 APK。</string>
+	<string name="share_revoke_hint">重置一次性配对码，注销所有浏览器并使下载链接失效</string>
+	<string name="share_revoked">已撤销网页访问权限</string>
+	<string name="share_code">配对码 %1$s</string>
+	<string name="share_notice">配对码 5 分钟内有效，每次登录后更新。会话有效期 30 分钟。HTTP 传输未加密，仅在可信网络中使用。</string>
+	<plurals name="share_apks">
+		<item quantity="other">仅分享选中的 %1$d 个应用</item>
+	</plurals>
+	<string name="share_folder">仅分享 %1$s</string>
+	<string name="share_stopped">分享已关闭</string>
+	<string name="share_failed">分享服务启动失败</string>
+	<string name="share_folder_failed">无法访问 WebShare 目录，请检查存储权限和导出路径</string>
+	<string name="share_selection_failed">没有可分享的应用，请重新选择</string>
+	<string name="share_running">文件分享服务运行中</string>
+	<string name="share_channel">查看当前分享</string>
+	<string name="share_prepare_failed">未能准备全部安装包，请检查源文件和剩余空间</string>
+	<string name="bundle_install_status_invalid">无法验证安装会话，请重新打开安装包</string>
+	<string name="share_scope_notice">%1$s\n%2$s</string>
+	<string name="media_refresh_confirm">刷新此目录的媒体库？</string>
+	<string name="media_refresh_starting">正在查找媒体文件…</string>
+	<string name="media_refresh_queued">已提交 %1$d 个文件供系统扫描</string>
+	<string name="media_refresh_failed">部分文件无法扫描，请检查目录和存储权限</string>
+</resources>

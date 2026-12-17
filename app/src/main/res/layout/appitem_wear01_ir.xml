@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/itemLinearLayoutShadows1"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	style="@style/PressFeedback"
+	android:orientation="vertical"
+	>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@drawable/appitem_list1_bg"
+		android:orientation="horizontal"
+		android:paddingLeft="14dp"
+		>
+
+		<ImageView
+			android:id="@+id/browseappitemImageView1"
+			android:layout_width="20dp"
+			android:layout_height="match_parent"
+			android:layout_marginRight="6dp"
+			tools:ignore="ContentDescription"
+			tools:src="@drawable/ic_launcher_round"
+			/>
+
+		<TextView
+			android:id="@+id/tvAppLabel"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:ellipsize="none"
+			android:paddingTop="4dp"
+			android:paddingBottom="4dp"
+			android:singleLine="true"
+			android:textColor="?darkModeColor03"
+			android:textSize="10sp"
+			tools:ignore="SmallSp"
+			tools:text="Apk 导出工具"
+			/>
+
+	</LinearLayout>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1px"
+		android:background="#9FBCBCBC"
+		/>
+
+	<TextView
+		android:id="@+id/tvPkgName"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		/>
+
+	<TextView
+		android:id="@+id/tvVersion"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		/>
+
+	<TextView
+		android:id="@+id/tvAppsize"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		/>
+
+	<TextView
+		android:id="@+id/tvApptime"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		/>
+
+</LinearLayout>
+

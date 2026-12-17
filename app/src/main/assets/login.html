@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no"/>
+	<title>文件传输登录</title>
+	<script src="/res/js/jquery.js"></script>
+	<link rel="stylesheet" type="text/css" href="/res/css/waves.min.css">
+	<!-- <link rel="stylesheet" type="text/css" href="/res/css/md.progress.css"> -->
+	<script src="/res/js/waves.min.js"></script>
+	<style>
+		.pwinput1 {
+			display: inline-block;
+			vertical-align: baseline;
+			text-align: center;
+			padding: 0 !important;
+			width: 75%;
+			height: 60px;
+			font-size: 20px;
+			margin-left: 12.5%;
+			color: #666666;
+			background: #f0f0f0;
+			border: none;
+			outline: none;
+			transition: all 0.3s ease-out;
+			-webkit-border-radius: .3em;
+		}
+		.loginbtn {
+			display: inline-block;
+			vertical-align: baseline;
+			background: #0091e6 !important;
+			width: 75%;
+			margin-left: 12.5%;
+			margin-top: 20px;
+			height: 60px;
+			border: none;
+			outline: none;
+			padding: 0 !important;
+			text-align: center;
+			color: #FFF !important;
+			font-size: 20px !important;
+			-webkit-border-radius: .3em;
+			-webkit-transition: 0.5s all;
+			/*font-weight: 600;*/
+		}
+	</style>
+</head>
+<body>
+<div style="visibility:hidden;" id="progress1" class="progress-materializecss">
+	<div class="indeterminate"></div>
+</div>
+<div>
+	<h4 style="width: 100%;text-align: center;">输入分享设备上的 8 位配对码</h4>
+</div>
+<div style="padding:20px;">
+	<div>
+		<label for="pwd"></label><input placeholder="一次性配对码" inputmode="numeric" maxlength="8" autocomplete="one-time-code" class="pwinput1" id="pwd" type="password"/>
+	</div>
+	<div>
+		<button class="loginbtn waves-effect waves-button waves-light" onclick="do_login();">登录</button>
+	</div>
+</div>
+<script>
+	const pd = document.getElementById("progress1");
+
+	function do_login() {
+		const pwd = document.getElementById("pwd").value;
+		if (!/^\d{8}$/.test(pwd)) {
+			alert("请输入 8 位配对码");
+		} else {
+			pd.style.visibility="";
+			$.post("/dologin", {
+				code: pwd
+			}, function (result) {
+				if (result.status === 0) {
+					location.reload();
+				} else {
+					pd.style.visibility="hidden";
+					alert(result.message);
+				}
+			}).fail(function () {
+				pd.style.visibility = "hidden";
+				alert("配对失败，请检查网络连接");
+			});
+		}
+	}
+</script>
+<script type="text/javascript">
+	Waves.displayEffect();
+</script>
+</body>
+</html>

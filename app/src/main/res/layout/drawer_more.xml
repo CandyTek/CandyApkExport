@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="?darkModeColor"
+	tools:background="#888"
+	tools:ignore="TouchTargetSizeCheck"
+	>
+	<!-- tools:context=".ui.main.MainActivity" -->
+	<ScrollView
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:overScrollMode="never"
+		tools:background="?darkModeColor"
+		tools:layout_width="340dp"
+		>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:baselineAligned="false"
+			android:orientation="vertical"
+			android:paddingBottom="64dp"
+			>
+
+			<ImageView
+				android:contentDescription="@null"
+				android:id="@+id/drawerBgImageV01"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:adjustViewBounds="true"
+				android:scaleType="fitXY"
+
+				tools:src="@drawable/bg_drawer3"
+				tools:visibility="gone"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:layout_marginTop="8dp"
+				android:background="@drawable/bg_drawer_item_selected"
+				android:drawableLeft="@drawable/ic_apps_drawer"
+
+				android:paddingLeft="20dp"
+				android:text="@string/ui_apps"
+				/>
+			<!--			sh_item_title02-->
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_backups_box_drawer"
+				android:text="@string/ui_packages"
+				android:visibility="gone"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_send_drawer"
+				android:onClick="receiverFileBtn"
+				android:text="@string/ui_receive_files"
+				tools:layout_height="32dp"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_if_app_actlist2"
+				android:onClick="receiverFileBtn"
+				android:text="@string/ui_all_activities"
+				android:visibility="gone"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_qrcode_iconfont2"
+				android:onClick="openFileSharing"
+				android:text="@string/ui_browser_transfer"
+				android:visibility="visible"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_folder"
+				android:onClick="openFileExplorer"
+				android:text="@string/ui_browse_files"
+				android:visibility="visible"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/linOthers"
+				android:visibility="gone"
+				tools:visibility="visible"
+				android:orientation="vertical"
+				>
+
+				<Button
+					style="@style/DrawerBtn1"
+					android:drawableLeft="@drawable/ic_play1"
+					android:onClick="showGoogleApps"
+					android:text="@string/ui_google_services"
+					tools:layout_height="32dp"
+					/>
+
+				<Button
+					style="@style/DrawerBtn1"
+					android:drawableLeft="@drawable/ic_round_refresh_24"
+					android:onClick="refreshMediaFile"
+					android:text="@string/ui_rescan_export_folder"
+					tools:layout_height="32dp"
+					/>
+
+				<Button
+					style="@style/DrawerBtn1"
+					android:drawableLeft="@drawable/ic_round_refresh_24"
+					android:id="@+id/displayMetrics"
+					android:visibility="gone"
+					android:onClick="showDisplayMetrics"
+					android:text="@string/ui_display_metrics"
+					tools:layout_height="32dp"
+					/>
+
+			</LinearLayout>
+
+			<Button
+				android:id="@+id/leftDrawerBtnMore1"
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_dots_drawer"
+				android:text="@string/ui_other"
+				android:visibility="visible"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="1dp"
+				android:layout_marginTop="7dp"
+				android:layout_marginBottom="7dp"
+				android:background="?dModeColorE0"
+				/>
+
+			<Button
+				android:id="@+id/drawerBtnFastGo"
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_unfold_more_horizontal"
+				android:onClick="mainBtnFastClickGo"
+				android:text="@string/ui_quick_action_alt"
+				android:visibility="gone"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_folder"
+				android:onClick="showExportFolder"
+				android:text="@string/ui_export_folder"
+				tools:layout_height="32dp"
+				/>
+
+			<Button
+				android:id="@+id/leftDrawerBtnRestartApp"
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_round_refresh_24"
+				android:onClick="restartFromDrawer"
+				android:text="@string/ui_refresh"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="1dp"
+				android:layout_marginTop="7dp"
+				android:layout_marginBottom="7dp"
+				android:background="?dModeColorE0"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_darkmode_drawer"
+				android:onClick="toggleDarkMode"
+				android:text="@string/ui_night_mode"
+				tools:layout_height="32dp"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_settings_drawer"
+				android:onClick="openSettings"
+				android:text="@string/ui_settings"
+				tools:layout_height="32dp"
+				/>
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="1dp"
+				android:layout_marginTop="7dp"
+				android:layout_marginBottom="7dp"
+				android:background="?dModeColorE0"
+				/>
+
+			<Button
+				style="@style/DrawerBtn1"
+				android:drawableLeft="@drawable/ic_if_text2"
+
+				android:text="@string/ui_terms_and_privacy"
+				android:visibility="gone"
+				tools:visibility="gone"
+				/>
+			<!--			android:onClick="mLeftDrawerBtnPrivacy1"-->
+			<Button
+				style="@style/DrawerBtn1"
+				android:id="@+id/drawerVersion"
+				android:visibility="visible"
+				tools:layout_height="32dp"
+				tools:visibility="visible"
+				/>
+
+		</LinearLayout>
+
+	</ScrollView>
+
+	<View
+		android:id="@+id/drawerStatusBar"
+		android:layout_width="match_parent"
+		android:layout_height="24dp"
+		android:background="@color/trans_black3a"
+		tools:layout_width="340dp"
+		/>
+
+</RelativeLayout>

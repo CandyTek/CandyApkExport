@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+	<item
+		android:id="@+id/action_help"
+		android:icon="@drawable/ic_baseline_help_outline_24"
+		android:orderInCategory="1"
+		android:showAsAction="always"
+		android:title="@string/action_help"
+		tools:ignore="AlwaysShowAction" />
+	<item
+		android:id="@+id/action_ap"
+		android:icon="@drawable/ic_baseline_wifi_tethering2_24"
+		android:orderInCategory="2"
+		android:showAsAction="always"
+		android:title="@string/action_ap" />
+	<item
+		android:id="@+id/action_copy_url"
+		android:icon="@drawable/ic_baseline_link"
+		android:orderInCategory="4"
+		android:showAsAction="never"
+		android:title="@string/ui_copy_link" />
+	<item
+		android:id="@+id/action_goto_url"
+		android:icon="@drawable/ic_baseline_open_in_new_24"
+		android:orderInCategory="4"
+		android:showAsAction="never"
+		android:title="@string/ui_open_in_browser" />
+</menu>

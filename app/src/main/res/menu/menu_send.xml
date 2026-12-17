@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+	<item
+		android:id="@+id/action_help"
+		android:icon="@drawable/ic_baseline_help_outline_24"
+		android:orderInCategory="1"
+		android:showAsAction="always"
+		android:title="@string/action_help"
+		tools:ignore="AlwaysShowAction" />
+	<item
+		android:id="@+id/action_ap"
+		android:icon="@drawable/ic_baseline_wifi_tethering2_24"
+		android:orderInCategory="2"
+		android:showAsAction="always"
+		android:title="@string/action_ap" />
+	<item
+		android:id="@+id/action_tethering_mode"
+		android:icon="@drawable/ic_baseline_wifi_tethering_24"
+		android:orderInCategory="3"
+		android:showAsAction="never"
+		android:checkable="true"
+		android:checked="false"
+		android:title="@string/word_ap_mode" />
+	<item
+		android:id="@+id/action_files_info"
+		android:icon="@drawable/ic_outline_insert_drive_file_24"
+		android:orderInCategory="4"
+		android:showAsAction="never"
+		android:title="@string/action_file_info" />
+</menu>

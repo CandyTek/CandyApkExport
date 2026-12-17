@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/pref_cards_icons">
+		<PreferenceCategory
+			android:layout="@layout/preference_category_widget2"
+			android:title="@string/pref_app_cards">
+			<Preference
+				android:defaultValue="100001"
+				android:key="ListItem_Style"
+				android:icon="@drawable/ic_outline_style_24"
+				android:layout="@layout/preference_item21"
+				android:title="@string/pref_card_style" />
+			<SwitchPreference
+				android:defaultValue="false"
+				android:key="use_smart_time"
+				android:layout="@layout/preference_item2"
+				android:icon="@drawable/ic_outline_date_range_24"
+				android:summary="@string/pref_relative_example"
+				android:title="@string/pref_relative" />
+			<SwitchPreference
+				android:defaultValue="true"
+				android:key="MainLItemUseInstallTime"
+				android:layout="@layout/preference_item2"
+				android:icon="@drawable/ic_outline_date_range_24"
+				android:summary="@string/pref_updated_hint"
+				android:title="@string/pref_installed" />
+			<SwitchPreference
+				android:defaultValue="false"
+				android:key="UI_Shadow1"
+				android:layout="@layout/preference_item21"
+				android:summary="@string/pref_flat_hint"
+				android:icon="@drawable/ic_shadows_24"
+				android:title="@string/pref_flat" />
+			<com.lrqibazc.apkexport.view.pref.MyEditPreference
+				android:defaultValue=""
+				android:dialogTitle="@string/pref_corner_hint"
+				android:icon="@drawable/ic_outline_rounded_corner_24"
+				android:maxLength="6"
+				android:inputType="numberDecimal"
+				android:key="ListItem_Radius"
+				android:layout="@layout/preference_item21"
+				android:title="@string/pref_corners" />
+		</PreferenceCategory>
+		<PreferenceCategory
+			android:layout="@layout/preference_category_widget"
+			android:title="@string/pref_icons">
+			<Preference
+				android:key="selectIconPkg"
+				android:icon="@drawable/ic_outline_style_24"
+				android:layout="@layout/preference_item2"
+				android:summary="@string/pref_pack_hint"
+				android:title="@string/pref_pack" />
+			<SwitchPreference
+				android:defaultValue="true"
+				android:key="AppIcon_NoUseSys"
+				android:layout="@layout/preference_item2"
+				android:summary="@string/pref_original_hint"
+				android:title="@string/pref_original" />
+			<SwitchPreference
+				android:defaultValue="true"
+				android:key="Main_DispAppIcon"
+				android:layout="@layout/preference_item2"
+				android:summary="@string/pref_memory_hint"
+				android:title="@string/pref_show_icons" />
+			<SwitchPreference
+				android:defaultValue="true"
+				android:key="MainIconDarkDark"
+				android:layout="@layout/preference_item21"
+				android:title="@string/pref_dim" />
+			<SwitchPreference
+				android:defaultValue="false"
+				android:key="FrozenAppIconGray"
+				android:layout="@layout/preference_item21"
+				android:title="@string/pref_gray" />
+
+		</PreferenceCategory>
+
+</PreferenceScreen>

@@ -1,0 +1,1155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+	<!--开屏主题-->
+	<style name="AppThemeMain" parent="@style/WhiteTheme">
+		<item name="android:windowActionBar">false</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:navigationBarColor">@color/white</item>
+<!--		<item name="android:windowBackground">@color/white</item>-->
+<!--		<item name="android:navigationBarColor">@color/white</item>-->
+<!--		<item name="android:navigationBarColor">@color/greystartapp</item>-->
+<!--		<item name="android:windowBackground">@color/greystartapp</item>-->
+<!--		<item name="android:windowTranslucentNavigation">true</item>-->
+<!--		<item name="android:windowLightStatusBar" tools:targetApi="m">false</item>-->
+<!--		<item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>-->
+		<!-- 猜想：如果开屏第一个主题有自定义attr ，后面settheme的没有attr，也不会闪退-->
+<!--		<item name="android:colorAccent">@color/white</item>-->
+	</style>
+
+
+	<style name="mainList" parent="@android:style/Widget.Material.ListView">
+		<item name="android:drawSelectorOnTop">true</item>
+	</style>
+
+
+
+
+
+	<style name="listview_detail_viewpager" parent="@android:style/Widget.Material.ListView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">match_parent</item>
+<!-- 		快速滚动条并不生效，我怀疑是因为父布局 viewpager没有正确处理 布局高度导致的问题 -->
+<!-- 		<item name="android:fastScrollEnabled">true</item> -->
+		<item name="android:overScrollMode">never</item>
+	</style>
+
+	<style name="detail_app_lin_textview_label" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:paddingBottom">5dp</item>
+		<item name="android:textFontWeight" tools:targetApi="p">500</item>
+		<item name="android:textColor">?darkModeTextcl02</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:visibility">visible</item>
+
+	</style>
+	<style name="detail_app_lin_textview_value" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:textSize">12sp</item>
+		<item name="android:visibility">visible</item>
+
+	</style>
+
+	<style name="activity_detail_main_lin2" parent="@style/activity_detail_main_lin1">
+		<item name="android:gravity">start</item>
+		<item name="android:orientation">vertical</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
+	</style>
+
+	<style name="activity_detail_main_lin1" >
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:paddingLeft">16dp</item>
+		<item name="android:paddingRight">16dp</item>
+		<item name="android:clickable">true</item>
+		<item name="android:focusable">true</item>
+		<item name="android:onClick">onLinCopyClick</item>
+		<item name="android:baselineAligned">false</item>
+		<item name="android:gravity">center</item>
+		<item name="android:foreground">@drawable/item_background_borderless_material</item>
+
+	</style>
+	<style name="activity_detail_main_textview_label" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_marginTop">10dp</item>
+		<item name="android:layout_marginBottom">10dp</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:textFontWeight" tools:targetApi="p">500</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textColor">?darkModeTextcl02</item>
+	</style>
+
+	<style name="activity_detail_main_textview_value" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:paddingLeft">8dp</item>
+		<item name="android:gravity">end</item>
+		<item name="android:textSize">12sp</item>
+
+	</style>
+	<!-- 按钮的统一风格 -->
+	<style name="BottomShBtn1" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:layout_height">88dp</item>
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:textAllCaps">false</item>
+
+		<item name="android:gravity">bottom|center</item>
+		<item name="android:paddingTop">9dp</item>
+		<item name="android:paddingBottom">10dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:textSize">11sp</item>
+		<item name="android:background">@drawable/btn_noradius_white</item>
+<!--		<item name="android:background">?android:attr/selectableItemBackground</item>-->
+
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:stateListAnimator">@animator/selector_animator_big</item>
+	</style>
+	<!-- 按钮的统一风格 -->
+	<style name="NavBarRadioBtn1" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+<!--		<item name="android:layout_height">88dp</item>-->
+		<item name="android:layout_height">match_parent</item>
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_weight">1</item>
+
+		<item name="android:button">@null</item>
+		<item name="android:gravity">bottom|center</item>
+		<item name="android:paddingTop">9dp</item>
+		<item name="android:paddingBottom">10dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:textSize">11sp</item>
+<!--		<item name="android:background">@null</item>-->
+		<item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+		<item name="android:theme">@style/RippleGray</item>
+
+<!--		<item name="android:background">@drawable/btn_noradius_white</item>-->
+<!--		<item name="android:background">?android:attr/selectableItemBackground</item>-->
+
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:singleLine">true</item>
+<!--		<item name="android:stateListAnimator">@animator/selector_animator_big</item>-->
+	</style>
+	<!-- 按钮的统一风格 -->
+	<style name="BottomShBtnWearable1" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:layout_height">match_parent</item>
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:textAllCaps">false</item>
+
+		<item name="android:gravity">center</item>
+		<item name="android:paddingTop">0dp</item>
+		<item name="android:paddingBottom">0dp</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:textSize">9sp</item>
+		<item name="android:background">@drawable/btn_noradius_white</item>
+		<item name="android:textColor">?darkModeColor03</item>
+	</style>
+	<style name="DrawerBtn1" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:layout_height">48dp</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:gravity">left|center_vertical</item>
+		<item name="android:paddingLeft">20dp</item>
+		<!--		<item name="android:paddingBottom">0dp</item>
+				<item name="android:paddingRight">24dp</item>
+				<item name="android:paddingTop">0dp</item>
+				<item name="android:minHeight">0dp</item>
+				<item name="android:minWidth">0dp</item>-->
+		<item name="android:ellipsize">end</item>
+		<item name="android:textSize">15sp</item>
+<!--		<item name="android:background">@drawable/btn_noradius_white03</item>-->
+<!--		<item name="android:background">@drawable/item_background_borderless_material</item>-->
+<!--		<item name="android:background">@android:drawable/btn_borderless_material</item>-->
+		<item name="android:foreground">@drawable/item_background_borderless_material</item>
+		<item name="android:background">@null</item>
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+	</style>
+
+	<style name="ClickMenuTitle" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:gravity">left</item>
+		<item name="android:minWidth">1dp</item>
+		<item name="android:minHeight">1dp</item>
+		<item name="android:background">@drawable/btn_noradius_white</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:ellipsize">end</item>
+		<item name="android:textSize">17sp</item>
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:text">name</item>
+	</style>
+
+	<style name="ClickMenuTitleTV" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:gravity">left</item>
+		<item name="android:minWidth">1dp</item>
+		<item name="android:minHeight">1dp</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:ellipsize">end</item>
+		<item name="android:textSize">17sp</item>
+		<item name="android:textStyle">bold</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:textColor">?darkModeColor03</item>
+	</style>
+	<style name="FloatBtn1" parent="@android:style/Widget.Material.ImageButton">
+		<item name="android:layout_height">56dp</item>
+		<item name="android:layout_width">56dp</item>
+		<item name="android:elevation">6dp</item>
+
+		<item name="android:animateLayoutChanges">true</item>
+		<item name="android:background">@drawable/btn1_ripple2</item>
+	</style>
+	<!-- 未使用 -->
+	<style name="SortRadioBtnOval" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+		<item name="android:layout_height">88dp</item>
+		<item name="android:layout_width">72dp</item>
+		<item name="android:textSize">11sp</item>
+		<item name="android:gravity">bottom|center</item>
+		<item name="android:paddingTop">9dp</item>
+		<item name="android:paddingBottom">8dp</item>
+		<item name="android:textColor">@color/round_sort_bottomtext</item>
+		<item name="android:background">@drawable/btn_noradius_white</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:button">@null</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:textStyle">normal</item>
+	</style>
+	<!-- Chips -->
+	<style name="ChipRadioBtn1" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:paddingLeft">21dp</item>
+		<item name="android:paddingTop">0dp</item>
+		<item name="android:paddingBottom">0dp</item>
+		<item name="android:paddingRight">21dp</item>
+		<item name="android:minWidth">@dimen/touch_target</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:button">@null</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textColor">@color/filter_radio_btn_green</item>
+		<item name="android:background">@drawable/filter_checkbox</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:gravity">center</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:stateListAnimator">@animator/chip_filter</item>
+		<item name="android:textStyle">normal</item>
+	</style>
+
+	<style name="ShareMimeTypeRadioBtn" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:paddingTop">10dp</item>
+		<item name="android:paddingBottom">10dp</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:buttonTint">@color/sortGreenDark</item>
+		<item name="android:textSize">12sp</item>
+	</style>
+	<style name="ChipCheckBox1" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:paddingLeft">21dp</item>
+		<item name="android:paddingTop">0dp</item>
+		<item name="android:paddingBottom">0dp</item>
+		<item name="android:paddingRight">21dp</item>
+		<item name="android:minWidth">@dimen/touch_target</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:button">@null</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textColor">@color/filter_radio_btn_green</item>
+		<item name="android:background">@drawable/filter_checkbox</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:gravity">center</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:stateListAnimator">@animator/chip_filter</item>
+		<item name="android:textStyle">normal</item>
+	</style>
+	<style name="ChipButton1" parent="@android:style/Widget.Material.Button.Borderless">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:paddingLeft">21dp</item>
+		<item name="android:paddingTop">0dp</item>
+		<item name="android:paddingBottom">0dp</item>
+		<item name="android:paddingRight">21dp</item>
+		<item name="android:minWidth">@dimen/touch_target</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:background">@drawable/chip_grey_ripple</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:gravity">center</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:stateListAnimator">@animator/chip_btn</item>
+	</style>
+
+	<style name="SortLabelTextView1" parent="@android:style/Widget.Material.TextView">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:paddingLeft">8dp</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:paddingTop">18dp</item>
+		<item name="android:paddingBottom">3dp</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:singleLine">true</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:textStyle">normal</item>
+	</style>
+
+	<style name="SortLabelBtn1" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">120dp</item>
+		<item name="android:paddingLeft">8dp</item>
+		<item name="android:paddingTop">18dp</item>
+		<item name="android:paddingBottom">3dp</item>
+		<item name="android:paddingRight">12dp</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textStyle">normal</item>
+		<item name="android:textFontWeight" tools:targetApi="p">400</item>
+		<item name="android:background">@drawable/ripple_rect_tansp_45</item>
+		<item name="android:drawableRight">@drawable/filter_label_checkbox</item>
+
+		<item name="android:gravity">center_vertical</item>
+		<item name="android:textAllCaps">false</item>
+		<item name="android:button">@null</item>
+		<item name="android:textColor">?darkModeColor03</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
+		<item name="android:singleLine">true</item>
+	</style>
+
+	<!-- dialog主题 -->
+	<!-- dialog主题 -->
+	<!-- dialog主题 -->
+<!--	<style name="Menutheme3" parent="@android:style/Theme.Material.Dialog">-->
+	<style name="Menutheme3" parent="@android:style/Theme.Material.Light.Dialog">
+		<item name="android:windowBackground">@android:color/transparent</item> <!--透明背景-->
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:windowIsFloating">true</item>
+		<item name="android:windowTranslucentStatus">true</item>
+		<item name="android:windowIsTranslucent">true</item>
+<!--		<item name="android:backgroundDimEnabled">true</item>-->
+		<item name="android:backgroundDimEnabled">true</item>
+
+		<item name="android:windowFullscreen">true</item>
+<!--		<item name="android:backgroundDimAmount">0.6</item>-->
+		<!-- 边框 -->
+		<item name="android:windowFrame">@null</item>
+		<item name="android:windowNoTitle">true</item>
+	</style>
+
+	<style name="Menutheme2" parent="Menutheme3">
+<!--		<item name="android:backgroundDimAmount">0.6</item>-->
+	</style>
+
+	<style name="Menutheme3_1" parent="Menutheme3">
+		<item name="android:backgroundDimAmount">0.75</item>
+	</style>
+
+
+	<!-- 其他 -->
+	<style name="RippleWhite">
+		<item name="android:colorControlHighlight">#bbbbbb</item>
+		<item name="android:radius">22dp</item>
+	</style>
+	<style name="RippleGray">
+		<item name="android:colorControlHighlight">#55888888</item>
+		<item name="android:radius">44dp</item>
+	</style>
+	<!-- 更改 ActionBar Menu 文字样式（多选模式时候ActB的按钮文字） -->
+	<style name="ActionBarTitleText" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Menu">
+		<item name="android:textSize">16.5sp</item>
+	</style>
+	<!-- 更改Actionbar DropDownMenu的样式 -->
+	<style name="ActionbarPopup" parent="@android:style/Widget.Material.PopupMenu.Overflow">
+		<!--水平，垂直的偏移量-->
+		<item name="android:dropDownHorizontalOffset">-4dip</item>
+		<item name="android:dropDownVerticalOffset">1px</item>
+
+		<item name="android:popupBackground">@drawable/mtrl_popupmenu_background</item>
+<!--		<item name="android:popupBackground">@android:drawable/popup_background_material</item>-->
+		<item name="android:popupElevation">10dp</item>
+		<!--这个是要不要遮档点击项，就是覆盖不覆盖-->
+		<item name="android:overlapAnchor">true</item>
+	</style>
+	<style name="ActionBarShadows">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">3.2dp</item>
+		<item name="android:layout_below">@+id/topBarSpace</item>
+		<item name="android:background">@drawable/shadows02</item>
+		<item name="android:visibility">gone</item>
+	</style>
+	<!-- ActionSheet进出动画 -->
+	<!-- ActionSheet进出动画 -->
+	<!-- ActionSheet进出动画 -->
+	<style name="DialogAnimationBottom" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/dialog_in</item>
+		<item name="android:windowExitAnimation">@anim/dialog_out</item>
+	</style>
+
+	<style name="DrawerAnimationLeft" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_left_in</item>
+		<item name="android:windowExitAnimation">@anim/drawer_left_out</item>
+	</style>
+	<style name="DrawerAnimationLeft_05" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_left_in_05</item>
+		<item name="android:windowExitAnimation">@anim/drawer_left_out_05</item>
+	</style>
+	<style name="DrawerAnimationLeft_025" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_left_in_025</item>
+		<item name="android:windowExitAnimation">@anim/drawer_left_out_025</item>
+	</style>
+	<style name="DialogAnimationRight_1" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_right_in</item>
+		<item name="android:windowExitAnimation">@anim/drawer_right_out</item>
+	</style>
+	<style name="DialogAnimationRight_05" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_right_in_05</item>
+		<item name="android:windowExitAnimation">@anim/drawer_right_out_05</item>
+	</style>
+	<style name="DialogAnimationRight_025" parent="@android:style/Animation.Dialog">
+		<item name="android:windowEnterAnimation">@anim/drawer_right_in_025</item>
+		<item name="android:windowExitAnimation">@anim/drawer_right_out_025</item>
+	</style>
+
+
+	<style name="EditTextRL1" >
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:animateLayoutChanges">true</item>
+		<item name="android:descendantFocusability">beforeDescendants</item>
+		<item name="android:focusable">true</item>
+		<item name="android:focusableInTouchMode">true</item>
+		<item name="android:gravity">center_horizontal</item>
+	</style>
+
+<!--	<style name="PreferenceTheme">-->
+<!--		<item name="android:layout">@layout/preference_system</item>-->
+<!--		<item name="android:dialogLayout">@layout/preference_dialog_edittext</item>-->
+<!--		<item name="android:positiveButtonText">@android:string/ok</item>-->
+<!--		<item name="android:negativeButtonText">@android:string/cancel</item>-->
+<!--	</style>-->
+
+	<style name="EditText1" parent="@android:style/Widget.Material.EditText">
+		<item name="android:ems">100</item>
+		<item name="android:background">@drawable/bg_edit_stroke2</item>
+		<item name="android:layout_marginTop">7dp</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:gravity">top</item>
+		<item name="android:hint">""</item>
+		<item name="android:paddingLeft">18dp</item>
+		<item name="android:paddingTop">17dp</item>
+		<item name="android:paddingRight">10dp</item>
+		<item name="android:paddingBottom">17dp</item>
+		<item name="android:textColorHint">@color/graydd</item>
+		<item name="android:textSize">16sp</item>
+		<item name="android:focusableInTouchMode">true</item>
+	</style>
+	<style name="EditTextTVCustom" parent="EditTextTV1">
+		<item name="android:background">?android:attr/windowBackground</item>
+	</style>
+	<style name="EditTextTV1" parent="@android:style/Widget.Material.TextView">
+		<item name="android:background">?attr/darkModeColorFloating</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_marginLeft">15dp</item>
+		<item name="android:layout_marginTop">23dp</item>
+		<item name="android:textColor">@color/gray66</item>
+		<item name="android:textSize">16sp</item>
+	</style>
+
+
+	<!--██ 下面全是各种主题 ██-->
+	<!--██ 下面全是各种主题 ██-->
+	<!--██ 下面全是各种主题 ██-->
+	<!--白色主题-->
+	<style name="WhiteTheme" parent="@android:style/Theme.Material.Light">
+		<item name="android:colorPrimary">@color/whiteff</item>
+		<item name="android:colorPrimaryDark">?android:colorPrimary</item>
+		<item name="android:colorAccent">@color/lightTVColor</item>
+
+		<item name="selectedColor">@color/graycc</item>
+		<item name="darkModeWhiteAndBlack1">#000</item>
+		<item name="darkModeColor03">@color/darkModeText01</item>
+		<item name="darkModeTVDefColor10">@color/lightTVColor</item>
+		<item name="darkModeTVDefColor7">@color/lightTVColor7</item>
+		<item name="darkModeColor02">@color/darkModeRound01</item>
+		<item name="dModeColorE0">#e0e0e0</item>
+		<item name="darkModeColor">@color/darkModeBg01</item>
+		<item name="whiteColor01">@color/black00</item>
+		<item name="darkModeTextcl01">@color/darkbluetextcl</item>
+		<item name="darkModeTextcl02">@color/black00</item>
+<!--		<item name="darkModeColorFloating">?android:attr/colorBackgroundFloating</item>-->
+		<item name="darkModeColorFloating">@color/bg_color_floating_light</item>
+		<item name="list_divider_opacity_material">#1f000000</item>
+
+		<item name="android:navigationBarColor">@color/whiteff</item>
+		<item name="android:actionModeBackground">@null</item>
+		<item name="android:actionModeCloseDrawable">@drawable/ic_close_24</item>
+		<item name="android:actionModeCloseButtonStyle">@style/actionButtonCloseMode</item>
+		<item name="android:actionBarDivider">@null</item>
+		<item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+		<item name="android:actionOverflowMenuStyle">@style/ActionbarPopup</item>
+		<item name="android:actionMenuTextAppearance">@style/ActionBarTitleText</item>
+		<item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+		<item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+		<item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+		<item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+<!-- 		<item name="android:searchViewStyle">@style/AppAutoCompleteTextView</item> -->
+	</style>
+	<style name="actionButtonCloseMode" parent="@android:style/Widget.Material.ActionButton.CloseMode">
+		<!-- Should match Widget.Material.Toolbar.Button.Navigation minWidth. -->
+		<item name="android:contentDescription">退出多选</item>
+	</style>
+	
+	
+	<!--修改searchView字体颜色、大小-->
+	<style name="AppAutoCompleteTextView" parent="@android:style/Widget.Material.SearchView">
+		<item name="android:textColor">#212188</item>
+		<item name="android:textSize">14sp</item>
+		<item name="android:textAppearance">@style/AutoCompleteTextAppearance</item>
+	</style>
+	
+<!-- 	<style name="AppAutoCompleteTextView" parent="android:Widget.AutoCompleteTextView"> -->
+<!-- 		<item name="android:textColor">#212188</item> -->
+<!-- 		<item name="android:textAppearance">@style/AutoCompleteTextAppearance</item> -->
+<!-- 	</style> -->
+
+	<style name="AutoCompleteTextAppearance" parent="android:TextAppearance">
+		<item name="android:textColor">#882121</item>
+		<item name="android:textColorHint">#218821</item>
+		<item name="android:textColorHighlight">#000000</item>
+		<item name="android:textSize">14sp</item>
+	</style>
+
+	<style name="AppTheme" parent="@style/WhiteTheme">
+		<item name="android:colorPrimary">@color/colorPrimary</item>
+		<item name="android:colorPrimaryDark">?android:colorPrimary</item>
+		<item name="android:colorAccent">?android:colorPrimary</item>
+
+		<item name="selectedColor">@color/colorPrimary_choice</item>
+		<item name="whiteColor01">@color/whiteff</item>
+
+<!--		<item name="android:actionBarWidgetTheme">@null</item>-->
+<!--		<item name="android:windowTranslucentNavigation">true</item>-->
+		<item name="android:navigationBarColor">#f7f7f7</item>
+		<item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+		<item name="android:actionBarTheme">@android:style/ThemeOverlay.Material.Dark.ActionBar</item>
+		<item name="android:popupTheme">@android:style/ThemeOverlay.Material.Light</item>
+
+	</style>
+
+
+	<!--夜间主题-->
+	<style name="DarkMode01" parent="@android:style/Theme.Material">
+		<item name="android:colorPrimary">@color/dark01_primary</item>
+		<item name="android:colorPrimaryDark">@color/dark01_primary</item>
+<!--		<item name="android:colorAccent">#dadada</item>-->
+		<item name="android:colorAccent">#bbbbbb</item>
+
+		<item name="selectedColor">@color/black_primary_choice</item>
+		<item name="darkModeColor03">@color/darkModeText02</item>
+		<item name="darkModeTVDefColor10">@color/darkTVColor</item>
+		<item name="darkModeTVDefColor7">@color/darkTVColor7</item>
+		<item name="darkModeColor02">@color/darkModeRound02</item>
+		<item name="dModeColorE0">#444444</item>
+		<item name="darkModeColor">@color/darkModeBg02</item>
+		<item name="whiteColor01">@color/whiteff</item>
+		<item name="darkModeTextcl01">@color/grayad</item>
+		<item name="darkModeTextcl02">@color/grayad</item>
+		<item name="darkModeWhiteAndBlack1">#fff</item>
+		<item name="darkModeColorFloating">@color/bg_color_floating_dark</item>
+		<item name="list_divider_opacity_material">#1fffffff</item>
+		<!--这里还没适配23以下-->
+		<item name="android:navigationBarColor">@color/dark01_primary</item>
+		<item name="android:actionModeCloseDrawable">@drawable/ic_close_24</item>
+		<item name="android:actionModeBackground">@null</item>
+		<item name="android:actionBarDivider">@null</item>
+		<item name="android:windowBackground">@color/darkModeText01</item>
+		<item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+		<item name="android:actionOverflowMenuStyle">@style/ActionbarPopup</item>
+		<item name="android:actionMenuTextAppearance">@style/ActionBarTitleText</item>
+		<item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+		<item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+		<item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+	</style>
+	<style name="DarkMode02" parent="DarkMode01">
+		<item name="android:colorPrimary">@color/dark02_primary</item>
+		<item name="android:colorPrimaryDark">@color/dark02_primary</item>
+		<item name="android:colorAccent">#bbbbbb</item>
+
+		<item name="selectedColor">@color/dark02_primary_choice</item>
+		<item name="darkModeColor03">@color/darkModeText04</item>
+		<item name="darkModeTVDefColor10">@color/darkTVColor</item>
+		<item name="darkModeTVDefColor7">@color/darkTVColor7</item>
+		<item name="darkModeColor02">@color/darkModeRound04</item>
+		<item name="darkModeColor">@color/darkModeBg04</item>
+		<item name="dModeColorE0">#444444</item>
+		<item name="darkModeWhiteAndBlack1">#fff</item>
+		<item name="whiteColor01">@color/whiteff</item>
+		<item name="darkModeTextcl01">@color/grayad</item>
+		<item name="darkModeTextcl02">@color/grayad</item>
+
+		<item name="android:navigationBarColor">@color/dark02_primary</item>
+		<item name="android:windowBackground">@color/darkModeBg04</item>
+	</style>
+
+	<style name="MyRedTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/red_primary</item>
+		<item name="selectedColor">@color/red_primary_choice</item>
+	</style>
+	<style name="MyPinkTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pink_primary</item>
+		<item name="selectedColor">@color/pink_primary_choice</item>
+	</style>
+	<style name="MyBrownTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/brown_primary</item>
+		<item name="selectedColor">@color/brown_primary_choice</item>
+	</style>
+	<style name="MyBlueTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/blue_primary</item>
+		<item name="selectedColor">@color/blue_primary_choice</item>
+	</style>
+	<style name="MyBlueGreyTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/blue_grey_primary</item>
+		<item name="selectedColor">@color/blue_grey_primary_choice</item>
+	</style>
+	<style name="MyYellowTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/yellow_primary</item>
+		<item name="selectedColor">@color/yellow_primary_choice</item>
+	</style>
+	<style name="MyPurpleTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/deep_purple_primary</item>
+		<item name="selectedColor">@color/deep_purple_primary_choice</item>
+	</style>
+	<style name="MyGreenTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/green_primary</item>
+		<item name="selectedColor">@color/green_primary_choice</item>
+	</style>
+	<style name="MyBlackTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/black_primary</item>
+		<item name="selectedColor">@color/black_primary_choice</item>
+	</style>
+	<style name="MyPink2Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pink2_primary</item>
+		<item name="selectedColor">@color/pink2_primary_choice</item>
+	</style>
+
+	<style name="MDRedTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_red_500</item>
+		<item name="selectedColor">@color/md_red_200</item>
+	</style>
+	<style name="MDPinkTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_pink_500</item>
+		<item name="selectedColor">@color/md_pink_200</item>
+	</style>
+	<style name="MDPurpleTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_purple_500</item>
+		<item name="selectedColor">@color/md_purple_200</item>
+	</style>
+	<style name="MDDeepPurpleTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_deep_purple_500</item>
+		<item name="selectedColor">@color/md_deep_purple_200</item>
+	</style>
+	<style name="MDIndigoTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_indigo_500</item>
+		<item name="selectedColor">@color/md_indigo_200</item>
+	</style>
+	<style name="MDBlueTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_blue_500</item>
+		<item name="selectedColor">@color/md_blue_200</item>
+	</style>
+	<style name="MDLightBlueTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_light_blue_500</item>
+		<item name="selectedColor">@color/md_light_blue_200</item>
+	</style>
+	<style name="MDCyanTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_cyan_500</item>
+		<item name="selectedColor">@color/md_cyan_200</item>
+	</style>
+	<style name="MDTealTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_teal_500</item>
+		<item name="selectedColor">@color/md_teal_200</item>
+	</style>
+	<style name="MDGreenTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_green_500</item>
+		<item name="selectedColor">@color/md_green_200</item>
+	</style>
+	<style name="MDLightGreenTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_light_green_500</item>
+		<item name="selectedColor">@color/md_light_green_200</item>
+	</style>
+	<style name="MDLimeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_lime_500</item>
+		<item name="selectedColor">@color/md_lime_200</item>
+	</style>
+	<style name="MDYellowTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_yellow_500</item>
+		<item name="selectedColor">@color/md_yellow_200</item>
+	</style>
+	<style name="MDAmberTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_amber_500</item>
+		<item name="selectedColor">@color/md_amber_200</item>
+	</style>
+	<style name="MDOrangeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_orange_500</item>
+		<item name="selectedColor">@color/md_orange_200</item>
+	</style>
+	<style name="MDDeepOrangeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_deep_orange_500</item>
+		<item name="selectedColor">@color/md_deep_orange_200</item>
+	</style>
+	<style name="MDBrownTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_brown_500</item>
+		<item name="selectedColor">@color/md_brown_200</item>
+	</style>
+	<style name="MDGreyTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_grey_500</item>
+		<item name="selectedColor">@color/md_grey_200</item>
+	</style>
+	<style name="MDBlueGreyTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/md_blue_grey_500</item>
+		<item name="selectedColor">@color/md_blue_grey_200</item>
+	</style>
+
+	<style name="FlatTurquoiseTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_turquoise</item>
+		<item name="selectedColor">@color/flat_turquoise_2</item>
+	</style>
+	<style name="FlatGreenseaTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_greensea</item>
+		<item name="selectedColor">@color/flat_greensea_2</item>
+	</style>
+	<style name="FlatEmerlandTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_emerland</item>
+		<item name="selectedColor">@color/flat_emerland_2</item>
+	</style>
+	<style name="FlatNephritisTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_nephritis</item>
+		<item name="selectedColor">@color/flat_nephritis_2</item>
+	</style>
+	<style name="FlatPeterriverTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_peterriver</item>
+		<item name="selectedColor">@color/flat_peterriver_2</item>
+	</style>
+	<style name="FlatBelizeholeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_belizehole</item>
+		<item name="selectedColor">@color/flat_belizehole_2</item>
+	</style>
+	<style name="FlatAmethystTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_amethyst</item>
+		<item name="selectedColor">@color/flat_amethyst_2</item>
+	</style>
+	<style name="FlatWisteriaTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_wisteria</item>
+		<item name="selectedColor">@color/flat_wisteria_2</item>
+	</style>
+	<style name="FlatWetasphaltTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_wetasphalt</item>
+		<item name="selectedColor">@color/flat_wetasphalt_2</item>
+	</style>
+	<style name="FlatMidnightblueTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_midnightblue</item>
+		<item name="selectedColor">@color/flat_midnightblue_2</item>
+	</style>
+	<style name="FlatSunflowerTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_sunflower</item>
+		<item name="selectedColor">@color/flat_sunflower_2</item>
+	</style>
+	<style name="FlatOrangeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_orange</item>
+		<item name="selectedColor">@color/flat_orange_2</item>
+	</style>
+	<style name="FlatCarrotTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_carrot</item>
+		<item name="selectedColor">@color/flat_carrot_2</item>
+	</style>
+	<style name="FlatPumpkinTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_pumpkin</item>
+		<item name="selectedColor">@color/flat_pumpkin_2</item>
+	</style>
+	<style name="FlatAlizarinTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_alizarin</item>
+		<item name="selectedColor">@color/flat_alizarin_2</item>
+	</style>
+	<style name="FlatPomegranateTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_pomegranate</item>
+		<item name="selectedColor">@color/flat_pomegranate_2</item>
+	</style>
+	<style name="FlatCloudsTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_clouds</item>
+		<item name="selectedColor">@color/flat_clouds_2</item>
+	</style>
+	<style name="FlatSilverTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_silver</item>
+		<item name="selectedColor">@color/flat_silver_2</item>
+	</style>
+	<style name="FlatConcreteTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_concrete</item>
+		<item name="selectedColor">@color/flat_concrete_2</item>
+	</style>
+	<style name="FlatAsbestosTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/flat_asbestos</item>
+		<item name="selectedColor">@color/flat_asbestos_2</item>
+	</style>
+
+	<style name="MetroLimeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_lime</item>
+		<item name="selectedColor">@color/metro_lime_2</item>
+	</style>
+	<style name="MetroGreenTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_green</item>
+		<item name="selectedColor">@color/metro_green_2</item>
+	</style>
+	<style name="MetroEmeraldTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_emerald</item>
+		<item name="selectedColor">@color/metro_emerald_2</item>
+	</style>
+	<style name="MetroTealTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_teal</item>
+		<item name="selectedColor">@color/metro_teal_2</item>
+	</style>
+	<style name="MetroCyanTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_cyan</item>
+		<item name="selectedColor">@color/metro_cyan_2</item>
+	</style>
+	<style name="MetroCobaltTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_cobalt</item>
+		<item name="selectedColor">@color/metro_cobalt_2</item>
+	</style>
+	<style name="MetroIndigoTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_indigo</item>
+		<item name="selectedColor">@color/metro_indigo_2</item>
+	</style>
+	<style name="MetroVioletTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_violet</item>
+		<item name="selectedColor">@color/metro_violet_2</item>
+	</style>
+	<style name="MetroPinkTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_pink</item>
+		<item name="selectedColor">@color/metro_pink_2</item>
+	</style>
+	<style name="MetroMagentaTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_magenta</item>
+		<item name="selectedColor">@color/metro_magenta_2</item>
+	</style>
+	<style name="MetroCrimsonTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_crimson</item>
+		<item name="selectedColor">@color/metro_crimson_2</item>
+	</style>
+	<style name="MetroRedTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_red</item>
+		<item name="selectedColor">@color/metro_red_2</item>
+	</style>
+	<style name="MetroOrangeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_orange</item>
+		<item name="selectedColor">@color/metro_orange_2</item>
+	</style>
+	<style name="MetroAmberTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_amber</item>
+		<item name="selectedColor">@color/metro_amber_2</item>
+	</style>
+	<style name="MetroYellowTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_yellow</item>
+		<item name="selectedColor">@color/metro_yellow_2</item>
+	</style>
+	<style name="MetroBrownTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_brown</item>
+		<item name="selectedColor">@color/metro_brown_2</item>
+	</style>
+	<style name="MetroOliveTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_olive</item>
+		<item name="selectedColor">@color/metro_olive_2</item>
+	</style>
+	<style name="MetroSteelTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_steel</item>
+		<item name="selectedColor">@color/metro_steel_2</item>
+	</style>
+	<style name="MetroMauveTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_mauve</item>
+		<item name="selectedColor">@color/metro_mauve_2</item>
+	</style>
+	<style name="MetroSiennaTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/metro_sienna</item>
+		<item name="selectedColor">@color/metro_sienna_2</item>
+	</style>
+
+	<style name="SocialFacebookTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Facebook</item>
+		<item name="selectedColor">@color/Social_Facebook_2</item>
+	</style>
+	<style name="SocialMessengerTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Messenger</item>
+		<item name="selectedColor">@color/Social_Messenger_2</item>
+	</style>
+	<style name="SocialTwitterTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Twitter</item>
+		<item name="selectedColor">@color/Social_Twitter_2</item>
+	</style>
+	<style name="SocialLinkedInTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_LinkedIn</item>
+		<item name="selectedColor">@color/Social_LinkedIn_2</item>
+	</style>
+	<style name="SocialSkypeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Skype</item>
+		<item name="selectedColor">@color/Social_Skype_2</item>
+	</style>
+	<style name="SocialDropboxTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Dropbox</item>
+		<item name="selectedColor">@color/Social_Dropbox_2</item>
+	</style>
+	<style name="SocialWordpressTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Wordpress</item>
+		<item name="selectedColor">@color/Social_Wordpress_2</item>
+	</style>
+	<style name="SocialVimeoTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Vimeo</item>
+		<item name="selectedColor">@color/Social_Vimeo_2</item>
+	</style>
+	<style name="SocialSlideShareTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_SlideShare</item>
+		<item name="selectedColor">@color/Social_SlideShare_2</item>
+	</style>
+	<style name="SocialVKTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_VK</item>
+		<item name="selectedColor">@color/Social_VK_2</item>
+	</style>
+	<style name="SocialTumblrTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Tumblr</item>
+		<item name="selectedColor">@color/Social_Tumblr_2</item>
+	</style>
+	<style name="SocialYahooTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Yahoo</item>
+		<item name="selectedColor">@color/Social_Yahoo_2</item>
+	</style>
+	<style name="SocialPinterestTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Pinterest</item>
+		<item name="selectedColor">@color/Social_Pinterest_2</item>
+	</style>
+	<style name="SocialYoutubeTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Youtube</item>
+		<item name="selectedColor">@color/Social_Youtube_2</item>
+	</style>
+	<style name="SocialRedditTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Reddit</item>
+		<item name="selectedColor">@color/Social_Reddit_2</item>
+	</style>
+	<style name="SocialQuoraTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Quora</item>
+		<item name="selectedColor">@color/Social_Quora_2</item>
+	</style>
+	<style name="SocialYelpTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Yelp</item>
+		<item name="selectedColor">@color/Social_Yelp_2</item>
+	</style>
+	<style name="SocialWeiboTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Weibo</item>
+		<item name="selectedColor">@color/Social_Weibo_2</item>
+	</style>
+	<style name="SocialProductHuntTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_ProductHunt</item>
+		<item name="selectedColor">@color/Social_ProductHunt_2</item>
+	</style>
+	<style name="SocialHackerNewsTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_HackerNews</item>
+		<item name="selectedColor">@color/Social_HackerNews_2</item>
+	</style>
+	<style name="SocialSoundcloudTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Soundcloud</item>
+		<item name="selectedColor">@color/Social_Soundcloud_2</item>
+	</style>
+	<style name="SocialBloggerTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Blogger</item>
+		<item name="selectedColor">@color/Social_Blogger_2</item>
+	</style>
+	<style name="SocialSnapChatTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_SnapChat</item>
+		<item name="selectedColor">@color/Social_SnapChat_2</item>
+	</style>
+	<style name="SocialWhatsAppTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_WhatsApp</item>
+		<item name="selectedColor">@color/Social_WhatsApp_2</item>
+	</style>
+	<style name="SocialWeChatTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_WeChat</item>
+		<item name="selectedColor">@color/Social_WeChat_2</item>
+	</style>
+	<style name="SocialLineTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Line</item>
+		<item name="selectedColor">@color/Social_Line_2</item>
+	</style>
+	<style name="SocialMediumTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Medium</item>
+		<item name="selectedColor">@color/Social_Medium_2</item>
+	</style>
+	<style name="SocialVineTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Vine</item>
+		<item name="selectedColor">@color/Social_Vine_2</item>
+	</style>
+	<style name="SocialSlackTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Slack</item>
+		<item name="selectedColor">@color/Social_Slack_2</item>
+	</style>
+	<style name="SocialInstagramTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Instagram</item>
+		<item name="selectedColor">@color/Social_Instagram_2</item>
+	</style>
+	<style name="SocialDribbbleTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Dribbble</item>
+		<item name="selectedColor">@color/Social_Dribbble_2</item>
+	</style>
+	<style name="SocialFlickrTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Flickr</item>
+		<item name="selectedColor">@color/Social_Flickr_2</item>
+	</style>
+	<style name="SocialFourSquareTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_FourSquare</item>
+		<item name="selectedColor">@color/Social_FourSquare_2</item>
+	</style>
+	<style name="SocialTikTokTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_TikTok</item>
+		<item name="selectedColor">@color/Social_TikTok_2</item>
+	</style>
+	<style name="SocialBehanceTheme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/Social_Behance</item>
+		<item name="selectedColor">@color/Social_Behance_2</item>
+	</style>
+
+	<style name="Pink11Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_11</item>
+		<item name="selectedColor">@color/pinterest_pink_12</item>
+	</style>
+	<style name="Pink13Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_13</item>
+		<item name="selectedColor">@color/pinterest_pink_14</item>
+	</style>
+	<style name="Pink15Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_15</item>
+		<item name="selectedColor">@color/pinterest_pink_16</item>
+	</style>
+	<style name="Pink17Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_17</item>
+		<item name="selectedColor">@color/pinterest_pink_18</item>
+	</style>
+
+	<style name="Pink21Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_21</item>
+		<item name="selectedColor">@color/pinterest_pink_22</item>
+	</style>
+	<style name="Pink23Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_23</item>
+		<item name="selectedColor">@color/pinterest_pink_24</item>
+	</style>
+	<style name="Pink25Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_25</item>
+		<item name="selectedColor">@color/pinterest_pink_26</item>
+	</style>
+	<style name="Pink27Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_27</item>
+		<item name="selectedColor">@color/pinterest_pink_28</item>
+	</style>
+
+	<style name="Pink31Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_31</item>
+		<item name="selectedColor">@color/pinterest_pink_32</item>
+	</style>
+	<style name="Pink33Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_33</item>
+		<item name="selectedColor">@color/pinterest_pink_34</item>
+	</style>
+	<style name="Pink35Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_35</item>
+		<item name="selectedColor">@color/pinterest_pink_36</item>
+	</style>
+	<style name="Pink37Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_37</item>
+		<item name="selectedColor">@color/pinterest_pink_38</item>
+	</style>
+
+	<style name="Pink41Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_41</item>
+		<item name="selectedColor">@color/pinterest_pink_42</item>
+	</style>
+	<style name="Pink43Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_43</item>
+		<item name="selectedColor">@color/pinterest_pink_44</item>
+	</style>
+	<style name="Pink45Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_45</item>
+		<item name="selectedColor">@color/pinterest_pink_46</item>
+	</style>
+	<style name="Pink47Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_47</item>
+		<item name="selectedColor">@color/pinterest_pink_48</item>
+	</style>
+
+	<style name="Pink51Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_51</item>
+		<item name="selectedColor">@color/pinterest_pink_52</item>
+	</style>
+	<style name="Pink53Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_53</item>
+		<item name="selectedColor">@color/pinterest_pink_54</item>
+	</style>
+	<style name="Pink55Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_55</item>
+		<item name="selectedColor">@color/pinterest_pink_56</item>
+	</style>
+	<style name="Pink57Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_57</item>
+		<item name="selectedColor">@color/pinterest_pink_58</item>
+	</style>
+
+	<style name="Pink61Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_61</item>
+		<item name="selectedColor">@color/pinterest_pink_62</item>
+	</style>
+	<style name="Pink63Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_63</item>
+		<item name="selectedColor">@color/pinterest_pink_64</item>
+	</style>
+	<style name="Pink65Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_65</item>
+		<item name="selectedColor">@color/pinterest_pink_66</item>
+	</style>
+	<style name="Pink67Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_67</item>
+		<item name="selectedColor">@color/pinterest_pink_68</item>
+	</style>
+
+	<style name="Pink71Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_71</item>
+		<item name="selectedColor">@color/pinterest_pink_72</item>
+	</style>
+	<style name="Pink73Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_73</item>
+		<item name="selectedColor">@color/pinterest_pink_74</item>
+	</style>
+	<style name="Pink75Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_75</item>
+		<item name="selectedColor">@color/pinterest_pink_76</item>
+	</style>
+	<style name="Pink77Theme" parent="AppTheme">
+		<item name="android:colorPrimary">@color/pinterest_pink_77</item>
+		<item name="selectedColor">@color/pinterest_pink_78</item>
+	</style>
+
+
+
+</resources>

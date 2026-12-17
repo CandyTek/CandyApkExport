@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "The literal Android preference name for the drawer picture"
+condition = "AND"
+paths = ['''(^|/)app/src/main/res/xml/pref_ui\.xml$''']
+regexTarget = "line"
+regexes = ['''^\s*android:key="Drawer_TopPicture1"\s*$''']

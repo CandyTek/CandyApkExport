@@ -1,0 +1,84 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	>
+
+	<ListView
+		android:id="@+id/listviewApp2333"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:divider="@null"
+		android:drawSelectorOnTop="true"
+		android:fastScrollEnabled="true"
+		android:fitsSystemWindows="true"
+		android:layoutAnimation="@anim/layout_animation"
+		android:nestedScrollingEnabled="true"
+		android:overScrollMode="never"
+		tools:layoutAnimation="@null"
+		tools:listitem="@layout/listitem_theme_white"
+		/>
+
+	<ImageButton
+		android:id="@+id/themeImgBtn3"
+		style="@style/FloatBtn1"
+		android:layout_width="@dimen/touch_target"
+		android:layout_height="@dimen/touch_target"
+		android:layout_above="@+id/themeImgBtn2"
+		android:layout_alignLeft="@+id/themeImgBtn2"
+		android:layout_marginBottom="16dp"
+		android:background="@drawable/btn1_ripple_circle"
+		android:contentDescription="@string/ui_expand_list"
+		android:elevation="4dp"
+		android:src="@drawable/ic_baseline_unfold_more_24"
+		android:stateListAnimator="@animator/floating_btn"
+		android:tint="?darkModeWhiteAndBlack1"
+
+		android:visibility="gone"
+		tools:visibility="visible"
+		/>
+
+	<ImageButton
+		android:id="@+id/themeImgBtn2"
+		style="@style/FloatBtn1"
+		android:layout_width="@dimen/touch_target"
+		android:layout_height="@dimen/touch_target"
+		android:layout_above="@+id/themeImgBtn1"
+		android:layout_alignLeft="@+id/themeImgBtn1"
+		android:layout_marginLeft="4dp"
+		android:layout_marginBottom="26dp"
+		android:background="@drawable/btn1_ripple_circle"
+		android:contentDescription="@string/ui_dark_status_bar"
+		android:elevation="4dp"
+		android:src="@drawable/ic_outline_color_lens_24"
+		android:stateListAnimator="@animator/floating_btn"
+		android:tint="?darkModeWhiteAndBlack1"
+
+		android:visibility="gone"
+		tools:visibility="visible"
+		/>
+
+	<ImageButton
+		android:id="@+id/themeImgBtn1"
+		style="@style/FloatBtn1"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_toStartOf="@+id/mainBlankSpace1"
+		android:background="@drawable/btn1_ripple_circle"
+		android:contentDescription="@string/ui_more_actions"
+		android:elevation="5dp"
+		android:src="@drawable/ic_baseline_add_24"
+		android:stateListAnimator="@animator/floating_btn"
+		android:tint="?darkModeWhiteAndBlack1"
+
+		/>
+
+	<Space
+		android:id="@+id/mainBlankSpace1"
+		android:layout_width="32dp"
+		android:layout_height="28dp"
+		android:layout_alignParentRight="true"
+		android:layout_alignParentBottom="true"
+		/>
+
+</RelativeLayout>

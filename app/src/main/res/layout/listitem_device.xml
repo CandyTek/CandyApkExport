@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="horizontal"
+	android:gravity="center"
+	android:paddingTop="20dp"
+	android:paddingBottom="20dp"
+	>
+	<!--    android:background="?attr/selectedcolor"-->
+	<ImageView
+		android:contentDescription="@null"
+		android:id="@+id/item_device_icon"
+		android:layout_width="50dp"
+		android:layout_height="50dp"
+		android:layout_marginLeft="15dp"
+		android:src="@drawable/icon_phone"
+		/>
+
+	<LinearLayout
+		android:layout_width="0dp"
+		android:layout_weight="1"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="15dp"
+		android:gravity="start"
+		android:orientation="vertical"
+		>
+
+		<TextView
+			android:id="@+id/item_device_name"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:singleLine="true"
+			android:textSize="16sp"
+			tools:text="MyDevice"
+			/>
+
+		<TextView
+			android:id="@+id/item_device_ip"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:singleLine="true"
+			android:textSize="14sp"
+			tools:text="192.0.2.1"
+			/>
+	</LinearLayout>
+
+	<ImageView
+		android:contentDescription="@null"
+		android:id="@+id/item_device_arrow"
+		android:layout_width="15dp"
+		android:layout_height="15dp"
+		android:layout_marginLeft="10dp"
+		android:layout_marginRight="20dp"
+		android:src="@drawable/arrow"
+		/>
+
+</LinearLayout>

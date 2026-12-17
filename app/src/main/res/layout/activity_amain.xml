@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/mainActRel1"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:ignore="ExtraText"
+	tools:menu="@menu/menu_main_activity"
+	>
+<!-- 	tools:context=".ui.main.MainActivity" -->
+
+	<ListView
+		android:id="@+id/listviewApp"
+		style="@style/mainList"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:choiceMode="multipleChoiceModal"
+		android:clipToPadding="false"
+		android:divider="@null"
+		android:fastScrollEnabled="true"
+		android:fitsSystemWindows="true"
+		android:nestedScrollingEnabled="true"
+		android:overScrollMode="never"
+		tools:listitem="@layout/appitem_default"
+		tools:paddingTop="6dp"
+		/>
+
+	<TextView
+		android:id="@+id/scanStatus"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_centerInParent="true"
+		android:padding="16dp"
+		android:gravity="center"
+		android:visibility="gone" />
+
+	<Space
+		android:id="@+id/topBarSpace"
+		android:layout_width="1dp"
+		android:layout_height="0dp"
+		tools:layout_height="40dp"
+		/>
+
+	<View
+		android:id="@+id/actionBarShadows"
+		android:layout_width="match_parent"
+		android:layout_height="3.2dp"
+		android:layout_below="@+id/topBarSpace"
+		android:background="@drawable/shadows02"
+		android:visibility="gone"
+		tools:visibility="visible"
+		/>
+
+	// android:listSelector="?android:attr/selectableItemBackground"
+
+	<LinearLayout
+		android:id="@+id/linTaskProgressPanel"
+		android:layout_width="184dp"
+		android:layout_height="48dp"
+		android:layout_below="@+id/topBarSpace"
+		android:layout_alignParentRight="true"
+		android:layout_marginTop="8dp"
+		android:layout_marginRight="16dp"
+		android:background="@drawable/appitem_default_bg"
+		android:baselineAligned="false"
+		android:elevation="3dp"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:paddingLeft="10dp"
+		android:translationZ="3dp"
+		android:visibility="invisible"
+		tools:visibility="visible"
+		>
+
+		<ProgressBar
+			android:id="@+id/pbMultiTask"
+			style="@android:style/Widget.Material.ProgressBar"
+			android:layout_width="40dp"
+			android:layout_height="40dp"
+			android:indeterminate="false"
+			android:indeterminateOnly="false"
+			android:max="100"
+			android:progress="0"
+			android:progressDrawable="@drawable/progress_circle_custom3"
+			android:rotation="-90"
+			tools:progress="50"
+			/>
+
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:baselineAligned="false"
+			android:gravity="center_vertical"
+			android:orientation="vertical"
+			android:paddingLeft="8dp"
+			>
+
+			<TextView
+				android:id="@+id/tvTaskProgressBar1"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="none"
+				android:singleLine="true"
+				android:text="@string/ui_zero"
+				android:textSize="16sp"
+				tools:text="34%  剩余: 1012"
+				/>
+
+			<TextView
+				android:id="@+id/tvTaskProgressBar2"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:singleLine="true"
+				android:textSize="12sp"
+				tools:text="任务进行中..."
+				/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+
+	<LinearLayout
+		android:id="@+id/linMultiFeatureBottomBar"
+		android:layout_width="match_parent"
+		android:layout_height="62dp"
+		android:layout_alignParentBottom="true"
+		android:background="@drawable/bottom_bar"
+
+		android:baselineAligned="false"
+		android:gravity="top"
+		android:orientation="horizontal"
+		android:paddingLeft="4dp"
+		android:paddingTop="6dp"
+		android:visibility="invisible"
+		tools:visibility="visible"
+		>
+
+
+		<ImageButton
+			android:id="@+id/btnBottomBarFileSend"
+			android:layout_width="48dp"
+			android:layout_height="56dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/ui_send_directly"
+			android:src="@drawable/ic_send_iconfont_24"
+			android:scaleType="center"
+			android:theme="@style/RippleWhite" />
+
+		<ImageView
+			android:layout_width="10dp"
+			android:layout_height="match_parent"
+			android:background="@null"
+			android:contentDescription="@null"
+			android:importantForAccessibility="no"
+			android:src="@drawable/ic_separator_null_24"
+			android:scaleType="center" />
+
+		<ImageButton
+			android:id="@+id/btnBottomBarShare"
+			android:layout_width="48dp"
+			android:layout_height="56dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/ui_share"
+			android:src="@drawable/ic_share_if_26"
+			android:scaleType="center"
+			android:theme="@style/RippleWhite" />
+
+		<ImageButton
+			android:layout_width="48dp"
+			android:layout_height="match_parent"
+			android:id="@+id/btnBottomBarQrcode"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/ui_qr_code"
+			android:src="@drawable/ic_qrcode_iconfont_bottombar"
+			android:scaleType="center"
+			android:theme="@style/RippleWhite" />
+
+		<ImageButton
+			android:id="@+id/btnBottomBarMore"
+			android:layout_width="48dp"
+			android:layout_height="56dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:contentDescription="@string/ui_more"
+			android:src="@drawable/ic_dots_horizontal_bottombar"
+			android:scaleType="center"
+			android:theme="@style/RippleWhite" />
+
+	</LinearLayout>
+
+	<ImageButton
+		android:id="@+id/btnFloatingBackUp"
+		style="@style/FloatBtn1"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_toStartOf="@+id/mainBlankSpace1"
+		android:elevation="2dp"
+		android:onClick="bottomBarExportBtn"
+		android:src="@drawable/ic_package_down_floatbtn"
+
+		android:contentDescription="@string/ui_batch_export"
+		android:visibility="gone"
+
+		tools:visibility="visible"
+		/>
+
+	<ImageButton
+		android:id="@+id/btnFloatingFastGo"
+		style="@style/FloatBtn1"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_toStartOf="@+id/mainBlankSpace1"
+		android:src="@drawable/ic_handyman_floatbtn"
+		android:stateListAnimator="@animator/floating_btn"
+		android:visibility="gone"
+		tools:layout_marginBottom="80dp"
+		tools:visibility="visible"
+
+		android:contentDescription="@string/ui_quick_action"
+		/>
+
+	<Space
+		android:id="@+id/mainBlankSpace1"
+		android:layout_width="32dp"
+		android:layout_height="28dp"
+		android:layout_alignParentRight="true"
+		android:layout_alignParentBottom="true"
+		/>
+
+	<LinearLayout
+		android:id="@+id/linSnackBar1"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:layout_marginBottom="66dp"
+		android:background="@drawable/snackbar_default_bg_white"
+		android:baselineAligned="false"
+		android:elevation="2dp"
+		android:orientation="horizontal"
+		android:paddingLeft="16dp"
+		android:translationZ="2dp"
+		android:visibility="gone"
+		tools:visibility="visible"
+		>
+
+		<TextView
+			android:id="@+id/mainSnackBarTv1"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:layout_marginRight="80dp"
+			android:ellipsize="end"
+			android:gravity="center_vertical"
+			android:singleLine="true"
+			android:text="@string/ui_brevent_is_unavailable"
+			android:textColor="?darkModeTextcl02"
+			/>
+
+		<Button
+			android:layout_width="80dp"
+			android:layout_height="match_parent"
+			android:layout_marginLeft="-80dp"
+			android:background="@null"
+			android:ellipsize="none"
+			android:gravity="right|center_vertical"
+			android:onClick="openBrevent"
+			android:paddingRight="16dp"
+			android:singleLine="true"
+			android:text="@string/ui_open_brevent"
+			android:textColor="?android:attr/colorAccent"
+			android:textStyle="bold"
+			/>
+
+	</LinearLayout>
+
+
+<!--	app:layout_behavior="com.wu.allen.zhuanlan.util.ScrollAwareFABBehavior"-->
+
+
+</RelativeLayout>
+

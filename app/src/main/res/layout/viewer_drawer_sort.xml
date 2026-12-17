@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:background="?darkModeColor"
+	android:orientation="vertical"
+	android:baselineAligned="false"
+	tools:paddingLeft="71dp"
+	tools:background="#888"
+	>
+
+	<View
+		android:id="@+id/drawerStatusBar"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:background="@color/transBColor40"
+		tools:layout_height="24dp"
+		tools:visibility="gone"
+		/>
+
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:baselineAligned="false"
+		android:paddingRight="10dp"
+		tools:background="?darkModeColor"
+		>
+
+		<TextView
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:layout_weight="1.0"
+			android:gravity="bottom"
+			android:paddingLeft="16dp"
+			android:paddingBottom="6dp"
+			android:textSize="15sp"
+			android:text="@string/ui_sort_by"
+			android:textColor="?darkModeColor03"
+			android:textStyle="bold"
+			/>
+
+		<Button
+			android:id="@+id/sort_check"
+			style="?android:attr/borderlessButtonStyle"
+			android:layout_width="wrap_content"
+			android:layout_height="@dimen/touch_target"
+			android:gravity="bottom|center_horizontal"
+			android:paddingBottom="6dp"
+			android:background="@drawable/btn_noradius_white"
+			android:text="@string/ui_ascending"
+			android:textColor="?darkModeColor03"
+			android:textSize="15sp"
+			android:singleLine="true"
+
+			android:textStyle="normal"
+			/>
+
+	</LinearLayout>
+
+	<HorizontalScrollView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:scrollbars="none"
+		android:requiresFadingEdge="horizontal"
+		android:fadingEdgeLength="56dp"
+		tools:background="?darkModeColor"
+		>
+
+		<RadioGroup
+			android:id="@+id/sort_RadioGroup"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:paddingLeft="5dp"
+			android:paddingRight="12dp"
+			>
+
+			<RadioButton
+				android:id="@+id/sort_name"
+				style="@style/SortRadioBtnOval"
+				android:drawableTop="@drawable/round_sort_icon1"
+				android:checked="true"
+				android:text="@string/ui_name"
+				/>
+
+			<RadioButton
+				android:id="@+id/sort_pkg"
+				style="@style/SortRadioBtnOval"
+				android:drawableTop="@drawable/round_sort_icon2"
+				android:text="@string/ui_path"
+				/>
+
+			<RadioButton
+				android:id="@+id/sort_install_date"
+				style="@style/SortRadioBtnOval"
+				android:drawableTop="@drawable/round_sort_icon3"
+				android:visibility="gone"
+				android:text="@string/ui_created"
+				/>
+
+			<RadioButton
+				android:id="@+id/sort_update_date"
+				style="@style/SortRadioBtnOval"
+				android:visibility="gone"
+				android:drawableTop="@drawable/round_sort_icon4"
+				android:text="@string/ui_update_date"
+				/>
+
+			<RadioButton
+				android:id="@+id/sort_apk_size"
+				style="@style/SortRadioBtnOval"
+				android:drawableTop="@drawable/round_sort_icon5"
+				android:text="@string/ui_file_size"
+				/>
+			<Space
+				android:layout_width="4dp"
+				android:layout_height="2dp"
+				/>
+
+
+		</RadioGroup>
+
+	</HorizontalScrollView>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:background="?darkModeColor02"
+		/>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:paddingRight="10dp"
+		android:baselineAligned="false"
+		tools:background="?darkModeColor"
+		>
+
+		<TextView
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:layout_weight="1.0"
+			android:gravity="center_vertical"
+			android:paddingLeft="16dp"
+			android:text="@string/ui_filter"
+			android:textColor="?darkModeColor03"
+			android:id="@+id/tvListSize"
+			android:textSize="15sp"
+			android:textStyle="bold"
+			/>
+
+		<Button
+			style="?android:attr/borderlessButtonStyle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:background="@drawable/btn_noradius_white"
+			android:text="@string/ui_reset_filters"
+			android:textColor="?darkModeColor03"
+			android:id="@+id/leftDrawerBtnResetFilter"
+			android:textSize="15sp"
+
+			android:singleLine="true"
+			/>
+
+	</LinearLayout>
+
+	<ScrollView
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:overScrollMode="never"
+		tools:background="?darkModeColor"
+		tools:scrollbars="none"
+		>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:baselineAligned="false"
+			android:paddingLeft="8dp"
+			android:paddingBottom="48dp"
+			>
+
+			<TextView
+				android:text="@string/ui_type"
+				android:paddingTop="4dp"
+				style="@style/SortLabelTextView1"
+				/>
+
+			<com.lrqibazc.apkexport.view.RadioGroupEx
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:id="@+id/filterRGFileType"
+				>
+
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_AllType"
+					android:checked="true"
+					android:text="@string/ui_all"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeXML"
+					android:text="@string/ui_xml"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+						android:id="@+id/filter_CB_TypeSO"
+					android:text="@string/ui_so"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeDex"
+					android:text="@string/ui_dex"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeImage"
+					android:text="@string/ui_images"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeFont"
+					android:text="@string/ui_fonts"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeHtml"
+					android:text="@string/ui_web_pages"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeText"
+					android:text="@string/ui_text"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeVideo"
+					android:text="@string/ui_video"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_TypeAudio"
+					android:text="@string/ui_audio"
+					/>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_Other1"
+					android:text="@string/ui_other_alt"
+					/>
+			</com.lrqibazc.apkexport.view.RadioGroupEx>
+
+			<TextView
+				android:text="@string/ui_file_format"
+				style="@style/SortLabelTextView1"
+				/>
+
+			<com.lrqibazc.apkexport.view.RadioGroupEx
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:id="@+id/filter_RG_FileExt"
+				>
+
+				<CheckBox
+					style="@style/ChipCheckBox1"
+					android:id="@+id/filter_CB_AllExt"
+					android:checked="true"
+					android:text="@string/ui_all"
+					/>
+
+
+			</com.lrqibazc.apkexport.view.RadioGroupEx>
+			<TextView
+				style="@style/SortLabelTextView1"
+				android:text="@string/ui_starred_folders"
+				/>
+
+			<com.lrqibazc.apkexport.view.RadioGroupEx
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:id="@+id/filter_RG_Folder1"
+				>
+
+				<RadioButton
+					android:id="@+id/filter_Rb_AllFolder1"
+					style="@style/ChipRadioBtn1"
+					android:checked="true"
+					android:text="@string/ui_all"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Assets"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_assets"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Drawable"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_drawable"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Nodpi"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_nodpi"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Color"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_color"
+					/>
+
+			</com.lrqibazc.apkexport.view.RadioGroupEx>
+
+			<TextView
+				android:text="@string/ui_file_size"
+				style="@style/SortLabelTextView1"
+				/>
+
+			<com.lrqibazc.apkexport.view.RadioGroupEx
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:id="@+id/filter_RG_FileSize"
+				>
+
+				<RadioButton
+					android:id="@+id/filter_RB_AllSize"
+					style="@style/ChipRadioBtn1"
+					android:checked="true"
+					android:text="@string/ui_all"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Less1k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_under_1kb_or_less"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Less5k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_5kb_or_less"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Less15k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_15kb_or_less"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Greater1k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_1kb_or_more"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Greater5k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_5kb_or_more"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Greater15k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_15kb_or_more"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Greater100k"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_100kb_or_more"
+					/>
+
+				<RadioButton
+					android:id="@+id/filter_RB_Greater1m"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_1mb_or_more"
+					/>
+				<RadioButton
+					android:id="@+id/filter_RB_Greater50m"
+					style="@style/ChipRadioBtn1"
+					android:text="@string/ui_50mb_or_more"
+					/>
+			</com.lrqibazc.apkexport.view.RadioGroupEx>
+
+
+
+		</LinearLayout>
+
+	</ScrollView>
+
+</LinearLayout>
+

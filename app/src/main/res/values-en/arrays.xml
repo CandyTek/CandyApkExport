@@ -1,0 +1,145 @@
+<resources>
+	<string-array name="ItemStyles">
+		<item>Default</item>
+		<item>Orange</item>
+		<item>Plain 1</item>
+		<item>Plain 2</item>
+		<item>Theme color 1</item>
+		<item>Theme color 2</item>
+		<item>Card 1</item>
+		<item>Card 2</item>
+		<item>Card 3</item>
+		<item>Card 4</item>
+		<item>Card 5</item>
+		<item>Card 6</item>
+		<item>Card 7</item>
+		<item>Card 8</item>
+		<item>Card 9</item>
+		<item>Card 10</item>
+		<item>Card 11</item>
+		<item>List 1</item>
+		<item>List 2</item>
+		<item>List 3</item>
+		<item>List 4</item>
+		<item>List 5</item>
+		<item>List 6</item>
+	</string-array>
+	<string-array name="sortName">
+		<item>Name (A–Z)</item>
+		<item>Name (Z–A)</item>
+		<item>Package (A–Z)</item>
+		<item>Package (Z–A)</item>
+		<item>Installed (newest first)</item>
+		<item>Installed (oldest first)</item>
+		<item>Updated (newest first)</item>
+		<item>Updated (oldest first)</item>
+		<item>Size (largest first)</item>
+		<item>Size (smallest first)</item>
+		<item>Remember last choice</item>
+	</string-array>
+	<string-array name="iconCache1">
+		<item>Lossless 192 · ~9.9 MB</item>
+		<item>WebP 95, 192 · ~4.0 MB</item>
+		<item>WebP 95, 144 · ~3.0 MB</item>
+		<item>WebP 80, 144 · ~2.5 MB</item>
+		<item>WebP 90, 120 · ~2.5 MB</item>
+		<item>WebP 80, 120 · ~2.3 MB</item>
+		<item>WebP 50, 120 · ~2.0 MB</item>
+		<item>JPEG 50 · ~2.0 MB</item>
+		<item>JPEG 20 · ~1.3 MB</item>
+		<item>Low quality JPEG · ~0.6 MB</item>
+	</string-array>
+	<string-array name="pinyin1">
+		<item>Full pinyin</item>
+		<item>Sogou double pinyin</item>
+		<item>Microsoft double pinyin</item>
+		<item>Ziranma</item>
+		<item>Smart ABC</item>
+		<item>Pinyin Plus</item>
+		<item>Ziguang</item>
+		<item>Xiaohe</item>
+		<item>National standard</item>
+		<item>Layout notes\nUse Z in place of the semicolon key.\nMicrosoft uses T for ue.\nSmart ABC uses M for ue.</item>
+	</string-array>
+	<string-array name="DarkList">
+		<item>Follow the system</item>
+		<item>Follow battery saver</item>
+		<item>Scheduled (19:00–07:00)</item>
+		<item>Always on</item>
+		<item>Always off</item>
+	</string-array>
+	<string-array name="RandomTheme">
+		<item>Exclude light and pink themes</item>
+		<item>Exclude light themes</item>
+		<item>All themes</item>
+	</string-array>
+	<string-array name="ClickMenuRadiusSize">
+		<item>32 dp</item>
+		<item>24 dp</item>
+		<item>20 dp (default)</item>
+		<item>16 dp</item>
+		<item>12 dp</item>
+		<item>8 dp</item>
+		<item>4 dp</item>
+		<item>2 dp</item>
+		<item>0 dp</item>
+	</string-array>
+	<string-array name="DrawerBgList">
+		<item>Default image</item>
+		<item>Theme color</item>
+		<item>Theme color 2</item>
+		<item>Choose an image</item>
+		<item>None</item>
+	</string-array>
+	<string-array name="MainBgList">
+		<item>Default</item>
+		<item>Primary color</item>
+		<item>Choose a color</item>
+		<item>Choose an image</item>
+		<item>Does not apply in dark mode</item>
+	</string-array>
+	<string-array name="fastClick">
+		<item>App menu</item>
+		<item>Export app</item>
+		<item>Share app</item>
+		<item>Send directly</item>
+		<item>App info</item>
+		<item>View in app store</item>
+		<item>QR code</item>
+		<item>Open app</item>
+		<item>Copy package name</item>
+		<item>Browse APK contents</item>
+		<item>View manifest</item>
+		<item>Freeze or unfreeze</item>
+		<item>Summary</item>
+		<item>Activities</item>
+		<item>Hide app</item>
+		<item>Uninstall app</item>
+	</string-array>
+	<string-array name="theme_colors">
+		<item>White</item>
+		<item>Blue-gray</item>
+		<item>Blue</item>
+		<item>Brown</item>
+		<item>Purple</item>
+		<item>Green</item>
+		<item>Pink</item>
+		<item>Red</item>
+		<item>Yellow</item>
+		<item>Black</item>
+		<item>Blush</item>
+	</string-array>
+	<string-array name="theme_nicknames">
+		<item>Snow</item>
+		<item>Slate</item>
+		<item>Sky</item>
+		<item>Mocha</item>
+		<item>Lilac</item>
+		<item>Mint</item>
+		<item>Rose</item>
+		<item>Ruby</item>
+		<item>Sunshine</item>
+		<item>Ebony</item>
+		<item>Petal</item>
+	</string-array>
+</resources>

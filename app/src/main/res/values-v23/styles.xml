@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+	<style name="mainList" parent="@android:style/Widget.Material.ListView">
+		<item name="android:listSelector">@android:color/transparent</item>
+	</style>
+
+	<style name="WhiteTheme" parent="@android:style/Theme.Material.Light">
+		<item name="android:colorPrimary">@color/whiteff</item>
+		<item name="android:colorPrimaryDark">?android:colorPrimary</item>
+		<item name="android:colorAccent">@color/lightTVColor</item>
+
+		<item name="selectedColor">@color/graycc</item>
+		<item name="darkModeWhiteAndBlack1">#000</item>
+		<item name="darkModeColor03">@color/darkModeText01</item>
+		<item name="darkModeTVDefColor10">@color/lightTVColor</item>
+		<item name="darkModeTVDefColor7">@color/lightTVColor7</item>
+		<item name="darkModeColor02">@color/darkModeRound01</item>
+		<item name="dModeColorE0">#e0e0e0</item>
+		<item name="darkModeColor">@color/darkModeBg01</item>
+		<item name="whiteColor01">@color/black00</item>
+		<item name="darkModeTextcl01">@color/darkbluetextcl</item>
+		<item name="darkModeTextcl02">@color/black00</item>
+		<!--		<item name="darkModeColorFloating">?android:attr/colorBackgroundFloating</item>-->
+		<item name="darkModeColorFloating">?android:attr/colorBackgroundFloating</item>
+		<item name="list_divider_opacity_material">#1f000000</item>
+
+		<item name="android:navigationBarColor">@color/whiteff</item>
+		<item name="android:actionModeBackground">@null</item>
+		<item name="android:actionModeCloseDrawable">@drawable/ic_close_24</item>
+		<item name="android:actionBarDivider">@null</item>
+		<item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+		<item name="android:actionOverflowMenuStyle">@style/ActionbarPopup</item>
+		<item name="android:actionMenuTextAppearance">@style/ActionBarTitleText</item>
+		<item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+		<item name="android:windowLightStatusBar">true</item>
+		<item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+		<item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+		<item name="android:searchViewStyle">@style/AppAutoCompleteTextView</item>
+		<item name="android:actionBarSize">60dp</item>
+	</style>
+
+	<style name="DarkMode01" parent="@android:style/Theme.Material">
+		<item name="android:colorPrimary">@color/dark01_primary</item>
+		<item name="android:colorPrimaryDark">@color/dark01_primary</item>
+		<item name="android:colorAccent">#bbbbbb</item>
+
+		<item name="selectedColor">@color/black_primary_choice</item>
+		<item name="darkModeColor03">@color/darkModeText02</item>
+		<item name="darkModeTVDefColor10">@color/darkTVColor</item>
+		<item name="darkModeTVDefColor7">@color/darkTVColor7</item>
+		<item name="darkModeColor02">@color/darkModeRound02</item>
+		<item name="dModeColorE0">#444444</item>
+		<item name="darkModeColor">@color/darkModeBg02</item>
+		<item name="whiteColor01">@color/whiteff</item>
+		<item name="darkModeTextcl01">@color/grayad</item>
+		<item name="darkModeTextcl02">@color/grayad</item>
+		<item name="darkModeWhiteAndBlack1">#fff</item>
+		<item name="darkModeColorFloating">@color/bg_color_floating_dark</item>
+		<item name="list_divider_opacity_material">#1fffffff</item>
+		<!--这里还没适配23以下-->
+		<item name="android:navigationBarColor">@color/dark01_primary</item>
+		<item name="android:actionModeCloseDrawable">@drawable/ic_close_24</item>
+		<item name="android:actionModeBackground">@null</item>
+		<item name="android:actionBarDivider">@null</item>
+		<item name="android:windowBackground">@color/darkModeText01</item>
+		<item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+		<item name="android:actionOverflowMenuStyle">@style/ActionbarPopup</item>
+		<item name="android:actionMenuTextAppearance">@style/ActionBarTitleText</item>
+		<item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+		<item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+		<item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+		<item name="android:actionBarSize">60dp</item>
+	</style>
+
+
+</resources>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	>
+
+	<LinearLayout
+		android:id="@+id/itemLinearLayoutShadows1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="12dp"
+		android:layout_marginTop="6dp"
+		android:layout_marginRight="12dp"
+		android:layout_marginBottom="6dp"
+		android:background="@drawable/appitem_card1_bg"
+		android:baselineAligned="false"
+		android:elevation="1.9dp"
+		style="@style/PressFeedback"
+		android:gravity="center"
+		android:minHeight="72dp"
+		android:orientation="horizontal"
+		>
+
+		<LinearLayout
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:baselineAligned="false"
+			android:gravity="top"
+			android:minHeight="127dp"
+			android:orientation="vertical"
+			android:paddingLeft="14dp"
+			android:paddingTop="13.5dp"
+			android:paddingRight="8dp"
+			android:paddingBottom="11dp"
+			>
+
+			<TextView
+				android:id="@+id/tvAppLabel"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:textColor="?darkModeColor03"
+				android:textSize="22sp"
+				android:textStyle="bold"
+				tools:text="Apk 导出工具"
+				/>
+
+			<TextView
+				android:id="@+id/tvPkgName"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="2dp"
+				android:textColor="?darkModeColor03"
+				android:textSize="13sp"
+				tools:text="com.lrqibazc.apkexport"
+				/>
+
+			<TextView
+				android:id="@+id/tvVersion"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="2.5dp"
+				android:textColor="?darkModeColor03"
+				android:textSize="13sp"
+				tools:text="2.0 Beta3(7)"
+				/>
+
+			<TextView
+				android:id="@+id/tvApptime"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="2.5dp"
+				android:textColor="?darkModeColor03"
+				android:textSize="12sp"
+				tools:text="2022-09-22"
+				/>
+
+			<TextView
+				android:id="@+id/tvAppsize"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="2.5dp"
+				android:textColor="?darkModeColor03"
+				android:textSize="12sp"
+				tools:text="750 KB"
+				/>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="wrap_content"
+			android:layout_height="match_parent"
+			android:baselineAligned="false"
+			android:orientation="vertical"
+			android:paddingTop="13.5dp"
+			android:paddingRight="16dp"
+			android:paddingBottom="11dp"
+			>
+
+
+			<ImageView
+				android:id="@+id/browseappitemImageView1"
+				android:layout_width="70sp"
+				android:layout_height="70sp"
+				android:adjustViewBounds="true"
+				tools:ignore="ContentDescription"
+				tools:src="@drawable/ic_launcher_round"
+				/>
+
+			<!--这玩意tm的有毒，系统调成字体最小的时候，它不好使，其他字体都好使-->
+			<Space
+				android:layout_width="1dp"
+				android:layout_height="0dp"
+				android:layout_weight="1"
+				android:minHeight="0dp"
+				/>
+
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:baselineAligned="false"
+				android:gravity="right"
+				android:orientation="horizontal"
+				>
+
+				<ImageView
+					android:id="@+id/browseappitemImageView99"
+					android:layout_width="26sp"
+					android:layout_height="26sp"
+					android:src="@drawable/ic_send_iconfont"
+					tools:ignore="ContentDescription"
+					/>
+
+				<Space
+					android:layout_width="0dp"
+					android:layout_height="1dp"
+					android:layout_weight="1"
+					/>
+
+				<ImageView
+					android:layout_width="26sp"
+					android:layout_height="26sp"
+					android:src="@drawable/ic_dots_item3"
+					tools:ignore="ContentDescription"
+					/>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</LinearLayout>
+

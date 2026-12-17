@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	>
+
+<!--	<ImageView-->
+<!--		android:layout_width="match_parent"-->
+<!--		android:layout_height="12dp"-->
+<!--		android:background="@drawable/shadows04"-->
+<!--		/>-->
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:background="#50888888"
+		/>
+
+
+	<TextView
+		android:id="@android:id/title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingLeft="12dp"
+		android:paddingTop="28dp"
+		android:paddingBottom="16dp"
+		tools:text="常规"
+		android:textColor="?android:attr/colorAccent"
+		android:textSize="16sp"
+		android:textStyle="bold"
+		/>
+
+
+</LinearLayout>
+

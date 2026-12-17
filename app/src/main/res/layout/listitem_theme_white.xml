@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:paddingLeft="16dp"
+	android:paddingTop="8dp"
+	android:paddingRight="16dp"
+	android:paddingBottom="8dp"
+	android:clickable="true"
+	android:focusable="true"
+	style="@style/PressFeedback"
+	android:orientation="vertical"
+	android:id="@+id/themeListHeaderLin1"
+	>
+
+	<LinearLayout
+		android:id="@+id/color_topbar1"
+		android:layout_width="match_parent"
+		android:layout_height="25dp"
+		android:gravity="right|center_vertical"
+		android:orientation="horizontal"
+		android:paddingRight="8dp"
+		android:background="#fefefe"
+		android:baselineAligned="false"
+		>
+
+		<ImageView
+			android:layout_width="18dp"
+			android:layout_height="18dp"
+			android:layout_marginRight="-2dp"
+			android:src="@drawable/ic_twotone_signal_wifi_3_bar_24"
+			android:tint="#646464"
+			tools:ignore="ContentDescription"
+			/>
+
+		<ImageView
+			android:layout_width="18dp"
+			android:layout_height="18dp"
+			android:src="@drawable/ic_twotone_signal_cellular_3_bar_24"
+			android:tint="#646464"
+			tools:ignore="ContentDescription"
+			/>
+
+		<ImageView
+			android:layout_width="18dp"
+			android:layout_height="18dp"
+			android:layout_marginRight="2dp"
+			android:src="@drawable/ic_baseline_battery_full2_24"
+			android:tint="#646464"
+			tools:ignore="ContentDescription"
+			/>
+
+		<TextView
+			android:id="@+id/tv_pkg_name"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/ui_12_30"
+			android:contentDescription="@string/ui_blank"
+			android:textColor="#646464"
+			android:textSize="16dp"
+			tools:ignore="HardcodedText,SpUsage"
+			/>
+
+
+	</LinearLayout>
+
+	<LinearLayout
+		android:id="@+id/color_topbar2"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:background="#fefefe"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:paddingLeft="16dp"
+		android:paddingRight="16dp"
+		>
+
+		<ImageView
+			android:layout_width="24dp"
+			android:layout_height="24dp"
+			android:src="@drawable/ic_menu"
+			android:tint="#000"
+			tools:ignore="ContentDescription"
+			/>
+
+
+		<TextView
+			android:id="@+id/tv_color_name"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="32dp"
+			android:layout_weight="1"
+			android:ellipsize="none"
+			android:singleLine="true"
+			android:text="@string/ui_white"
+			android:textColor="#000"
+			android:textSize="19dp"
+			android:textStyle="bold"
+			tools:ignore="SpUsage"
+			/>
+
+		<ImageView
+			android:layout_width="24dp"
+			android:layout_height="24dp"
+			android:layout_marginRight="24dp"
+			android:src="@drawable/ic_magnify_outline"
+			android:tint="#000"
+			tools:ignore="ContentDescription"
+			/>
+
+		<ImageView
+			android:layout_width="24dp"
+			android:layout_height="24dp"
+			android:src="@drawable/ic_dots_vertical"
+			android:tint="#000"
+			tools:ignore="ContentDescription"
+			/>
+
+
+	</LinearLayout>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="3.2dp"
+		android:background="@drawable/shadows02"
+		android:visibility="visible"
+		/>
+
+	<LinearLayout
+		android:id="@+id/themeAppItem"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:paddingBottom="16dp"
+		android:visibility="gone"
+		tools:visibility="visible"
+		>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="10dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginRight="10dp"
+			android:layout_marginBottom="4.5dp"
+			android:background="@drawable/appitem_default_bg"
+			android:elevation="2dp"
+			style="@style/PressFeedback"
+			android:gravity="center"
+			android:minHeight="60dp"
+			android:orientation="horizontal"
+			android:paddingLeft="12dp"
+			android:paddingTop="11.5dp"
+			android:paddingBottom="12dp"
+			>
+
+			<View
+				android:layout_width="60dp"
+				android:layout_height="60dp"
+				android:layout_marginRight="12dp"
+				android:background="@drawable/shape_openitem"
+				/>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:paddingRight="8dp"
+				>
+
+				<View
+					android:layout_width="105dp"
+					android:layout_height="17dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+				<View
+					android:layout_width="120dp"
+					android:layout_height="17dp"
+					android:layout_marginTop="4dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+
+				<View
+					android:layout_width="70dp"
+					android:layout_height="17dp"
+					android:layout_marginTop="4dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="10dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginRight="10dp"
+			android:layout_marginBottom="4.5dp"
+			android:background="@drawable/appitem_default_bg"
+			android:elevation="2dp"
+			style="@style/PressFeedback"
+			android:gravity="center"
+			android:minHeight="60dp"
+			android:orientation="horizontal"
+			android:paddingLeft="12dp"
+			android:paddingTop="11.5dp"
+			android:paddingBottom="12dp"
+			>
+
+			<View
+				android:layout_width="60dp"
+				android:layout_height="60dp"
+				android:layout_marginRight="12dp"
+				android:background="@drawable/shape_openitem"
+				/>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:paddingRight="8dp"
+				>
+
+				<View
+					android:layout_width="105dp"
+					android:layout_height="17dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+				<View
+					android:layout_width="120dp"
+					android:layout_height="17dp"
+					android:layout_marginTop="4dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+
+				<View
+					android:layout_width="70dp"
+					android:layout_height="17dp"
+					android:layout_marginTop="4dp"
+					android:background="@drawable/shape_openitem"
+					/>
+
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+
+
+
+</LinearLayout>
+

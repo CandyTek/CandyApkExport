@@ -1,0 +1,129 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	>
+
+	<ListView
+		android:id="@+id/listviewApp2333"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:choiceMode="multipleChoiceModal"
+		android:clipToPadding="false"
+		android:divider="@null"
+		android:drawSelectorOnTop="true"
+		android:fastScrollEnabled="true"
+		android:fitsSystemWindows="true"
+		android:overScrollMode="never"
+		tools:animateLayoutChanges="false"
+		tools:layoutAnimation="@null"
+		tools:listitem="@layout/listitem_xml_sel"
+		/>
+
+	<Space
+		android:id="@+id/topBarSpace"
+		android:layout_width="1dp"
+		android:layout_height="0dp"
+		tools:layout_height="48dp"
+		/>
+
+
+	<View
+		android:id="@+id/actionBarShadows"
+		android:layout_width="match_parent"
+		android:layout_height="3.2dp"
+		android:layout_below="@+id/topBarSpace"
+		android:background="@drawable/shadows02"
+		android:visibility="gone"
+		tools:visibility="visible"
+		/>
+
+	<ImageButton
+		android:contentDescription="@string/ui_batch_export"
+		android:id="@+id/browseapplistImageButton2"
+		style="@style/FloatBtn1"
+		android:stateListAnimator="@animator/floating_btn"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_toStartOf="@+id/mainBlankSpace1"
+		android:onClick="bottomBarExportBtn"
+		android:src="@drawable/ic_package_down_white"
+		android:visibility="invisible"
+		tools:visibility="visible"
+		/>
+
+	<LinearLayout
+		android:id="@+id/mainTaskProgreeLin1"
+		android:layout_width="184dp"
+		android:layout_height="48dp"
+		android:layout_below="@+id/topBarSpace"
+		android:layout_alignParentRight="true"
+		android:layout_marginTop="8dp"
+		android:layout_marginRight="16dp"
+		android:background="@drawable/appitem_default_bg"
+		android:baselineAligned="false"
+		android:elevation="3dp"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:paddingLeft="10dp"
+		android:translationZ="3dp"
+		android:visibility="invisible"
+		tools:visibility="visible"
+		>
+
+		<ProgressBar
+			android:id="@+id/progressTaskBar"
+			style="@android:style/Widget.Material.ProgressBar"
+			android:layout_width="40dp"
+			android:layout_height="40dp"
+			android:indeterminate="false"
+			android:indeterminateOnly="false"
+			android:max="100"
+			android:progress="0"
+			android:progressDrawable="@drawable/progress_circle_custom3"
+			android:rotation="-90"
+			tools:progress="50"
+			/>
+
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:baselineAligned="false"
+			android:gravity="center_vertical"
+			android:orientation="vertical"
+			android:paddingLeft="8dp"
+			>
+
+			<TextView
+				android:id="@+id/progressText"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="none"
+				android:singleLine="true"
+				android:text="@string/ui_zero"
+				android:textSize="16sp"
+				tools:text="34%  剩余: 1012"
+				/>
+
+			<TextView
+				android:id="@+id/progressText2"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:singleLine="true"
+				android:textSize="12sp"
+				tools:text="任务进行中..."
+				/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<Space
+		android:id="@+id/mainBlankSpace1"
+		android:layout_width="32dp"
+		android:layout_height="28dp"
+		android:layout_alignParentRight="true"
+		android:layout_alignParentBottom="true"
+		/>
+
+</RelativeLayout>

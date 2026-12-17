@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:baselineAligned="false"
+	android:orientation="vertical"
+	>
+
+	<LinearLayout
+		android:id="@+id/itemLinearLayoutShadows1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@drawable/appitem_card2_bg"
+		android:baselineAligned="false"
+		style="@style/PressFeedback"
+		android:gravity="center"
+		android:minHeight="56dp"
+		android:orientation="horizontal"
+		android:paddingLeft="14dp"
+		android:paddingTop="11.5dp"
+		android:paddingRight="12dp"
+		android:paddingBottom="12dp"
+		>
+
+		<ImageView
+			android:id="@+id/browseappitemImageView1"
+			android:layout_width="60sp"
+			android:layout_height="60sp"
+			android:layout_marginRight="12dp"
+			tools:ignore="ContentDescription"
+			tools:src="@drawable/ic_launcher_round"
+			/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:baselineAligned="false"
+			android:orientation="vertical"
+			>
+
+			<TextView
+				android:id="@+id/tvAppLabel"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingBottom="1sp"
+				android:textColor="?attr/darkModeTVDefColor10"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				tools:text="Apk 导出工具"
+				/>
+
+			<TextView
+				android:id="@+id/tvPkgName"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:textSize="14sp"
+				tools:text="com.lrqibazc.apkexport"
+				/>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:baselineAligned="false"
+				android:orientation="horizontal"
+				android:paddingTop="1dp"
+				>
+
+				<TextView
+					android:id="@+id/tvVersion"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginRight="65sp"
+					android:ellipsize="end"
+					android:singleLine="true"
+					android:textSize="14sp"
+					tools:text="2.0 Beta3(7)"
+					/>
+
+				<TextView
+					android:id="@+id/tvAppsize"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="-65sp"
+					android:ellipsize="none"
+					android:paddingLeft="8sp"
+					android:singleLine="true"
+					android:textSize="14sp"
+					tools:text="750 KB"
+					/>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<ImageView
+		android:layout_width="match_parent"
+		android:layout_height="12.3dp"
+		android:background="@drawable/shadows01"
+		tools:ignore="ContentDescription"
+		/>
+
+	<TextView
+		android:id="@+id/tvApptime"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		/>
+
+
+</LinearLayout>
+

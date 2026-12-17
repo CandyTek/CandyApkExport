@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	tools:background="#999999"
+	tools:gravity="bottom"
+	>
+
+
+	<LinearLayout
+		android:id="@+id/ClickMenuTopBar1"
+		android:layout_width="match_parent"
+		android:layout_height="24dp"
+		android:paddingTop="12dp"
+		android:background="@drawable/menu_click_topbar"
+		android:gravity="top|center_horizontal"
+		android:orientation="horizontal"
+		android:baselineAligned="false"
+		>
+
+		<View
+			android:layout_width="30dp"
+			android:layout_height="4.7dp"
+			android:background="@drawable/menu_bar_shape1"
+			/>
+	</LinearLayout>
+
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor"
+		android:orientation="horizontal"
+		android:paddingLeft="8dp"
+		android:paddingRight="8dp"
+		>
+
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/round_icon_bg14"
+			android:text="@string/ui_export_icons"
+			android:onClick="multiBtnExportAppIcon"
+			/>
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/ic_mutli_feature_icon_text"
+			android:text="@string/ui_export_details"
+			android:onClick="multiBtnExportTxt"
+			android:id="@+id/multiMenuBtn02"
+			/>
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/round_icon_bg12"
+			android:text="@string/ui_copy_package_name"
+			android:onClick="multiBtnCopyPkgName"
+			/>
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/round_icon_bg2"
+			android:text="@string/ui_share_collection_planned"
+			/>
+
+
+	</LinearLayout>
+
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor"
+		android:orientation="horizontal"
+		android:paddingLeft="8dp"
+		android:paddingRight="8dp"
+		>
+
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/round_icon_bg23"
+			android:text="@string/ui_hide_selected"
+			android:onClick="multiBtnHideApp"
+			/>
+
+		<Button
+			style="@style/BottomShBtn1"
+			android:drawableTop="@drawable/round_icon_bg24"
+			android:text="@string/ui_copy_uninstall_commands"
+			android:onClick="multiBtnUninstallAppShellCommand"
+			/>
+		
+		<Button
+			style="@style/BottomShBtn1"
+			android:visibility="invisible"
+			android:text="@string/ui_spacer"
+			/>
+		<!--		批量卸载应用-->
+		<Button
+			style="@style/BottomShBtn1"
+			android:visibility="invisible"
+			android:text="@string/ui_spacer"
+			/>
+
+
+	</LinearLayout>
+	<!--	批量创建快捷方式-->
+
+
+	<Button
+		android:id="@+id/btn_bottomsh_more01"
+		style="?android:attr/borderlessButtonStyle"
+		android:layout_width="match_parent"
+		android:layout_height="57dp"
+		android:background="@drawable/btn_noradius_gray2"
+		android:gravity="right|center"
+		android:paddingRight="30dp"
+		android:text=""
+		android:contentDescription="@string/ui_spacer"
+		android:textColor="?attr/darkModeTVDefColor10"
+		android:textSize="20sp"
+		/>
+
+</LinearLayout>
+

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/itemLinearLayoutShadows1"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:background="@drawable/appitem_list1_bg"
+	style="@style/PressFeedback"
+	android:orientation="vertical"
+	>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center"
+		android:orientation="horizontal"
+		android:paddingLeft="10dp"
+		android:paddingTop="7dp"
+		android:paddingBottom="7dp"
+		android:paddingRight="8dp"
+		>
+
+		<ImageView
+			android:id="@+id/browseappitemImageView1"
+			android:layout_width="48sp"
+			android:layout_height="48sp"
+			tools:ignore="ContentDescription"
+			tools:src="@drawable/ic_launcher_round"
+			/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:paddingLeft="8dp"
+			android:baselineAligned="false"
+			>
+
+			<TextView
+				android:id="@+id/tvAppLabel"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="end"
+				android:singleLine="true"
+				android:textColor="?darkModeColor03"
+				android:textSize="15sp"
+				tools:text="Apk 导出工具"
+				/>
+
+
+			<TextView
+				android:id="@+id/tvVersion"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:ellipsize="end"
+				android:singleLine="true"
+				android:textColor="?attr/darkModeTVDefColor10"
+				android:textSize="12sp"
+				tools:text="2.0 Beta3(7)"
+				/>
+
+			<TextView
+				android:id="@+id/tvAppsize"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:textColor="?attr/darkModeTVDefColor10"
+				android:textSize="12sp"
+				tools:text="750 KB"
+				/>
+
+			<TextView
+				android:id="@+id/tvApptime"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:visibility="gone"
+				/>
+
+			<TextView
+				android:id="@+id/tvPkgName"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:visibility="gone"
+				/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:background="#6FBCBCBC"
+		/>
+
+</LinearLayout>
+

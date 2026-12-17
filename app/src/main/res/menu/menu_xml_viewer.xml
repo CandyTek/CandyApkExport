@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<item
+		android:icon="@drawable/ic_package_down_menu"
+
+		android:id="@+id/save1"
+		android:title="@string/ui_save"
+		android:showAsAction="always"
+	/>
+
+	<item
+		android:icon="@drawable/ic_expand_vertical_24"
+
+		android:id="@+id/scrollbar1"
+		android:title="@string/ui_show_scrollbar"
+		android:showAsAction="always"
+	/>
+</menu>

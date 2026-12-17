@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent"
+	android:gravity="bottom"
+	android:orientation="vertical"
+	>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor"
+		android:orientation="vertical"
+		>
+
+		<LinearLayout
+			android:id="@+id/clickMenuTitleLin1"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="?darkModeColor"
+			android:paddingVertical="8dp"
+			android:orientation="vertical"
+			>
+			
+			<Button
+				android:id="@+id/mainClickMenuSubTitle1"
+				style="@style/ClickMenuTitle"
+				android:visibility="gone"
+				android:clickable="false"
+				/>
+
+			<Button
+				android:id="@+id/mainClickMenuTitle1"
+				style="@style/ClickMenuTitle"
+				android:layout_width="match_parent"
+				android:visibility="visible"
+				android:clickable="false"
+				android:layout_marginHorizontal="16dp"
+				/>
+		</LinearLayout>
+
+		<!--	一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout11"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuButtonBackup"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="exportSelectedApp"
+				android:text="@string/ui_export_app"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuButtonShare"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="shareSelectedApp"
+				android:text="@string/ui_share_app"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="sendSelectedApp"
+				android:text="@string/ui_send_directly"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="openSystemAppInfo"
+				android:text="@string/ui_app_information"
+				/>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+		</LinearLayout>
+
+		<!--	二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout12"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:gravity="top"
+			android:orientation="horizontal"
+			>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnAppMarket"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="openAppMarket"
+				android:text="@string/ui_view_in_store"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnQrCode"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="shareAppByQrCode"
+				android:text="@string/ui_qr_code"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="launchSelectedApp"
+				android:text="@string/ui_open_app"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="showAppDetails"
+				android:text="@string/ui_details"
+				/>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+		</LinearLayout>
+
+		<View
+			android:id="@+id/dialogclickmenuLinearLayoutDivi1"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginLeft="16dp"
+			android:layout_marginRight="16dp"
+			android:background="?darkModeColor02"
+			tools:visibility="visible"
+			android:visibility="gone"
+			/>
+		<!--	三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout14"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:visibility="gone"
+			tools:visibility="visible"
+			>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnParserApk"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="browseApk"
+				android:text="@string/ui_extract_resources"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnAMFile"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="viewManifest"
+				android:text="@string/ui_view_manifest"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnFrozenApp"
+				style="@style/BottomShBtnWearable1"
+				android:background="@drawable/btn_noradius_green"
+				android:onClick="freezeApp"
+				android:text="@string/ui_freeze"
+				android:visibility="gone"
+				tools:visibility="visible"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnUnFrozenApp"
+				style="@style/BottomShBtnWearable1"
+				android:background="@drawable/btn_noradius_green"
+				android:onClick="unfreezeApp"
+				android:text="@string/ui_unfreeze"
+				android:visibility="gone"
+				tools:visibility="visible"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuBtnUnFrozenExpand"
+				style="@style/BottomShBtnWearable1"
+				android:text="@string/ui_freeze_or_unfreeze"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="showAppActivities"
+				android:text="@string/ui_activities"
+				/>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+		</LinearLayout>
+
+		<!--	五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout15"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:visibility="gone"
+			tools:visibility="visible"
+			>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="queryMarkets"
+				android:text="@string/query_markets"
+				/>
+
+			<Button
+				style="@style/BottomShBtnWearable1"
+				android:onClick="showFavoritesUnavailable"
+				android:text="@string/ui_favorites_planned"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuHideBtn"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="hideSelectedApp"
+				android:text="@string/ui_hide_app"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuUninstallBtn"
+				style="@style/BottomShBtnWearable1"
+				android:onClick="uninstallSelectedApp"
+				android:text="@string/ui_uninstall_app"
+				/>
+
+			<Space
+				android:layout_width="14dp"
+				android:layout_height="@dimen/touch_target"
+				/>
+		</LinearLayout>
+
+		<View
+			android:id="@+id/dialogclickmenuLinearLayoutDivi2"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginLeft="16dp"
+			android:layout_marginRight="16dp"
+			android:background="?darkModeColor02"
+			android:visibility="gone"
+			/>
+
+	</LinearLayout>
+
+	<Button
+		android:id="@+id/btn_bottomsh_more01"
+		style="?android:attr/borderlessButtonStyle"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/touch_target"
+		android:background="@drawable/btn_noradius_white02"
+		android:gravity="right|center"
+		android:paddingRight="30dp"
+
+		android:text="@string/ui_ellipsis"
+		android:contentDescription="@string/ui_next_page"
+		android:textColor="?attr/darkModeTVDefColor10"
+		android:textSize="20sp"
+		/>
+
+	<View
+		android:id="@+id/blank_bottom1"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:background="?darkModeColor02"
+		/>
+
+</LinearLayout>
+

@@ -1,0 +1,34 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:context="com.lrqibazc.apkexport.ui.settings.OpenSourceLicenseActivity"
+	>
+
+	<ListView
+		android:id="@+id/listiewApp2333"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:divider="@null"
+		android:drawSelectorOnTop="true"
+		android:fastScrollEnabled="true"
+		android:fitsSystemWindows="true"
+		android:overScrollMode="never"
+		android:paddingTop="8dp"
+		android:nestedScrollingEnabled="true"
+		/>
+
+	<Space
+		android:id="@+id/topBarSpace"
+		android:layout_width="1dp"
+		android:layout_height="4dp"
+		/>
+
+	<View
+		android:id="@+id/actionBarShadows"
+		style="@style/ActionBarShadows"
+		tools:visibility="visible"
+		/>
+
+</RelativeLayout>

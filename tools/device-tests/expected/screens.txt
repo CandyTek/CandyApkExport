@@ -1,0 +1,157 @@
+== 20-zip-viewer
+FrameLayout android:id/content
+View drawerStatusBar
+TextView  排序依据
+Button sort_check 顺序排序
+RadioGroup sort_RadioGroup
+RadioButton sort_name 名称
+RadioButton sort_pkg 路径
+RadioButton sort_apk_size 文件大小
+Button leftDrawerBtnResetFilter 重置筛选
+TextView  类型
+RadioGroup filterRGFileType
+CheckBox filter_CB_AllType 全部
+CheckBox filter_CB_TypeXML XML
+CheckBox filter_CB_TypeSO SO
+CheckBox filter_CB_TypeDex DEX
+CheckBox filter_CB_TypeImage 图片
+CheckBox filter_CB_TypeFont 字体
+CheckBox filter_CB_TypeHtml 网页
+CheckBox filter_CB_TypeText 文本
+CheckBox filter_CB_TypeVideo 视频
+CheckBox filter_CB_TypeAudio 音频
+CheckBox filter_CB_Other1 其他
+TextView  文件格式
+RadioGroup filter_RG_FileExt
+CheckBox filter_CB_AllExt 全部
+TextView  星标文件夹
+== 21-zip-list
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+ListView listviewApp2333
+View actionBarShadows
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  APK导出工具
+TextView search
+TextView filter01
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 22-zip-multi
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+ListView listviewApp2333
+View actionBarShadows
+ImageButton browseapplistImageButton2
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_context_bar
+ImageButton android:id/action_mode_close_button
+LinearLayout custom_title_root
+TextView selected_conv_count 1
+TextView main_choice5 连选
+TextView main_choice4  反选
+TextView main_choice3 全选
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 23-zip-exported
+FrameLayout android:id/content
+LinearLayout android:id/parentPanel
+LinearLayout android:id/topPanel
+LinearLayout android:id/title_template
+TextView android:id/alertTitle 完成
+View android:id/titleDividerNoCustom
+FrameLayout android:id/contentPanel
+ScrollView android:id/scrollView
+TextView android:id/message &#10;批量任务完成，1个成功，0个失败&#10;
+ScrollView android:id/buttonPanel
+Button android:id/button1 关闭
+== zip extraction wrote files: yes
+== 30-app-detail
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  APK导出工具
+FrameLayout android:id/content
+ViewGroup scrollLayoutTest
+LinearLayout app_detail_package_name_area
+TextView  应用包名
+TextView app_detail_package_name com.lrqibazc.apkexport
+LinearLayout app_detail_version_name_area
+TextView  版本名
+TextView app_detail_version_name 2.0 RC3
+LinearLayout app_detail_version_code_area
+TextView  版本号
+TextView app_detail_version_code 13
+LinearLayout app_detail_size_area
+TextView  应用包大小
+TextView app_detail_size <SIZE>
+LinearLayout app_detail_size2_area
+TextView  应用包大小
+TextView app_detail_size2 <SIZE>
+LinearLayout app_detail_install_time_area
+TextView  首次安装时间
+TextView app_detail_install_time 2026年1月3日 <TIME>
+LinearLayout app_detail_update_time_area
+TextView  上次更新时间
+TextView app_detail_update_time 2026年11月5日 <TIME>
+LinearLayout app_detail_installer_name_area
+TextView  安装来源
+TextView app_detail_installer_name_value 未知
+LinearLayout app_detail_minimum_api_area
+TextView  最低API
+TextView app_detail_minimum_api Android 5.0  (21)
+LinearLayout app_detail_target_api_area
+TextView  目标API
+TextView app_detail_target_api Android 10.0  (29)
+LinearLayout app_detail_compile_api_area
+TextView  编译API
+TextView app_detail_compile_api Android 15.0  (35)
+RadioGroup detail_app_rg1
+RadioButton detail_app_rb0
+RadioButton detail_app_rb1
+RadioButton detail_app_rb2
+RadioButton detail_app_rb3
+RadioButton detail_app_rb4
+RadioButton detail_app_rb5
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 31-activity-list
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+ListView listviewApp2333
+View actionBarShadows
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  APK导出工具
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 32-own-manifest
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout xmlViewerRel1
+WebView source_view
+LinearLayout linFits
+View actionBarShadows
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  AndroidManifest.xml
+TextView save1
+TextView scrollbar1
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== manifest of com.lrqibazc.apkexport declares: package="com.lrqibazc.apkexport"
+== 33-other-manifest
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout xmlViewerRel1
+WebView source_view
+LinearLayout linFits
+View actionBarShadows
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  AndroidManifest.xml
+TextView save1
+TextView scrollbar1
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== manifest of com.android.shell declares: package="com.android.shell"

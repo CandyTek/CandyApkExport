@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	>
+
+	<!--	android:fastScrollAlwaysVisible="true"-->
+
+
+	<ListView
+		android:id="@+id/activity_file_receive_recyclerview"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:clipToPadding="false"
+		android:divider="@null"
+		android:nestedScrollingEnabled="true"
+		android:fastScrollEnabled="true"
+		android:fitsSystemWindows="true"
+		android:paddingTop="6dp"
+		tools:listitem="@layout/listitem_receive_log"
+		/>
+
+	<Button
+		android:id="@+id/activity_file_receive_refresh"
+		android:layout_width="130dp"
+		android:layout_height="48dp"
+		android:layout_above="@+id/mainBlankSpace1"
+		android:layout_toStartOf="@+id/mainBlankSpace1"
+		android:background="@drawable/btn1_ripple2"
+		android:drawableLeft="@drawable/ic_baseline_refresh_24"
+		android:elevation="4dp"
+
+		android:paddingLeft="16dp"
+		android:paddingRight="16dp"
+		android:stateListAnimator="@animator/floating_btn"
+		android:text="@string/ui_broadcast_again"
+		android:textColor="?whiteColor01"
+		android:textSize="16sp"
+		/>
+
+	<Space
+		android:id="@+id/mainBlankSpace1"
+		android:layout_width="32dp"
+		android:layout_height="28dp"
+		android:layout_alignParentRight="true"
+		android:layout_alignParentBottom="true"
+		/>
+
+
+	<Space
+		android:id="@+id/topBarSpace"
+		android:layout_width="1dp"
+		android:layout_height="4dp"
+		/>
+
+	<View
+		android:id="@+id/actionBarShadows"
+		android:layout_width="match_parent"
+		android:layout_height="3.2dp"
+		android:layout_below="@+id/topBarSpace"
+		android:background="@drawable/shadows02"
+		android:visibility="gone"
+		tools:visibility="visible"
+		/>
+
+
+</RelativeLayout>

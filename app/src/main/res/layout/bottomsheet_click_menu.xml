@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	tools:gravity="bottom"
+	tools:background="#999999"
+	android:baselineAligned="false"
+	tools:context=".ui.main.MainActivity"
+	>
+
+	<LinearLayout
+		android:id="@+id/ClickMenuTopBar1"
+		android:layout_width="match_parent"
+		android:layout_height="20dp"
+		android:background="@drawable/menu_click_topbar"
+		android:gravity="top|center_horizontal"
+		android:orientation="horizontal"
+		android:paddingTop="11.5dp"
+		android:baselineAligned="false"
+		>
+
+		<View
+			android:layout_width="30dp"
+			android:layout_height="4.7dp"
+			android:background="@drawable/menu_bar_shape1"
+			/>
+
+	</LinearLayout>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor"
+		android:orientation="vertical"
+		android:paddingLeft="8dp"
+		android:paddingRight="8dp"
+		android:baselineAligned="false"
+		>
+
+		<LinearLayout
+			android:id="@+id/clickMenuTitleLin1"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:gravity="left"
+			android:orientation="vertical"
+			android:baselineAligned="false"
+			android:clickable="true"
+			android:focusable="true"
+			style="@style/MenuPressFeedback"
+			>
+
+
+			<TextView
+				android:id="@+id/mainClickMenuSubTitle1"
+				style="@style/ClickMenuTitleTV"
+				android:paddingTop="6dp"
+				android:layout_width="match_parent"
+				android:paddingBottom="2dp"
+				android:textColor="@color/grayad"
+				android:textSize="12sp"
+				tools:paddingLeft="26dp"
+				android:contentDescription="@string/ui_copy_package_name"
+				tools:text="com.android.vending"
+				/>
+
+			<TextView
+				android:id="@+id/mainClickMenuTitle1"
+				style="@style/ClickMenuTitleTV"
+				android:layout_width="match_parent"
+				tools:paddingLeft="26dp"
+				tools:text="Google Play"
+				/>
+
+		</LinearLayout>
+
+<!--		android:onClick="clickMenuSubTitleBtn"-->
+
+		<!--	一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout11"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:baselineAligned="false"
+			>
+
+			<Button
+				android:id="@+id/clickMenuButtonBackup"
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg1"
+				android:onClick="exportSelectedApp"
+				android:text="@string/ui_export_app"
+				/>
+
+			<Button
+				android:id="@+id/clickMenuButtonShare"
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg2"
+				android:onClick="shareSelectedApp"
+				android:text="@string/ui_share_app"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg6"
+				android:onClick="sendSelectedApp"
+				android:text="@string/ui_send_directly"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg4"
+				android:onClick="openSystemAppInfo"
+				android:text="@string/ui_app_settings"
+				/>
+
+		</LinearLayout>
+
+		<!--	二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二二-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout12"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:baselineAligned="false"
+			>
+
+			<Button
+				android:id="@+id/clickMenuBtnAppMarket"
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg5"
+				android:onClick="openAppMarket"
+				android:text="@string/ui_view_in_store"
+				/>
+
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg3"
+				android:onClick="shareAppByQrCode"
+				android:id="@+id/clickMenuBtnQrCode"
+				android:text="@string/ui_qr_code"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg7"
+				android:onClick="launchSelectedApp"
+				android:text="@string/ui_open_app"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg20"
+				android:onClick="showAppDetails"
+				android:text="@string/ui_details"
+				/>
+
+		</LinearLayout>
+
+
+
+
+
+		<!--	三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三三-->
+
+		<!--	四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四四-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout14"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:visibility="gone"
+			tools:visibility="visible"
+			android:baselineAligned="false"
+			>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:id="@+id/clickMenuBtnParserApk"
+				android:drawableTop="@drawable/round_icon_bg13"
+				android:onClick="browseApk"
+				android:text="@string/ui_extract_resources"
+				/>
+
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:id="@+id/clickMenuBtnAMFile"
+				android:drawableTop="@drawable/round_icon_bg15"
+				android:onClick="viewManifest"
+				android:text="@string/ui_view_manifest"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:id="@+id/clickMenuBtnFrozenApp"
+				android:background="@drawable/btn_noradius_green"
+				android:onClick="freezeApp"
+				android:text="@string/ui_freeze"
+				tools:visibility="visible"
+				android:drawableTop="@drawable/round_icon_bg18"
+				android:visibility="gone"
+				/>
+			<Button
+				style="@style/BottomShBtn1"
+				android:id="@+id/clickMenuBtnUnFrozenApp"
+				android:background="@drawable/btn_noradius_green"
+				android:onClick="unfreezeApp"
+				android:visibility="gone"
+				tools:visibility="visible"
+				android:drawableTop="@drawable/round_icon_bg18"
+				android:text="@string/ui_unfreeze"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:id="@+id/clickMenuBtnUnFrozenExpand"
+				android:drawableTop="@drawable/round_icon_bg18"
+				android:text="@string/ui_freeze_or_unfreeze"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg21"
+				android:onClick="showAppActivities"
+				android:text="@string/ui_activities"
+				/>
+
+		</LinearLayout>
+		<!--	五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五五-->
+		<LinearLayout
+			android:id="@+id/dialogclickmenuLinearLayout15"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			android:visibility="gone"
+			tools:visibility="visible"
+			android:baselineAligned="false"
+			>
+			
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg25"
+				android:onClick="queryMarkets"
+				android:text="@string/query_markets"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg22"
+				android:onClick="showFavoritesUnavailable"
+				android:text="@string/ui_favorites_planned"
+				/>
+
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg23"
+				android:onClick="hideSelectedApp"
+				android:id="@+id/clickMenuHideBtn"
+				android:text="@string/ui_hide_app"
+				/>
+
+			<Button
+				style="@style/BottomShBtn1"
+				android:drawableTop="@drawable/round_icon_bg24"
+				android:onClick="uninstallSelectedApp"
+				android:id="@+id/clickMenuUninstallBtn"
+				android:text="@string/ui_uninstall_app"
+				/>
+
+
+		</LinearLayout>
+
+
+
+	</LinearLayout>
+
+
+	<Button
+		android:id="@+id/btn_bottomsh_more01"
+		style="?android:attr/borderlessButtonStyle"
+		android:layout_width="match_parent"
+		android:layout_height="57dp"
+		android:background="@drawable/btn_noradius_gray2"
+		android:gravity="right|center"
+		android:paddingRight="30dp"
+
+		android:text="@string/ui_ellipsis"
+		android:textColor="?attr/darkModeTVDefColor10"
+		android:textSize="20sp"
+		android:contentDescription="@string/ui_next_page"
+		/>
+
+	<View
+		android:id="@+id/blank_bottom1"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:background="?dModeColorE0"
+		/>
+
+</LinearLayout>
+

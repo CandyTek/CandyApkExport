@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.lrqibazc.apkexport.view.FastScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:scrollbarSize="6dp"
+	tools:context=".ui.detail.AppDetailActivity"
+	android:overScrollMode="never"
+	>
+	<!--	tools:showIn="@layout/activity_app_detail"-->
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:divider="@drawable/list_divider_material"
+			android:orientation="vertical"
+			android:showDividers="middle"
+			>
+			<!--				android:divider="@android:drawable/list_divider_material"-->
+
+			<LinearLayout
+				android:id="@+id/app_detail_package_name_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_package_name"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_package_name"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="com.lrqibazc.example"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_version_name_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_version_name"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_version_name"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="2.0"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_version_code_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_version_code"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_version_code"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="56"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_size_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_package_size"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_size"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="51.578 MB"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_size2_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_package_size"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_size2"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="100541515564字节"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_install_time_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_first_install_time"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_install_time"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="2019/01/01/19:00:10"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_update_time_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_last_update_time"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_update_time"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="2019/01/01/19:00:10"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_installer_name_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_installer_name"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_installer_name_value"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="文件管理器"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_minimum_api_area"
+				style="@style/activity_detail_main_lin1"
+				android:visibility="gone"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_minimum_api"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_minimum_api"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="21"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_target_api_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_target_api"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_target_api"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="29"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_compile_api_area"
+				style="@style/activity_detail_main_lin1"
+				android:visibility="gone"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/ui_compile_api"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_compile_api"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="32"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_is_system_app_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_is_system_app"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_is_system_app"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="@string/word_no"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_uid_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_uid"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_uid"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="1001"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_path_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_path"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_path_value"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="@string/word_no"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/app_detail_launcher_area"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_launch_intent"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_launcher_value"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="MainActivity"
+					/>
+			</LinearLayout>
+
+		</LinearLayout>
+		
+			<LinearLayout
+				android:id="@+id/app_detail_is_debuggable"
+				style="@style/activity_detail_main_lin1"
+				>
+
+				<TextView
+					style="@style/activity_detail_main_textview_label"
+					android:text="@string/activity_detail_is_debuggable"
+					/>
+
+				<TextView
+					android:id="@+id/app_detail_is_debuggable_value"
+					style="@style/activity_detail_main_textview_value"
+					tools:text="MainActivity"
+					/>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:divider="@drawable/list_divider_material"
+			android:orientation="vertical"
+			android:showDividers="middle"
+			>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="48dp"
+				android:layout_marginBottom="8dp"
+				android:paddingLeft="16dp"
+				android:text="@string/activity_detail_signature_head"
+				android:textColor="?android:colorAccent"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				/>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_signature_issuer"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_issuer"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_signature_subject"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_subject"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_signature_serial"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_serial"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_signature_start"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_start"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_signature_end"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_end"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_signing_algorithm"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_sigalgname"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_version"
+					/>
+
+				<TextView
+					android:id="@+id/detail_cert_value_version"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_hash_md5"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_md5_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_hash_sha1"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_sha1_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				style="@style/activity_detail_main_lin2"
+				android:layout_marginBottom="24dp"
+				>
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_hash_sha256"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_sha256_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_sha224"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_sha224_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_sha384"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_sha384_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_sha512"
+					/>
+
+				<TextView
+					android:id="@+id/detail_hash_sha512_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:divider="@drawable/list_divider_material"
+			android:orientation="vertical"
+			android:showDividers="middle"
+			>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="48dp"
+				android:layout_marginBottom="8dp"
+				android:paddingLeft="16dp"
+				android:text="@string/ui_file_hashes"
+				android:textColor="?android:colorAccent"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				/>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/ui_md5"
+					/>
+
+				<TextView
+					android:id="@+id/detail_file_hashmd5_value"
+					style="@style/detail_app_lin_textview_value"
+					android:text="@string/ui_loading"
+
+					/>
+
+			</LinearLayout>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_hash_sha1"
+					/>
+
+				<TextView
+					android:id="@+id/detail_file_hashsha1_value"
+					style="@style/detail_app_lin_textview_value"
+					android:text="@string/ui_loading"
+					/>
+			</LinearLayout>
+
+			<LinearLayout
+				style="@style/activity_detail_main_lin2"
+				android:layout_marginBottom="24dp"
+				>
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:text="@string/activity_detail_hash_sha256"
+					/>
+
+				<TextView
+					android:id="@+id/detail_file_hashsha256_value"
+					style="@style/detail_app_lin_textview_value"
+					android:text="@string/ui_nloading"
+					/>
+
+			</LinearLayout>
+
+			</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:divider="@drawable/list_divider_material"
+			android:orientation="vertical"
+			android:showDividers="middle"
+			>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="48dp"
+				android:layout_marginBottom="8dp"
+				android:paddingLeft="16dp"
+				android:text="@string/ui_startup_receivers"
+				android:textColor="?android:colorAccent"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				/>
+
+			<LinearLayout style="@style/activity_detail_main_lin2">
+
+				<TextView
+					style="@style/detail_app_lin_textview_label"
+					android:visibility="gone"
+					/>
+
+				<TextView
+					android:id="@+id/detail_open_value"
+					style="@style/detail_app_lin_textview_value"
+					tools:text="28"
+					/>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+</com.lrqibazc.apkexport.view.FastScrollView>

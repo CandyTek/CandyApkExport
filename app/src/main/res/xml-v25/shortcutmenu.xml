@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/set01"
+        android:shortcutId="searchapp"
+        android:shortcutLongLabel="@string/set01"
+        android:shortcutShortLabel="@string/set01">
+
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.lrqibazc.apkexport.ui.settings.SettingActivity"
+            android:targetPackage="com.lrqibazc.apkexport" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/action_search"
+        android:shortcutId="searchApp"
+        android:shortcutLongLabel="@string/action_search"
+        android:shortcutShortLabel="@string/action_search">
+
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.lrqibazc.apkexport.ui.main.SearchActivity"
+            android:targetPackage="com.lrqibazc.apkexport" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_round"
+        android:shortcutDisabledMessage="@string/activity_receive_title"
+        android:shortcutId="receiveFile"
+        android:shortcutLongLabel="@string/activity_receive_title"
+        android:shortcutShortLabel="@string/activity_receive_title">
+
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.lrqibazc.apkexport.transfer.FileReceiveActivity"
+            android:targetPackage="com.lrqibazc.apkexport" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+
+</shortcuts>

@@ -1,0 +1,14 @@
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+	<item>
+		<shape android:shape="oval">
+			<solid android:color="?darkModeColor02"/>
+			<padding
+				android:left="13dp"
+				android:top="13dp"
+				android:right="13dp"
+				android:bottom="13dp" />
+		</shape>
+	</item>
+	<item android:drawable="@drawable/ic_if_browser"/>
+</layer-list>

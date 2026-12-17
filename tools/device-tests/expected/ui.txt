@@ -1,0 +1,173 @@
+== 01-main
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout mainActRel1
+ListView listviewApp
+View actionBarShadows
+ImageButton btnFloatingFastGo
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+TextView  应用
+TextView search
+TextView filter01
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 02-nav-drawer
+FrameLayout android:id/content
+ImageView drawerBgImageV01
+Button  　 应用列表
+Button  　 接收文件
+Button  　 网页端 文件传输
+Button  　 文件浏览
+Button leftDrawerBtnMore1 　 其他
+Button  　 导出文件夹位置
+Button leftDrawerBtnRestartApp 　 刷新
+Button  　 夜间模式
+Button  　 设置
+Button  v2.0 RC3 (<DATE>)
+View drawerStatusBar
+== 03-sort-drawer
+FrameLayout android:id/content
+View drawerStatusBar
+TextView  排序依据
+Button sort_check 顺序排序
+RadioGroup sort_RadioGroup
+RadioButton sort_name 名称
+RadioButton sort_pkg 包名
+RadioButton sort_install_date 安装日期
+RadioButton sort_update_date 更新日期
+RadioButton sort_apk_size Apk大小
+Button leftDrawerBtnResetFilter 重置筛选
+TextView  应用位置
+RadioGroup filterRGSystem
+RadioButton filter_Rb_AllSU 全部
+RadioButton filter_RB_System 系统
+RadioButton filter_RB_User 用户
+TextView  停用状态
+RadioGroup filter_RG_FileExt
+RadioButton filter_Rb_AllFrozen 全部
+RadioButton filter_RB_Frozen 已停用
+RadioButton filter_RB_NotFrozen 未停用
+CheckBox filter_Label_CB_Source 安装来源
+CheckBox filter_Label_CB_HasIcon 图标包适配
+CheckBox filter_Label_CB_ApkTwoDir 包位置
+CheckBox filter_Label_CB_TargetSdk Target Sdk
+CheckBox filter_Label_CB_MinSdk Min Sdk
+CheckBox filter_Label_CB_AllExpand 全部展开
+== 04-sort-changed
+FrameLayout android:id/content
+View drawerStatusBar
+TextView  排序依据
+Button sort_check 顺序排序
+RadioGroup sort_RadioGroup
+RadioButton sort_name 名称
+RadioButton sort_pkg 包名
+RadioButton sort_install_date 安装日期
+RadioButton sort_update_date 更新日期
+RadioButton sort_apk_size Apk大小
+Button leftDrawerBtnResetFilter 重置筛选
+TextView  应用位置
+RadioGroup filterRGSystem
+RadioButton filter_Rb_AllSU 全部
+RadioButton filter_RB_System 系统
+RadioButton filter_RB_User 用户
+TextView  停用状态
+RadioGroup filter_RG_FileExt
+RadioButton filter_Rb_AllFrozen 全部
+RadioButton filter_RB_Frozen 已停用
+RadioButton filter_RB_NotFrozen 未停用
+CheckBox filter_Label_CB_Source 安装来源
+CheckBox filter_Label_CB_HasIcon 图标包适配
+CheckBox filter_Label_CB_ApkTwoDir 包位置
+CheckBox filter_Label_CB_TargetSdk Target Sdk
+CheckBox filter_Label_CB_MinSdk Min Sdk
+CheckBox filter_Label_CB_AllExpand 全部展开
+== 05-app-menu
+FrameLayout android:id/content
+LinearLayout ClickMenuTopBar1
+LinearLayout clickMenuTitleLin1
+LinearLayout dialogclickmenuLinearLayout11
+Button clickMenuButtonBackup 备份应用
+Button clickMenuButtonShare 分享应用
+Button  直接发送
+Button  转到设置
+LinearLayout dialogclickmenuLinearLayout12
+Button clickMenuBtnAppMarket 应用市场内查看
+Button clickMenuBtnQrCode 二维码
+Button  打开应用
+Button  更多信息
+Button btn_bottomsh_more01 ...
+View blank_bottom1
+== 06-share-chooser opened: yes
+== 07-search
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout mainActRel1
+ListView listviewApp
+View actionBarShadows
+ImageButton btnFloatingFastGo
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_bar
+SearchView search
+LinearLayout android:id/search_bar
+LinearLayout android:id/search_edit_frame
+LinearLayout android:id/search_plate
+AutoCompleteTextView android:id/search_src_text com.lrq
+ImageView android:id/search_close_btn
+TextView filter01
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 08-multi-select
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout mainActRel1
+ListView listviewApp
+View actionBarShadows
+LinearLayout linMultiFeatureBottomBar
+Button btnBottomBarFileSend
+Button btnBottomBarShare
+Button btnBottomBarQrcode
+Button btnBottomBarMore
+ImageButton btnFloatingBackUp
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_context_bar
+ImageButton android:id/action_mode_close_button
+LinearLayout custom_title_root
+TextView selected_conv_count 1
+TextView main_choice5 连选
+TextView main_choice4  反选
+TextView main_choice3 全选
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 09-multi-two
+ViewGroup android:id/decor_content_parent
+FrameLayout android:id/content
+RelativeLayout mainActRel1
+ListView listviewApp
+View actionBarShadows
+LinearLayout linMultiFeatureBottomBar
+Button btnBottomBarFileSend
+Button btnBottomBarShare
+Button btnBottomBarQrcode
+Button btnBottomBarMore
+ImageButton btnFloatingBackUp
+FrameLayout android:id/action_bar_container
+ViewGroup android:id/action_context_bar
+ImageButton android:id/action_mode_close_button
+LinearLayout custom_title_root
+TextView selected_conv_count 2
+TextView main_choice5 连选
+TextView main_choice4  反选
+TextView main_choice3 全选
+View android:id/statusBarBackground
+View android:id/navigationBarBackground
+== 10-multi-more
+FrameLayout android:id/content
+LinearLayout ClickMenuTopBar1
+Button  导出图标
+Button multiMenuBtn02 详细文本
+Button  复制包名
+Button  (待)分享应用集
+Button  批量隐藏
+Button  卸载 (Shell 文本)
+Button btn_bottomsh_more01

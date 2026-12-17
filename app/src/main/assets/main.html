@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no"/>
+	<title>文件传输</title>
+	<script src="/res/js/download.js"></script>
+	<script src="/res/js/jquery.js"></script>
+	<script src="/res/js/waves.min.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="/res/css/waves.min.css">
+
+	<link rel="stylesheet" type="text/css" href="./res/css/waves.min.css">
+	<script src="./res/js/download.js"></script>
+	<script src="./res/js/jquery.js"></script>
+	<script src="./res/js/waves.min.js"></script>
+	<style>
+
+        /* 悬浮上传按钮 */
+        .myfloatbtn1 {
+            /*
+				display: inline-block !impotant;
+				background: url("./images/top.png") no-repeat scroll 0 0 transparent;
+			*/
+            display: block;
+            background: #24ad72 !important;
+            color: #fff !important;
+            position: fixed !important;
+            bottom: 48px !important;
+            right: 48px !important;
+            height: 61px;
+            outline: 0 none;
+            width: 61px;
+            border-radius: 50%;
+
+        }
+
+        /* 悬浮上传按钮中图标 */
+        .myfloaticon1 {
+            color: #fff !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 18px !important;
+        }
+
+        /* 暂不需要 */
+        .box1 {
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        /* Item 的文字内容 */
+        .item-content {
+            /* display: inline-block !impotant; */
+            margin-top: 0.8em !important;
+            margin-bottom: 0.8em !important;
+            word-wrap: break-word !important;
+        }
+
+        /* 去掉默认空白 */
+        body {
+            margin: 0px !important;
+            padding: 0px !important;
+        }
+
+        /* 文件或文件夹 提示小图标 */
+        .demo-icon {
+            font-style: normal;
+            float: left !important;
+            font-weight: normal;
+            speak: never;
+            display: inline-block;
+            text-decoration: inherit;
+            width: 1em;
+            margin-right: 1em;
+            margin-left: 1em !important;
+            margin-top: 1em;
+            margin-bottom: 1em;
+            text-align: center;
+            /* opacity: .8; */
+            /* For safety - reset parent styles, that can break glyph codes*/
+            font-variant: normal;
+            text-transform: none;
+            /* fix buttons height, for twitter bootstrap */
+            line-height: 1em;
+            /* Animation center compensation - margins should be symmetric */
+            /* remove if not needed */
+            margin-left: .2em;
+            /* You can be more comfortable with increased icons size */
+            /* font-size: 120%; */
+            /* Font smoothing. That was taken from TWBS */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Uncomment for 3D effect */
+            /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+        }
+
+        @media screen and (orientation: portrait) {
+            .dialog {
+                width: 72vw;
+                position: fixed !important;
+                left: 50vw;
+                top: 50vh;
+                margin-left: -40vw;
+                margin-top: -15vw;
+                background-color: #fefefe;
+                box-shadow: 0 5px 18px rgb(0 0 0 / 30%);
+                padding: 2vw 4vw 2vw 4vw;
+                z-index: 100;
+            }
+
+            .dialog-title {
+                font-size: 4.5vw !important;
+                padding-bottom: 1vw;
+                font-weight: normal;
+            }
+
+            .dialog-msg1 {
+                font-size: 3vw !important;
+                padding-bottom: 0.8vw;
+                padding-top: 1vw;
+                font-weight: normal;
+            }
+
+        }
+
+        @media screen and (orientation: landscape) {
+            .dialog {
+                width: 72vh;
+                position: fixed !important;
+                left: 50vw;
+                top: 50vh;
+                margin-left: -40vh;
+                margin-top: -15vh;
+                background-color: #fefefe;
+                box-shadow: 0 5px 18px rgb(0 0 0 / 30%);
+                padding: 2vh 4vh 2vh 4vh;
+                z-index: 100;
+            }
+
+            .dialog-title {
+                font-size: 4.5vh !important;
+                padding-bottom: 1vh;
+                font-weight: normal;
+            }
+
+            .dialog-msg1 {
+                font-size: 3vh !important;
+                padding-bottom: 0.8vh;
+                padding-top: 1vh;
+                font-weight: normal;
+            }
+
+        }
+
+        .allscreen {
+            position: fixed !important;
+            bottom: 0px !important;
+            right: 0px !important;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .opacity {
+            position: fixed !important;
+            bottom: 0px !important;
+            right: 0px !important;
+            opacity: 0.3;
+            filter: alpha(opacity=30);
+            background-color: #000;
+            width: 100vw;
+            height: 100vh;
+            z-index: 50;
+        }
+
+        .progress,
+        progress[value] {
+            width: 100%;
+            border: none;
+            margin: 5px 0;
+            height: 5px;
+            display: block;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .progress::-webkit-progress-bar,
+        progress[value]::-webkit-progress-bar {
+            background-color: #e2ecfe;
+        }
+
+        .progress::-webkit-progress-value,
+        progress[value]::-webkit-progress-value {
+            background-color: #387ef5;
+        }
+
+
+	</style>
+</head>
+<body>
+<!-- 顶栏 -->
+<div style="padding: 8px;box-shadow: 0 2px 8px rgb(0 0 0 / 22%);">
+	<a href="javascript:location.reload();" class="waves-effect waves-button" style="font-weight: bold;">文件传输</a>
+	<button onclick="$.post('/logout', function () { location.replace('/'); })" class="waves-effect waves-button">退出登录</button>
+	<a href="/res/html/about.html" class="waves-effect waves-button">关于</a>
+	<a id="button_download_all" class="waves-effect waves-button">下载此页全部</a>
+</div>
+
+
+<div class="opacity" id="grey1" style="display:none;"></div>
+<div class="opacity" id="grey2" style="display:none;z-index:0;"></div>
+<!--z-index:0;-->
+<form class="allscreen" method="POST" id="dropUpload" target="hidden_frame_fileupload" action="upload" enctype="multipart/form-data">
+	<!--<input class="allscreen" type="file" name="uploadfile" style="display:none" multiple="multiple">-->
+</form>
+
+<div class="dialog" style="display:none;">
+	<div class="dialog-title">请稍后...</div>
+	<div class="dialog-msg1" id="pd_up_msg1">总进度</div>
+	<progress id="upload-progress1" class="progress" max="100" value="10"></progress>
+	<div class="dialog-msg1">进度</div>
+	<progress id="upload-progress2" class="progress" max="100" value="50"></progress>
+</div>
+
+
+<!-- 文件列表 -->
+<ul id="filelist" style="padding-inline-start: 0px;"></ul>
+<!-- 原上传按钮 -->
+<form method="POST" target="hidden_frame_fileupload" id="form_upload" action="upload" enctype="multipart/form-data">
+	<input onchange="doupload();" type="file" name="uploadfile" id="file_upload" style="display:none" multiple="multiple">
+</form>
+<!--<div style="display:none;" class="back-to" id="toolBackTop">-->
+<!--			<a title="返回顶部" onclick="window.scrollTo(0,0);return false;" href="#top" class="back-top"></a>-->
+<!--		</div>-->
+<!-- 上传按钮 -->
+<button id="my_upload_btn" class="myfloatbtn1 waves-effect waves-button waves-light waves-float"
+		onclick="document.getElementById('file_upload').click();">
+	<i class="myfloaticon1">↑</i>
+</button>
+<script language="javascript">
+    var need = false;
+    var needupload = false;
+    var items = new Array();
+    var total_files = 0;
+    // 初始化 dialog 对话框、进度条元素
+    var dialog = document.querySelector("body > div.dialog");
+    var graybg = document.querySelector("#grey1");
+    var graybg2 = document.querySelector("#grey2");
+    var dialogmsg = document.querySelector("body > div.dialog > div:nth-child(4)");
+    var dialogmsgtotal = document.querySelector("#pd_up_msg1");
+    var progressUp1 = document.querySelector("#upload-progress1");
+    var progressUp2 = document.querySelector("#upload-progress2");
+    var dropUp = document.querySelector("#dropUpload");
+    var waveInit = true;
+    var progressTemp = 0;
+    var list = document.getElementById('filelist');
+
+    document.getElementById("button_download_all").addEventListener('click', function () {
+        // 获取文件列表
+        const files = [];
+        const listItems = document.querySelectorAll('#filelist li');
+
+        listItems.forEach(function (item) {
+            const fileName = item.querySelector('.item-content').innerText;
+            const isDir = item.dataset.directory === "true";  // 目录图标
+
+            if (!isDir) {  // 只处理文件，跳过文件夹
+                files.push(fileName);
+            }
+        });
+
+        if (files.length === 0) {
+            alert('没有文件可以下载');
+            return;
+        }
+
+        // 开始依次下载
+        downloadFilesSequentially(files, 0);
+    });
+
+    function downloadFilesSequentially(files, index) {
+        if (index >= files.length) {
+            alert('所有文件下载完成');
+            return;
+        }
+
+        const fileName = files[index];
+        console.log("开始下载文件: " + fileName);
+
+        // 获取该文件的下载链接
+        $.get("/createDownloadLink?filename=" + encodeURIComponent(fileName), function (data, status) {
+            const result = data;
+
+            if (result.status === 0) {
+                const downloadLink = "http://" + window.location.host + "/download?path=" + result.token;
+
+                // 创建一个下载链接并触发下载
+                const a = document.createElement('a');
+                a.href = downloadLink;
+                a.download = fileName;  // 设定下载的文件名
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();  // 触发下载
+                document.body.removeChild(a);  // 移除临时链接
+
+                // 等待一段时间后继续下载下一个文件
+                setTimeout(function () {
+                    downloadFilesSequentially(files, index + 1);
+                }, 500);  // 设置适当的间隔时间，避免过快触发下载
+            } else {
+                alert("无法下载文件: " + fileName);
+                // 继续下载其他文件
+                setTimeout(function () {
+                    downloadFilesSequentially(files, index + 1);
+                }, 500);
+            }
+        }).fail(function () {
+            alert("请求下载链接失败：" + fileName);
+            setTimeout(function () {
+                downloadFilesSequentially(files, index + 1);
+            }, 500);
+        });
+    }
+
+
+    //upload_pdopen();
+    //setTimeout("upload_pdclose()",3000);
+
+    //upload_pdclose();
+
+    // 请求获取文件列表，并调用 addfile 方法添加 Item 项
+    $.ajaxSetup({error: function (xhr) {
+        if (xhr.status === 401) location.replace("/");
+    }});
+    function dogetfiles(fname) {
+        $.get("/getfiles?path=" + encodeURIComponent(fname), function (data, status) {
+            var result = data;
+            if (result.status == 0) {
+                for (var i = 0; i < result.dir.length; i++) {
+                    addfile(result.dir[i], true);
+                }
+                for (var i = 0; i < result.files.length; i++) {
+                    addfile(result.files[i], false);
+                }
+            } else {
+                alert(result.message);
+                window.setTimeout(function () {
+                    dogetfiles("..");
+                }, 10);
+            }
+            // pd.close();// delbr();
+            // 初始化波浪按钮
+            if (result.NeedUploadBtn == 0) {
+                document.querySelector("#my_upload_btn").style.display = "none";
+            }
+            if (waveInit) {
+                const config = {
+                    duration: 500,
+                    delay: 1
+                };
+                Waves.init(config);
+                Waves.displayEffect();
+                waveInit = false;
+            }
+        });
+    }
+
+    // 上传事件
+    function processUpload(ofile, result_msg) {
+        progressTemp = 0;
+        if (ofile.length == 0) {
+            upload_pdclose();
+            alert(result_msg);
+            window.setTimeout(function () {
+                window.location.reload();
+            }, 10);
+            return;
+        }
+        lastUpload = 0;
+        lastUploadTime = (new Date()).getTime();
+        var fs = ofile[0];
+        var fd = new FormData();
+        fd.append("file_upload", fs);
+        var xhr = new XMLHttpRequest();
+
+        xhr.upload.addEventListener("progress", uploadProgress, false);
+        xhr.open("POST", "upload");
+        xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+        xhr.onreadystatechange = function () {
+            try {
+                if (xhr.readyState !== 4) return;
+                if (xhr.status === 401) {
+                    location.replace("/");
+                    return;
+                }
+                if (xhr.status !== 200) {
+                    upload_pdclose();
+                    alert(xhr.status === 413 ? "请求超过 1 GiB 限制" : "上传失败，请检查连接");
+                    return;
+                }
+                var result = JSON.parse(xhr.responseText);
+                if (result.status == 0) {
+                    result_msg += "文件【" + fs.name + "】上传成功，耗时" + result.time + "(ms)\n";
+                } else {
+                    result_msg += "文件【" + fs.name + "】上传失败：" + result.message + "\n";
+                }
+                var nofile = new Array();
+                for (var i = 1; i < ofile.length; i++) {
+                    nofile.push(ofile[i]);
+                }
+                var percentComplete = Math.round((total_files - nofile.length) * 100 / total_files);
+                progressUp1.value = percentComplete;
+                processUpload(nofile, result_msg);
+            } catch (e) {
+                upload_pdclose();
+                alert(e + result_msg);
+            }
+        }
+
+        xhr.send(fd);
+
+    }
+
+    function doupload() {
+        try {
+            upload_pdopen();
+            var sub = document.getElementById("file_submit");
+            var filearea = document.getElementById("file_upload");
+            var ofile = filearea.files;
+            total_files = ofile.length;
+            var result_msg = "";
+            processUpload(ofile, result_msg)
+        } catch (e) {
+            alert(e)
+        }
+    }
+
+    function uploadProgress(evt) {
+        if (evt.lengthComputable) {
+            progressTemp++
+            if (progressTemp >= 2) {
+                progressTemp = 0;
+                return;
+            }
+            var percentComplete = Math.round((evt.loaded) * 100 / evt.total);
+            dialogmsg.innerText = "进度:" + percentComplete + "%,实时速度: " + (Math.floor((evt.loaded - lastUpload) / 1024 / 10.24 / (((new Date()).getTime() - lastUploadTime) / 1000))) / 100 + " mb/s";
+            //$("#upload-info").html("进度:" + percentComplete + "%,实时速度: " + (evt.loaded - lastUpload) / 1024 / 1024 / (((new Date()).getTime() - lastUploadTime) / 1000) + "M/s");
+            //$("#upload-progress").css("width", "" + percentComplete + "%");
+            progressUp2.value = percentComplete;
+            lastUploadTime = (new Date()).getTime();
+            lastUpload = evt.loaded;
+        }
+    }
+
+    function uploadfinish(iframe) {
+        try {
+            // pd.close();
+            if (needupload) {
+                var doc = iframe.contentWindow.document;
+                var html = doc.body.innerHTML;
+                if (html == "ok") {
+                    alert("上传成功");
+                    location.reload();
+                } else {
+                    alert(html);
+                    location.reload();
+                }
+            }
+            needupload = false
+        } catch (e) {
+            alert(e);
+        }
+    }
+
+    function clear() {
+        try {
+
+            for (var i in items) {
+                list.removeChild(items[i]);
+
+            }
+            items = new Array();
+        } catch (err) {
+            alert(err);
+        }
+    }
+
+    function enterdir(name) {
+        if (name != ".") {
+            clear();
+            // pd.open();
+            try {
+                dogetfiles(name);
+            } catch (err) {
+                alert(err);
+            }
+        }
+    }
+
+    // 这里是对超出范围的内容进行处理，增加省略号
+    function cutString(str, len) {
+        return str;
+    }
+
+    function test1() {
+        alert("点击文件夹");
+    }
+
+    function upload_pdclose() {
+        dialog.style.display = "none";
+        graybg.style.display = "none";
+    }
+
+    function upload_pdopen() {
+        dialog.style.display = "block";
+        graybg.style.display = "block";
+    }
+
+    // 添加 item 的方法
+    function addfile(filename, isdir) {
+        var item = document.createElement('li');
+        // item.onclick = function() {
+        // 	alert("点击文件夹");
+        // }
+        // ;
+
+        // item.attachEvent("onclick",alert("点击文件夹"));
+        // item.click(function() {
+        // 	alert("点击文件夹");
+        // });
+        items.push(item);
+        // 这里很重要，这里是列表item的风格，外面li一层
+        // item.setAttribute("class", "box1");
+        item.setAttribute("class", "waves-effect waves-block");
+        var a = document.createElement('i');
+        // 这里是列表item的左边的显示图标风格，用来显示文件夹或文件图标的
+        item.dataset.directory = String(Boolean(isdir));
+        a.setAttribute("class", "demo-icon");
+        if (isdir) {
+            a.innerText = "📁";
+        } else {
+            a.innerText = "📄";
+        }
+        document.getElementById("filelist").appendChild(item);
+        item.appendChild(a);
+        var b = document.createElement('div');
+        // 这里是列表item的文字内容
+        b.setAttribute("class", "item-content");
+        b.innerText = cutString(filename, 32);
+        item.appendChild(b);
+
+        if (isdir) {
+            // b.onclick = function() {
+            // 	alert("点击文件夹");
+            // 	enterdir(filename);
+            // }
+            // ;
+            item.onclick = function () {
+                enterdir(filename);
+            };
+        } else {
+            item.onclick = function () {
+                // mdui.snackbar({
+                // 	message: '下载即将开始'
+                // });
+                $.get("/createDownloadLink?filename=" + encodeURIComponent(filename), function (data, status) {
+                    var result = data;
+                    if (result.status == 0) {
+                        location.href = "http://" + window.location.host + "/download?path=" + result.token;
+                    } else {
+                        alert("无法下载");
+                    }
+                });
+            }
+            ;
+            // 	// infobtn.onclick = function() {
+            // 	// mdui.alert("开发中...")
+            // 	// };
+        }
+        // item.addEventListener("click", function() {
+        // 	alert("点击文件夹");
+        // },false);
+        // b.onclick = function() {
+        // 	// alert("点击文件夹")
+        // 	enterdir(filename);
+        // };
+    }
+
+    function count(o) {
+        var t = typeof o;
+        if (t == 'string') {
+            return o.length;
+        } else if (t == 'object') {
+            var n = 0;
+            for (var i in o) {
+                n++;
+            }
+            return n;
+        }
+        return false;
+    }
+
+    try {
+        dogetfiles("/");
+    } catch (err) {
+        alert(err);
+    }
+    window.onload = function () {
+
+        $(document).on({
+            dragleave: function (e) {//拖离
+                e.preventDefault();
+            },
+            drop: function (e) {//拖后放
+                e.preventDefault();
+                try {
+                    let files = event.dataTransfer.files;
+                    upload_pdopen();
+                    total_files = files.length;
+                    var result_msg = "";
+                    processUpload(files, result_msg);
+                } catch (e) {
+                    alert(e);
+                }
+
+            },
+            dragenter: function (e) {//拖进
+                e.preventDefault();
+            },
+            dragover: function (e) {//拖来拖去
+                e.preventDefault();
+            }
+        });
+
+
+    }
+
+</script>
+<script type="text/javascript">
+
+
+</script>
+</body>
+</html>

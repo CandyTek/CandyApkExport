@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!--查看 网络状态-->
+	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!--查看 WLAN 连接状态-->
+	<uses-permission android:name="android.permission.INTERNET" /> <!--完全网络访问-->
+
+	<uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" /> <!--SDCard 写权限-->
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> <!--SDCard 读权限-->
+	<uses-permission-sdk-23 android:name="android.permission.QUERY_ALL_PACKAGES"
+		tools:ignore="QueryAllPackagesPermission" />
+	<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" /> <!--允许卸载应用-->
+
+	<uses-permission android:name="me.piebridge.brevent.permission.BREVENT_DISABLED"/>
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+	<uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove"/>
+	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/><!--请求安装文件包-->
+	
+	<uses-permission android:name="android.permission.INSTALL_SHORTCUT" tools:ignore="SystemPermissionTypo" /> <!--允许在启动器中安装快捷方式。-->
+	<uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" /> <!--允许在启动器中安装快捷方式。-->
+	
+<!-- 	<uses-feature android:name="android.hardware.type.watch" /> -->
+<!--	<uses-permission android:name="android.permission.GET_PACKAGE_SIZE" /> &lt;!&ndash;找出任何包使用的空间&ndash;&gt;-->
+<!--	<uses-permission android:name="android.permission.FORCE_STOP_PACKAGES"-->
+<!--		tools:ignore="ProtectedPermissions" /> 这是需要系统应用才行的-->
+
+<!--	<uses-permission android:name="android.permission.READ_CALENDAR"/>-->
+<!--	<uses-permission android:name="android.permission.WRITE_CALENDAR"/>-->
+<!--	<uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />-->
+<!--	<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>-->
+	<!--	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> &lt;!&ndash;查看网络连接&ndash;&gt;-->
+<!--	<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" /> &lt;!&ndash;查看网络连接&ndash;&gt;-->
+<!--	<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" /> &lt;!&ndash;更改网络连接性&ndash;&gt;-->
+<!--	<uses-permission android:name="android.permission.CHANGE_CONFIGURATION" />-->
+<!--	<uses-permission android:name="android.permission.WRITE_SETTINGS"/> &lt;!&ndash;更改一些系统设置&ndash;&gt;-->
+
+	<application
+		android:name=".MyApplication"
+		android:allowBackup="false"
+		tools:replace="android:allowBackup"
+		android:icon="@drawable/ic_launcher"
+		android:roundIcon="@drawable/ic_launcher_round"
+		android:label="@string/app_name"
+		android:resizeableActivity="true"
+		android:requestLegacyExternalStorage="true"
+		android:usesCleartextTraffic="false"
+		android:theme="@style/AppTheme"
+		android:largeHeap="true"
+		android:launchMode="singleTop"
+		android:supportsRtl="false"
+		tools:targetApi="n">
+		<activity
+			android:name=".ui.main.MainActivity"
+			android:theme="@style/AppThemeMain"
+			android:exported="false">
+			<meta-data android:name="android.app.searchable"
+				android:resource="@xml/searchable"/>
+		</activity>
+		<!-- Keeps existing launcher icons working: do not rename or remove this alias. -->
+		<activity-alias
+			android:name="com.lrqibazc.apkexport.activities.MainActivity"
+			android:targetActivity=".ui.main.MainActivity"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN"/>
+				<category android:name="android.intent.category.LAUNCHER"/>
+			</intent-filter>
+			<meta-data android:name="android.app.searchable"
+				android:resource="@xml/searchable"/>
+			<meta-data
+				android:name="android.app.shortcuts"
+				android:resource="@xml/shortcutmenu" />
+		</activity-alias>
+		<activity
+			android:name=".ui.detail.AppDetailActivity"
+			android:label="@string/label_app_info"
+			android:theme="@style/WhiteTheme"
+			android:exported="false">
+		</activity>
+		<activity
+			android:name=".ui.share.ApkShareActivity"
+			android:label="@string/label_share"
+			android:theme="@style/WhiteTheme"
+			android:launchMode="singleTop"
+			android:exported="false">
+		</activity>
+		<service
+			android:name=".server.FileServerService"
+			android:exported="false"
+			android:stopWithTask="true"
+			/>
+
+		<activity
+			android:name=".ui.settings.SettingActivity"
+			android:theme="@style/AppThemeMain"
+			android:label="@string/activity_settings_title"
+			android:exported="true"
+			>
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN"/>
+				<action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+
+		<activity
+			android:exported="false"
+			android:name=".ui.settings.ListItemStyleActivity"
+			android:theme="@style/WhiteTheme"
+			android:label="@string/label_item_style">
+		</activity>
+		<activity
+			android:exported="false"
+			android:name=".ui.detail.GoogleAppsActivity"
+			android:label="@string/label_google">
+		</activity>
+		<activity
+			android:name=".ui.main.HideAppActivity"
+			android:label="@string/label_hidden"
+			android:exported="false"
+			>
+		</activity>
+		<activity
+			android:name=".ui.detail.AppActivitiesActivity"
+			android:label="@string/label_activities"
+			android:exported="false"
+			>
+		</activity>
+		<activity
+			android:name=".ui.viewer.ZipViewerActivity"
+			android:label="@string/label_zip"
+			android:exported="false"
+			>
+			<meta-data android:name="android.app.searchable"
+				android:resource="@xml/searchable"/>
+		</activity>
+		<activity
+			android:name=".ui.settings.ThemeSelectActivity"
+			android:label="@string/pref_theme"
+			android:theme="@style/MDGreyTheme"
+			android:exported="false"
+			>
+		</activity>
+		<activity
+			android:name=".ui.settings.OpenSourceLicenseActivity"
+			android:label="@string/label_licenses"
+			android:exported="false"
+			>
+		</activity>
+		<activity
+			android:name=".ui.viewer.FileExplorerActivity"
+			android:label="@string/label_explorer"
+			android:exported="false"
+			>
+		</activity>
+		<activity
+			android:name=".ui.share.MarketQrCodeActivity"
+			android:label="@string/label_market_qr"
+			android:exported="false"
+			>
+		</activity>
+		<activity android:name=".transfer.PreparedSendActivity" android:exported="false" />
+		<activity android:name=".transfer.FileSendActivity"
+			android:exported="true"
+			android:label="@string/activity_send_by_title">
+			<intent-filter>
+				<action android:name="android.intent.action.SEND"/>
+				<action android:name="android.intent.action.SEND_MULTIPLE"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+				<data android:mimeType="*/*"/>
+			</intent-filter>
+		</activity>
+		<activity android:name=".transfer.FileReceiveActivity"
+			android:exported="false"
+			android:label="@string/activity_receive_title"
+			/>
+<!--		android:launchMode="singleInstance"-->
+<!--		android:taskAffinity="com.lrqibazc.apkexport.task2"-->
+		<activity android:name=".ui.settings.CustomNameActivity"
+			android:exported="false"
+			android:label="@string/label_custom_names"/>
+		<activity
+			android:name=".ui.viewer.SourceViewerActivity"
+			android:exported="false"
+			android:label="@string/label_xml"
+			/>
+		<activity
+			android:name=".ui.main.SearchActivity"
+			android:exported="true"
+			android:theme="@android:style/Theme.NoDisplay"
+			/>
+		<activity
+			android:name=".ui.viewer.ImageViewerActivity"
+			android:exported="false"
+			android:label="@string/label_image"
+			/>
+		<!-- singleTop: the installer reports its result through onNewIntent. -->
+		<activity
+			android:name=".ui.install.BundleInstallActivity"
+			android:label="@string/bundle_install_action"
+			android:theme="@android:style/Theme.DeviceDefault.Light.Dialog"
+			android:launchMode="singleTop"
+			android:exported="false" />
+		<activity
+			android:name=".ui.install.OpenBundleActivity"
+			android:label="@string/bundle_install_action"
+			android:theme="@android:style/Theme.NoDisplay"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+				<data android:scheme="file"/>
+				<data android:scheme="content"/>
+				<data android:host="*"/>
+				<data android:mimeType="*/*"/>
+				<data android:pathPattern=".*\\.apks"/>
+				<data android:pathPattern=".*\\..*\\.apks"/>
+				<data android:pathPattern=".*\\..*\\..*\\.apks"/>
+			</intent-filter>
+		</activity>
+		<activity
+			android:name=".ui.viewer.TextViewerActivity"
+			android:exported="false"
+			android:label="@string/text_viewer"
+			/>
+
+		<meta-data
+		  android:name="android.max_aspect"
+		  android:value="2.2"/>
+<!-- 		<meta-data -->
+<!-- 			android:name="com.google.android.wearable.standalone" -->
+<!-- 			android:value="true" /> -->
+
+		<provider
+			android:name=".provider.FileProvider"
+			android:authorities="${applicationId}.provider"
+			android:exported="false"
+			android:grantUriPermissions="true">
+			<meta-data
+				android:name="android.support.FILE_PROVIDER_PATHS"
+				android:resource="@xml/provider_paths" />
+		</provider>
+	</application>
+
+</manifest>

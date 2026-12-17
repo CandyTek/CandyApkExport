@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:context="com.lrqibazc.apkexport.ui.viewer.ImageViewerActivity"
+	>
+
+	<com.bm.library.PhotoView
+		android:id="@+id/img1"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="#cecece"
+		android:scaleType="centerInside"
+		tools:src="@drawable/bg_drawer3"
+		android:contentDescription="@string/picture"
+		/>
+
+</LinearLayout>

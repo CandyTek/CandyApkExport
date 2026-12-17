@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="24dp"
+	android:height="24dp"
+	android:viewportWidth="1024"
+	android:viewportHeight="1024">
+	<group
+		android:scaleX="0.75"
+		android:scaleY="0.75"
+		android:translateY="125"
+		android:translateX="125"
+		>
+
+	<path
+		android:fillColor="@color/detail_radiobtn_checked"
+		android:pathData="M473.6 468.48H158.72c-61.44 0-112.64 51.2-112.64 112.64V896c0 61.44 51.2 112.64 112.64 112.64H473.6c61.44 0 112.64-51.2 112.64-112.64V581.12c0-61.44-51.2-112.64-112.64-112.64zM529.92 15.36H302.08c-43.52 0-81.92 35.84-81.92 81.92v227.84c0 43.52 35.84 81.92 81.92 81.92h227.84c43.52 0 81.92-35.84 81.92-81.92V94.72c0-43.52-35.84-79.36-81.92-79.36zM913.92 698.88H732.16c-35.84 0-64 28.16-64 64v181.76c0 35.84 28.16 64 64 64h181.76c35.84 0 64-28.16 64-64V762.88c0-35.84-28.16-64-64-64z" />
+	</group>
+
+</vector>

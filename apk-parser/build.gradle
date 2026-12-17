@@ -1,0 +1,12 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.jaredrummler.apkparser'
+    compileSdk rootProject.ext.androidCompileSdk
+
+    defaultConfig {
+        minSdk 21
+    }
+}

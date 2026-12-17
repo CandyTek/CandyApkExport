@@ -1,0 +1,13 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+	<item>
+		<shape android:shape="oval">
+			<solid android:color="?darkModeColor02"/>
+			<padding 
+				android:left="13.7dp"
+				android:top="12.3dp"
+				android:right="12.3dp"
+				android:bottom="13.7dp" />
+		</shape>
+	</item>
+	<item android:drawable="@drawable/ic_qrcode_iconfont"/>
+</layer-list>

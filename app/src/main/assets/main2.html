@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no"/>
+		<title>软件分享</title>
+		<script src="/res/js/download.js"></script>
+		<script src="/res/js/jquery.js"></script>
+		<script src="/res/js/waves.min.js"></script>
+		<link rel="stylesheet" type="text/css" href="/res/css/waves.min.css">
+
+		<style>
+
+			/* 悬浮上传按钮 */
+			.myfloatbtn1 {
+				/*
+					display: inline-block !impotant; */
+					background: url("./images/top.png") no-repeat scroll 0 0 transparent; */
+					display: block;
+				*/
+				display: none !important;
+				background: #24ad72 !important;
+				color: #fff !important;
+				position: fixed !important;
+				bottom: 48px !important;
+				right: 48px !important;
+				height: 61px;
+				outline: 0 none;
+				width: 61px;
+				border-radius: 50%;
+			}
+
+			/* 悬浮上传按钮中图标 */
+			.myfloaticon1 {
+				color: #fff !important;
+				font-weight: normal !important;
+				font-style: normal !important;
+				font-size: 18px !important;
+			}
+
+			/* 暂不需要 */
+			.box1 {
+				position: relative !important;
+				overflow: hidden !important;
+			}
+
+			/* 去掉默认空白 */
+			body {
+				margin: 0px !important;
+				padding: 0px !important;
+			}
+
+			/* Item 的文字内容 */
+			.item-content {
+				/* display: inline-block !impotant; */
+				margin-top: 2vh !important;
+				font-size: 5.2vw !important;
+				word-wrap: break-word !important;
+				text-align: center !important;
+				font-weight: bold;
+			}
+
+			/* 应用图标 */
+			.item-icon1 {
+				margin-top: 6vh !important;
+				height: 30vw;
+				margin-left: 35vw;
+				width: 30vw;
+			}
+
+			/* 下载提示(零流量下载) */
+			.demo-icon {
+				font-style: normal;
+				float: left !important;
+				font-weight: normal;
+				speak: never;
+				display: inline-block;
+				text-decoration: inherit;
+				width: 60vw;
+				margin-bottom: 50vh !important;
+				font-weight: lighter;
+				border: solid;
+				border-radius: 8px;
+				border-color: #333;
+				border-width: 2px;
+				margin-left: 20vw;
+				padding-top: 6vw;
+				padding-bottom: 6vw;
+
+				margin-top: 1em;
+
+				text-align: center;
+				/* opacity: .8; */
+				/* For safety - reset parent styles, that can break glyph codes*/
+				font-variant: normal;
+				text-transform: none;
+				/* fix buttons height, for twitter bootstrap */
+				line-height: 1em;
+				/* Animation center compensation - margins should be symmetric */
+				/* remove if not needed */
+
+				/* You can be more comfortable with increased icons size */
+				/* font-size: 120%; */
+				font-size: 6vw;
+				/* Font smoothing. That was taken from TWBS */
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+				/* Uncomment for 3D effect */
+				/* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+			}
+		</style>
+	</head>
+	<body>
+		<!-- 顶栏 -->
+		<div style="padding: 8px;box-shadow: 0 2px 8px rgb(0 0 0 / 22%);">
+			<a href="javascript:location.reload();" class="waves-effect waves-button" style="font-weight: bold;">软件分享</a>
+			<button onclick="$.post('/logout', function () { location.replace('/'); })" class="waves-effect waves-button">退出登录</button>
+			<a href="/res/html/about.html" class="waves-effect waves-button">关于</a>
+		</div>
+		<!-- 文件列表 -->
+		<ul id="filelist" style="padding-inline-start: 0px;margin-block-start: 0px;"></ul>
+		<!-- 原上传按钮 -->
+<!--<form method="POST" target="hidden_frame_fileupload" id="form_upload" action="upload" enctype="multipart/form-data">-->
+<!--	<input onchange="doupload();" type="file" name="uploadfile" id="file_upload" style="display:none" multiple="multiple">-->
+<!--</form>-->
+		<!-- 不要 -->
+		<div style="display:none;" class="back-to" id="toolBackTop">
+			<a title="返回顶部" onclick="window.scrollTo(0,0);return false;" href="#top" class="back-top"></a>
+		</div>
+		<!-- 不要 上传按钮 -->
+<!--<button class="myfloatbtn1 waves-effect waves-button waves-light waves-float" onclick="document.getElementById('file_upload').click();">-->
+<!--	<i class="myfloaticon1">↑</i>-->
+<!--</button>-->
+		<script language="javascript">
+			var need = false;
+			var needupload = false;
+			var items = new Array();
+			var total_files = 0;
+
+			// 请求获取文件列表，并调用 addfile 方法添加 Item 项
+			$.ajaxSetup({error: function (xhr) {
+				if (xhr.status === 401) location.replace("/");
+			}});
+			function dogetfiles(fname) {
+				$.get("/getfiles?path=" + encodeURIComponent(fname), function(data, status) {
+					var result = data;
+					if (result.status == 0) {
+						for (var i = 0; i < result.dir.length; i++) {
+							addfile(result.dir[i], true);
+						}
+						for (var i = 0; i < result.files.length; i++) {
+							addfile(result.files[i], false);
+						}
+						// 上面的方法已经添加好 item，这里就直接补个图标
+						document.querySelector("#filelist > li > img").src = "data:image/png;base64,"+ result.icon;
+					} else {
+						alert(result.message);
+						window.setTimeout(function() {
+							dogetfiles("..");
+						}, 10);
+					}
+					// pd.close();// delbr();
+
+					// 初始化波浪按钮
+					const config = {
+						duration: 500,
+						delay: 1
+					};
+					Waves.init(config);
+					Waves.displayEffect();
+				});
+			}
+
+			// 原来这里是对超出范围的内容进行处理，增加省略号
+			function cutString(str, len) {
+				return str;
+			}
+
+			// 添加 item 的方法
+			function addfile(filename, isdir) {
+				var item = document.createElement('li');
+				items.push(item);
+				// 这里很重要，这里是列表item的风格，外面li一层
+				// item.setAttribute("class", "box1");
+				item.setAttribute("class", "waves-effect waves-block");
+				var a = document.createElement('i');
+				// 这里是列表item的左边的显示图标风格，用来显示文件夹或文件图标的
+				a.setAttribute("class", "demo-icon");
+				if (isdir) {
+					a.innerText = "📁";
+				} else {
+					a.innerText = "零流量下载";//⇩
+				}
+				document.getElementById("filelist").appendChild(item);
+
+				var b = document.createElement('div');
+				// 这里是列表item的文字内容
+				b.setAttribute("class", "item-content");
+				b.innerText = cutString(filename, 32);
+
+				let pic = document.createElement('img');
+				pic.setAttribute("class", "item-icon1");
+				item.appendChild(pic);
+				item.appendChild(b);
+				item.appendChild(a);
+
+				// 这里不可能有文件夹，所以删除 enterdir方法
+				item.onclick = function() {
+					$.get("/createDownloadLink?filename=" + encodeURIComponent(filename), function(data, status) {
+						var result = data;
+						if (result.status == 0) {
+							location.href = "http://" + window.location.host + "/download?path=" + result.token;
+						} else {
+							alert("无法下载");
+						}
+					});
+				};
+			}
+
+			try {
+				dogetfiles("/");
+			} catch (err) {
+				alert(err);
+			}
+			// 网页加载完成后，来这里运行一下
+			window.onload = function() {
+			}
+		</script>
+		<script type="text/javascript">
+
+		</script>
+	</body>
+</html>

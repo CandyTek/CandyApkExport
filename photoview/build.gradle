@@ -1,0 +1,13 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.bm.library'
+    compileSdk rootProject.ext.androidCompileSdk
+    resourcePrefix 'photoview'
+
+    defaultConfig {
+        minSdk 21
+    }
+}

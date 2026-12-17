@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/pref_direct"/>
+	<com.lrqibazc.apkexport.view.pref.MyEditPreference
+		android:key="port_number"
+		android:defaultValue="6565"
+		android:maxLength="5"
+		android:inputType="number"
+		android:layout="@layout/preference_item2"
+		android:dialogTitle="@string/pref_port_default"
+		android:summary="@string/pref_port_hint"
+		android:icon="@drawable/ic_outline_lan_24"
+		android:title="@string/pref_port" />
+	<SwitchPreference
+		android:defaultValue="true"
+		android:key="FileReceiveLogSimplify1"
+		android:layout="@layout/preference_item2"
+		android:icon="@drawable/ic_outline_bug_report_24"
+		android:summary="@string/pref_log_hint"
+		android:title="@string/pref_log" />
+
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget"
+		android:title="@string/pref_web">
+		<com.lrqibazc.apkexport.view.pref.MyEditPreference
+			android:defaultValue="8080"
+			android:key="serverPort"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_lan_24"
+			android:title="@string/pref_web_port"
+			android:summary="@string/pref_web_port"
+			/>
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="webUploadEnabled"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_outline_publish_24"
+			android:title="@string/pref_uploads"
+			android:summary="@string/pref_uploads_hint"
+			/>
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="multiThread"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_science_24"
+			android:subtitle="@string/pref_experimental"
+			android:title="@string/pref_ranges"
+			android:summary="@string/pref_ranges"
+			/>
+		<Preference
+			android:key="cleanv"
+			android:layout="@layout/preference_item21"
+			android:subtitle="@string/pref_reset_sessions"
+			android:title="@string/pref_revoke"
+			android:icon="@drawable/ic_outline_delete_24"
+			android:summary="@string/share_revoke_hint"
+			/>
+
+	</PreferenceCategory>
+
+</PreferenceScreen>

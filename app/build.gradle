@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application'
+    id 'jacoco'
+}
+
+android {
+
+    namespace 'com.lrqibazc.apkexport'
+    compileSdk rootProject.ext.androidCompileSdk
+    signingConfigs {
+        debug {
+            def keystoreProps = rootProject.file('keystore.properties')
+            if (keystoreProps.exists()) {
+                def props = new Properties()
+                keystoreProps.withInputStream { props.load(it) }
+                def customKey = file(props['storeFile'])
+                if (customKey.isFile()) {
+                    storeFile customKey
+                    storePassword props['storePassword']
+                    keyAlias props['keyAlias']
+                    keyPassword props['keyPassword']
+                } else {
+                    logger.warn('Configured debug keystore missing. Using the standard Android debug key.')
+                }
+            }
+        }
+    }
+    
+    defaultConfig {
+        applicationId "com.lrqibazc.apkexport"
+        minSdk 21
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 29
+        versionCode 14
+        versionName "2.0 RC4"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            minifyEnabled true
+            zipAlignEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+}
+
+dependencies {
+    // Commons IO initializes java.nio.file.OpenOption even for stream-only uploads on API 21.
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+    implementation files('libs/brevent-protocol-base-3.0.7.aar')
+    implementation project(path: ':apk-parser')
+    implementation project(path: ':photoview')
+    implementation 'com.google.zxing:core:3.3.3'
+    implementation 'commons-fileupload:commons-fileupload:1.6.0'
+    implementation 'commons-io:commons-io:2.19.0'
+    implementation 'com.android.volley:volley:1.2.1'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    // AndroidX Test's FileTestStorage needs Kotlin only in the instrumentation APK.
+    androidTestRuntimeOnly 'org.jetbrains.kotlin:kotlin-stdlib:1.9.20'
+}
+
+android.applicationVariants.configureEach { variant ->
+    variant.outputs.configureEach {
+        outputFileName = "ApkToolHua.apk"
+    }
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+// Include parser classes even when a test never loads them.
+tasks.register('coverageDebug', JacocoReport) {
+    dependsOn 'testDebugUnitTest', ':apk-parser:compileDebugJavaWithJavac'
+    executionData.from(layout.buildDirectory.file('jacoco/testDebugUnitTest.exec'))
+    for (def module : [project, project(':apk-parser')]) {
+        sourceDirectories.from(module.file('src/main/java'))
+        classDirectories.from(module.fileTree(
+                module.layout.buildDirectory.dir('intermediates/javac/debug/compileDebugJavaWithJavac/classes')) {
+            include 'com/lrqibazc/apkexport/server/**', 'com/lrqibazc/apkexport/transfer/**',
+                    'com/lrqibazc/apkexport/util/**', 'com/lrqibazc/apkexport/sort/**',
+                    'com/lrqibazc/apkexport/ui/**',
+                    'com/jaredrummler/apkparser/**'
+        })
+    }
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Keep stable device script paths. Archive copies carry version and signing state.
+tasks.register('archiveApks', Copy) {
+    dependsOn 'assembleDebug', 'assembleRelease'
+    def config = android.defaultConfig
+    def version = config.versionName.replace(' ', '-') + '-' + config.versionCode
+    into layout.buildDirectory.dir('archives')
+    ['debug', 'release'].each { variant ->
+        def signature = android.buildTypes[variant].signingConfig != null ? 'signed' : 'unsigned'
+        from(layout.buildDirectory.dir("outputs/apk/$variant")) {
+            include 'ApkToolHua.apk'
+            rename { "ApkToolHua-$version-$variant-$signature" + '.apk' }
+        }
+    }
+}

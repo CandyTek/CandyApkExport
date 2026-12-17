@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<color name="ic_launcher_background">#FFFFFF</color>
+	<color name="darkbluetextcl">#6a7a87</color>
+	<color name="greymenu1">#787878</color>
+	<color name="itemorange1">#FFECCB</color>
+	<color name="greydrawer1">#737373</color>
+	<color name="lightTVColor">#8A000000</color>
+	<color name="lightTVColor7">#60000000</color>
+	<color name="darkTVColor">#B3FFFFFF</color>
+	<color name="darkTVColor7">#CAFFFFFF</color>
+
+	<color name="sortGreenDark">#42A547</color>
+<!--	<color name="sortGreenDark">#5E35B1</color>-->
+<!--	<color name="sortGreenDark">#E1CEFC</color>-->
+	<color name="sortGreen">#E4EFE5</color>
+	<color name="sortGreenRipple">#304eb653</color>
+
+	<!--方便使用-->
+	
+	<color name="transBColor40">#40000000</color>
+	<color name="trans_black30">#30000000</color>
+	<color name="trans_black3a">#3a000000</color>
+	
+	<color name="transGColor3a">#097A7A7A</color>
+	<color name="trans_grey35">#35888888</color>
+	<color name="trans_grey45">#45888888</color>
+	<color name="trans_grey75">#75888888</color>
+	<color name="trans_grey88">#88888888</color>
+	<color name="trans_greyaa">#aa888888</color>
+
+	<color name="whiteff">#ffffff</color>
+	
+	<color name="graycc">#cccccc</color>
+	<color name="graydd">#dddddd</color>
+	<color name="gray88">#888888</color>
+	<color name="gray66">#666</color>
+	<color name="graybd">#bdbdbd</color>
+	<color name="grayad">#adadad</color>
+	
+	<color name="black00">#000000</color>
+	
+	<!--白天模式-->
+	<color name="darkModeBg01">#ffffff</color>
+	<color name="darkModeRound01">#EEEEEE</color>
+	<color name="darkModeText01">#212121</color>
+	
+	<!--黑夜模式一-->
+	<color name="darkModeBg02">#343434</color>
+	<color name="darkModeRound02">#444444</color>
+	<color name="darkModeText02">#d6d6d6</color>
+	
+	<!--黑夜模式二-->
+	<color name="darkModeBg04">#000000</color>
+	<color name="darkModeRound04">#212121</color>
+	<color name="darkModeText04">#BBBBBB</color>
+	
+	
+	<!--废了这个废了-->
+
+
+	<!--全部的主题色-->
+	<!--全部的主题色-->
+	<!--全部的主题色-->
+	<color name="colorPrimary">#00a48e</color>
+<!--	<color name="colorPrimary">#00695C</color>-->
+<!--	<color name="colorPrimaryDark">#00695C</color>-->
+	<color name="colorPrimary_choice">#b2dfdb</color>
+
+
+	<color name="red_primary">#9F353A</color>
+	<color name="red_primary_choice">#F19483</color>
+
+	<color name="pink_primary">#E16B8C</color>
+	<color name="pink_primary_choice">#F4A7B9</color>
+
+	<color name="brown_primary">#795548</color>
+	<color name="brown_primary_choice">#DB8E71</color>
+
+
+	<color name="blue_primary">#58B2DC</color>
+	<color name="blue_primary_choice">#81C0E8</color>
+
+	<color name="blue_grey_primary">#607D8B</color>
+	<color name="blue_grey_primary_choice">#81C7D4</color>
+
+	<color name="yellow_primary">#F7D94C</color>
+	<color name="yellow_primary_choice">#FFEBBC</color>
+
+	<color name="deep_purple_primary">#673AB7</color>
+	<color name="deep_purple_primary_choice">#B28FCE</color>
+
+
+	<color name="green_primary">#4CAF50</color>
+	<color name="green_primary_choice">#A8D8B9</color>
+
+
+
+
+
+	<color name="black_primary">#424242</color>
+	<color name="black_primary_choice">#9C9C9C</color>
+
+	<color name="pink2_primary">#F4A7B9</color>
+	<color name="pink2_primary_choice">#F8C3CD</color>
+	
+	<color name="dark02_primary">#000000</color>
+	<color name="dark02_primary_choice">#212121</color>
+	
+	<color name="dark01_primary">#323232</color>
+
+	<color name="md_red_500">#F44336</color>
+	<color name="md_red_200">#EF9A9A</color>
+	<color name="md_pink_500">#E91E63</color>
+	<color name="md_pink_200">#F48FB1</color>
+	<color name="md_purple_500">#9C27B0</color>
+	<color name="md_purple_200">#CE93D8</color>
+	<color name="md_deep_purple_500">#673AB7</color>
+	<color name="md_deep_purple_200">#B39DDB</color>
+	<color name="md_indigo_500">#3F51B5</color>
+	<color name="md_indigo_200">#9FA8DA</color>
+	<color name="md_blue_500">#2196F3</color>
+	<color name="md_blue_200">#90CAF9</color>
+	<color name="md_light_blue_500">#03A9F4</color>
+	<color name="md_light_blue_200">#81D4FA</color>
+	<color name="md_cyan_500">#00BCD4</color>
+	<color name="md_cyan_200">#80DEEA</color>
+	<color name="md_teal_500">#009688</color>
+	<color name="md_teal_200">#80CBC4</color>
+	<color name="md_green_500">#4CAF50</color>
+	<color name="md_green_200">#A5D6A7</color>
+	<color name="md_light_green_500">#8BC34A</color>
+	<color name="md_light_green_200">#C5E1A5</color>
+	<color name="md_lime_500">#CDDC39</color>
+	<color name="md_lime_200">#E6EE9C</color>
+	<color name="md_yellow_500">#FFEB3B</color>
+	<color name="md_yellow_200">#FFF59D</color>
+	<color name="md_amber_500">#FFC107</color>
+	<color name="md_amber_200">#FFE082</color>
+	<color name="md_orange_500">#FF9800</color>
+	<color name="md_orange_200">#FFCC80</color>
+	<color name="md_deep_orange_500">#FF5722</color>
+	<color name="md_deep_orange_200">#FFAB91</color>
+	<color name="md_brown_500">#795548</color>
+	<color name="md_brown_200">#BCAAA4</color>
+	<color name="md_grey_500">#9E9E9E</color>
+	<color name="md_grey_200">#EEEEEE</color>
+	<color name="md_blue_grey_500">#607D8B</color>
+	<color name="md_blue_grey_200">#B0BEC5</color>
+
+	<color name="white">#FFFFFF</color>
+	<color name="colorFirstAttention">#0068ea</color>
+
+	<color name="flat_turquoise">#1ABC9C</color>
+	<color name="flat_greensea">#16A085</color>
+	<color name="flat_emerland">#2ECC71</color>
+	<color name="flat_nephritis">#27AE60</color>
+	<color name="flat_peterriver">#3498DB</color>
+	<color name="flat_belizehole">#2980B9</color>
+	<color name="flat_amethyst">#9B59B6</color>
+	<color name="flat_wisteria">#8E44AD</color>
+	<color name="flat_wetasphalt">#34495E</color>
+	<color name="flat_midnightblue">#2C3E50</color>
+	<color name="flat_sunflower">#F1C40F</color>
+	<color name="flat_orange">#F39C12</color>
+	<color name="flat_carrot">#E67E22</color>
+	<color name="flat_pumpkin">#D35400</color>
+	<color name="flat_alizarin">#E74C3C</color>
+	<color name="flat_pomegranate">#C0392B</color>
+	<color name="flat_clouds">#ECF0F1</color>
+	<color name="flat_silver">#BDC3C7</color>
+	<color name="flat_concrete">#95A5A6</color>
+	<color name="flat_asbestos">#7F8C8D</color>
+	<color name="flat_turquoise_2">#6fd0b8</color>
+	<color name="flat_greensea_2">#85d1c1</color>
+	<color name="flat_emerland_2">#95e1ad</color>
+	<color name="flat_nephritis_2">#9ad6ae</color>
+	<color name="flat_peterriver_2">#87d2f6</color>
+	<color name="flat_belizehole_2">#8ad9f7</color>
+	<color name="flat_amethyst_2">#c49ad5</color>
+	<color name="flat_wisteria_2">#c59bd7</color>
+	<color name="flat_wetasphalt_2">#acc0d5</color>
+	<color name="flat_midnightblue_2">#a7b8ca</color>
+	<color name="flat_sunflower_2">#f6dc7b</color>
+	<color name="flat_orange_2">#f9dd83</color>
+	<color name="flat_carrot_2">#f9f19f</color>
+	<color name="flat_pumpkin_2">#f5ca80</color>
+	<color name="flat_alizarin_2">#e79c9b</color>
+	<color name="flat_pomegranate_2">#ec9e9b</color>
+	<color name="flat_clouds_2">#b1c2c4</color>
+	<color name="flat_silver_2">#ecf2f6</color>
+	<color name="flat_concrete_2">#b6bebf</color>
+	<color name="flat_asbestos_2">#b9baba</color>
+
+	<color name="metro_lime">#A4C400</color>
+	<color name="metro_green">#60A917</color>
+	<color name="metro_emerald">#008A00</color>
+	<color name="metro_teal">#00ABA9</color>
+	<color name="metro_cyan">#1BA1E2</color>
+	<color name="metro_cobalt">#0050EF</color>
+	<color name="metro_indigo">#6A00FF</color>
+	<color name="metro_violet">#AA00FF</color>
+	<color name="metro_pink">#F472D0</color>
+	<color name="metro_magenta">#D80073</color>
+	<color name="metro_crimson">#A20025</color>
+	<color name="metro_red">#E51400</color>
+	<color name="metro_orange">#FA6800</color>
+	<color name="metro_amber">#F0A30A</color>
+	<color name="metro_yellow">#E3C800</color>
+	<color name="metro_brown">#825A2C</color>
+	<color name="metro_olive">#6D8764</color>
+	<color name="metro_steel">#647687</color>
+	<color name="metro_mauve">#76608A</color>
+	<color name="metro_sienna">#A0522D</color>
+	<color name="metro_lime_2">#d6eb92</color>
+	<color name="metro_green_2">#c5e79d</color>
+	<color name="metro_emerald_2">#9bd494</color>
+	<color name="metro_teal_2">#7dcece</color>
+	<color name="metro_cyan_2">#85d7f8</color>
+	<color name="metro_cobalt_2">#9daaf8</color>
+	<color name="metro_indigo_2">#bd97ff</color>
+	<color name="metro_violet_2">#d087fe</color>
+	<color name="metro_pink_2">#f9aee2</color>
+	<color name="metro_magenta_2">#f08ebe</color>
+	<color name="metro_crimson_2">#e0929b</color>
+	<color name="metro_red_2">#ffa28a</color>
+	<color name="metro_orange_2">#fddc7f</color>
+	<color name="metro_amber_2">#f8f298</color>
+	<color name="metro_yellow_2">#f0ec91</color>
+	<color name="metro_brown_2">#ceaa89</color>
+	<color name="metro_olive_2">#cae0be</color>
+	<color name="metro_steel_2">#b2bac2</color>
+	<color name="metro_mauve_2">#aca0ba</color>
+	<color name="metro_sienna_2">#edb29a</color>
+
+	<color name="Social_Facebook">#1877F2</color>
+	<color name="Social_Messenger">#0099FF</color>
+	<color name="Social_Twitter">#1DA1F2</color>
+	<color name="Social_LinkedIn">#0A66C2</color>
+	<color name="Social_Skype">#00AFF0</color>
+	<color name="Social_Dropbox">#0061FF</color>
+	<color name="Social_Wordpress">#21759B</color>
+	<color name="Social_Vimeo">#1AB7EA</color>
+	<color name="Social_SlideShare">#0077B5</color>
+	<color name="Social_VK">#4C75A3</color>
+	<color name="Social_Tumblr">#34465D</color>
+	<color name="Social_Yahoo">#410093</color>
+	<color name="Social_Pinterest">#BD081C</color>
+	<color name="Social_Youtube">#CD201F</color>
+	<color name="Social_Reddit">#FF5700</color>
+	<color name="Social_Quora">#B92B27</color>
+	<color name="Social_Yelp">#AF0606</color>
+	<color name="Social_Weibo">#DF2029</color>
+	<color name="Social_ProductHunt">#DA552F</color>
+	<color name="Social_HackerNews">#FF6600</color>
+	<color name="Social_Soundcloud">#FF3300</color>
+	<color name="Social_Blogger">#F57D00</color>
+	<color name="Social_SnapChat">#FFFC00</color>
+	<color name="Social_WhatsApp">#25D366</color>
+	<color name="Social_WeChat">#09B83E</color>
+	<color name="Social_Line">#00C300</color>
+	<color name="Social_Medium">#02B875</color>
+	<color name="Social_Vine">#00B489</color>
+	<color name="Social_Slack">#3AAF85</color>
+	<color name="Social_Instagram">#E4405F</color>
+	<color name="Social_Dribbble">#EA4C89</color>
+	<color name="Social_Flickr">#FF0084</color>
+	<color name="Social_FourSquare">#F94877</color>
+	<color name="Social_TikTok">#EE1D51</color>
+	<color name="Social_Behance">#131418</color>
+	<color name="Social_Facebook_2">#8ecdff</color>
+	<color name="Social_Messenger_2">#8eccff</color>
+	<color name="Social_Twitter_2">#87c7f6</color>
+	<color name="Social_LinkedIn_2">#8fcbfa</color>
+	<color name="Social_Skype_2">#7bd0f6</color>
+	<color name="Social_Dropbox_2">#86ceff</color>
+	<color name="Social_Wordpress_2">#88d1e3</color>
+	<color name="Social_Vimeo_2">#7ed4f1</color>
+	<color name="Social_SlideShare_2">#81d3f5</color>
+	<color name="Social_VK_2">#a0c7e0</color>
+	<color name="Social_Tumblr_2">#acbdd5</color>
+	<color name="Social_Yahoo_2">#cd8ed9</color>
+	<color name="Social_Pinterest_2">#f2999b</color>
+	<color name="Social_Youtube_2">#f49997</color>
+	<color name="Social_Reddit_2">#ffaa8a</color>
+	<color name="Social_Quora_2">#f09f9f</color>
+	<color name="Social_Yelp_2">#ec9490</color>
+	<color name="Social_Weibo_2">#f79999</color>
+	<color name="Social_ProductHunt_2">#f7ad99</color>
+	<color name="Social_HackerNews_2">#ffdc7e</color>
+	<color name="Social_Soundcloud_2">#ffa489</color>
+	<color name="Social_Blogger_2">#ffcd81</color>
+	<color name="Social_SnapChat_2">#faf993</color>
+	<color name="Social_WhatsApp_2">#95e6a8</color>
+	<color name="Social_WeChat_2">#9adba1</color>
+	<color name="Social_Line_2">#9fe296</color>
+	<color name="Social_Medium_2">#8ad4ad</color>
+	<color name="Social_Vine_2">#7fd4ba</color>
+	<color name="Social_Slack_2">#88d1b5</color>
+	<color name="Social_Instagram_2">#f495ac</color>
+	<color name="Social_Dribbble_2">#f194ba</color>
+	<color name="Social_Flickr_2">#fe88b9</color>
+	<color name="Social_FourSquare_2">#fd93b0</color>
+	<color name="Social_TikTok_2">#fa8ea7</color>
+	<color name="Social_Behance_2">#e2e3e9</color>
+
+	<color name="pinterest_pink_11">#CE6581</color>
+	<color name="pinterest_pink_12">#dc8da3</color>
+	<color name="pinterest_pink_13">#E2858D</color>
+	<color name="pinterest_pink_14">#f7c1ca</color>
+	<color name="pinterest_pink_15">#e05072</color>
+	<color name="pinterest_pink_16">#F4B3C1</color>
+	<color name="pinterest_pink_17">#F06F78</color>
+	<color name="pinterest_pink_18">#f7989e</color>
+
+	<color name="pinterest_pink_21">#D0516E</color>
+	<color name="pinterest_pink_22">#e491a7</color>
+	<color name="pinterest_pink_23">#C45769</color>
+	<color name="pinterest_pink_24">#e491a7</color>
+	<color name="pinterest_pink_25">#E676B3</color>
+	<color name="pinterest_pink_26">#ea9cc9</color>
+	<color name="pinterest_pink_27">#D15A71</color>
+	<color name="pinterest_pink_28">#e596a9</color>
+
+	<color name="pinterest_pink_31">#E97B85</color>
+	<color name="pinterest_pink_32">#f1a0a7</color>
+	<color name="pinterest_pink_33">#E27C65</color>
+	<color name="pinterest_pink_34">#e9a08f</color>
+	<color name="pinterest_pink_35">#EAC1CA</color>
+	<color name="pinterest_pink_36">#d0858e</color>
+	<color name="pinterest_pink_37">#E4598A</color>
+	<color name="pinterest_pink_38">#eb89ab</color>
+
+	<color name="pinterest_pink_41">#E4A0A0</color>
+	<color name="pinterest_pink_42">#d97c7b</color>
+	<color name="pinterest_pink_43">#F1D3D8</color>
+	<color name="pinterest_pink_44">#b54e64</color>
+	<color name="pinterest_pink_45">#ECB3B3</color>
+	<color name="pinterest_pink_46">#c87168</color>
+	<color name="pinterest_pink_47">#F3C1C3</color>
+	<color name="pinterest_pink_48">#d98781</color>
+
+	<color name="pinterest_pink_51">#F5DBD0</color>
+	<color name="pinterest_pink_52">#be7f47</color>
+	<color name="pinterest_pink_53">#967C83</color>
+	<color name="pinterest_pink_54">#b3a1a6</color>
+	<color name="pinterest_pink_55">#E4C2A7</color>
+	<color name="pinterest_pink_56">#d29c6c</color>
+	<color name="pinterest_pink_57">#F56DA2</color>
+	<color name="pinterest_pink_58">#f796bc</color>
+
+	<color name="pinterest_pink_61">#73283D</color>
+	<color name="pinterest_pink_62">#eb92a0</color>
+	<color name="pinterest_pink_63">#A93856</color>
+	<color name="pinterest_pink_64">#e793ab</color>
+	<color name="pinterest_pink_65">#E18198</color>
+	<color name="pinterest_pink_66">#d44f70</color>
+	<color name="pinterest_pink_67">#ECD2D7</color>
+	<color name="pinterest_pink_68">#a94860</color>
+
+	<color name="pinterest_pink_71">#EEC1B0</color>
+	<color name="pinterest_pink_72">#e3987c</color>
+	<color name="pinterest_pink_73">#E8C8B8</color>
+	<color name="pinterest_pink_74">#dea486</color>
+	<color name="pinterest_pink_75">#BD928D</color>
+	<color name="pinterest_pink_76">#d4b1ad</color>
+	<color name="pinterest_pink_77">#F5B7B1</color>
+	<color name="pinterest_pink_78">#ea8781</color>
+
+
+
+
+</resources>

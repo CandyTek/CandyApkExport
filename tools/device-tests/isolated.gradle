@@ -1,0 +1,32 @@
+// Opt-in only. Use a separate application ID to leave installed production data and signatures alone.
+allprojects {
+    plugins.withId('com.android.application') {
+        // Only the isolated smoke build observes activities. Keep the regular Debug, test and R8 APKs unchanged.
+        if (project.hasProperty('smokeLeaks')) {
+            dependencies.add('debugImplementation', 'com.squareup.leakcanary:leakcanary-android:2.14')
+        }
+        androidComponents.finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationId = 'com.lrqibazc.apkexport.p2test'
+            if (project.hasProperty('smokeLeaks')) {
+                def smoke = rootProject.file('tools/device-tests/smoke')
+                dsl.sourceSets.debug.java.srcDir(new File(smoke, 'java'))
+                dsl.sourceSets.debug.manifest.srcFile(new File(smoke, 'AndroidManifest.xml'))
+            }
+            // The same test APK runs on Debug and R8. Keep AndroidX Test on platform APIs:
+            // the optimized app only bundles desugared methods reached by the app itself.
+            if (project.hasProperty('isolatedRunnerOnly')) {
+                dsl.compileOptions.coreLibraryDesugaringEnabled = false
+            }
+            // Let AGP provision its own debug key on clean machines.
+            if (rootProject.file('keystore.properties').exists()) {
+                dsl.signingConfigs.debug.with {
+                    storeFile = new File(System.getProperty('user.home'), '.android/debug.keystore')
+                    storePassword = 'android'
+                    keyAlias = 'androiddebugkey'
+                    keyPassword = 'android'
+                }
+            }
+            dsl.buildTypes.release.signingConfig = dsl.signingConfigs.debug
+        }
+    }
+}

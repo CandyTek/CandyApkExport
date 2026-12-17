@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<string-array name="ItemStyles">
+		<item>默认</item>
+		<item>橙色</item>
+		<item>纯净 1</item><!--5-->
+		<item>纯净 2</item>
+		<item>主题色 1</item>
+		<item>主题色 2</item>
+		<item>卡片 1</item>
+		<item>卡片 2</item><!--10-->
+		<item>卡片 3</item>
+		<item>卡片 4</item>
+		<item>卡片 5</item>
+		<item>卡片 6</item>
+		<item>卡片 7</item><!--15-->
+		<item>卡片 8</item>
+		<item>卡片 9</item>
+		<item>卡片 10</item>
+		<item>卡片 11</item>
+		<item>列表 1</item>
+		<item>列表 2</item><!--20-->
+		<item>列表 3</item>
+		<item>列表 4</item>
+		<item>列表 5</item>
+		<item>列表 6</item>
+	</string-array>
+	<string-array name="ItemStylesId" translatable="false">
+		<item>100001</item>
+		<item>100021</item>
+		<item>100051</item><!--5-->
+		<item>100221</item>
+		<item>120061</item>
+		<item>120071</item>
+		<item>100081</item>
+		<item>100191</item><!--10-->
+		<item>120091</item>
+		<item>120101</item>
+		<item>100111</item>
+		<item>100121</item>
+		<item>100131</item><!--15-->
+		<item>100201</item>
+		<item>120241</item>
+		<item>100211</item>
+		<item>100231</item>
+		<item>200141</item>
+		<item>200151</item><!--20-->
+		<item>200161</item>
+		<item>200171</item>
+		<item>200181</item>
+		<item>200231</item>
+	</string-array>
+
+	<string-array name="StringEgg" translatable="false">
+		<item>OωO</item>
+		<item>(๑•́ ∀ •̀๑)</item>
+		<item>(๑•́ ₃ •̀๑)</item>
+		<item>(๑•̀_•́๑)</item>
+		<item>（￣へ￣）</item>
+		<item>(╯°口°)╯(┴—┴</item>
+		<item>૮( ᵒ̌皿ᵒ̌ )ა</item>
+		<item>╮(｡&#062;口&#060;｡)╭</item>
+		<item>( ง ᵒ̌皿ᵒ̌)ง⁼³₌₃</item>
+		<item>(ꐦ°᷄д°᷅)</item>
+		<item>(´・ω・｀)</item>
+		<item>(๑•̀ㅂ•́)و✧</item>
+		<item>(｢･ω･)｢</item>
+		<item>ಠ౪ಠ</item>
+		<item>ಥ_ಥ</item>
+		<item>✪ω✪</item>
+		<item>(｡◕ˇ∀ˇ◕）</item>
+		<item>ʅ（´◔౪◔）ʃ</item>
+		<item>(｀･ω･´) (´･ω･｀)</item>
+		<item>,,Ծ‸Ծ,,</item>
+		<item>ʕ•ᴥ•ʔ</item>
+		<item>ʕ ᵔᴥᵔ ʔ</item>
+		<item>˃̣̣̥᷄⌓˂̣̣̥᷅</item>
+		<item>ʕ•̫͡•ོʔ•̫͡•ཻʕ•̫͡•ʔ•͓͡•ʔ</item>
+		<item>( *・ω・)✄</item>
+	</string-array>
+	
+	<string-array name="sortName">
+		<item>名称\u0020\u0020\u0020\u0020(A~Z)</item>
+		<item>名称\u0020\u0020\u0020\u0020(Z~A)</item>
+		<item>包名\u0020\u0020\u0020\u0020(A~z)</item>
+		<item>包名\u0020\u0020\u0020\u0020(Z~a)</item>
+		<item>安装日期(新~旧)</item>
+		<item>安装日期(旧~新)</item>
+		<item>更新日期(新~旧)</item>
+		<item>更新日期(旧~新)</item>
+		<item>应用大小(大~小)</item>
+		<item>应用大小(小~大)</item>
+		<item>记住上次的选择</item>
+	</string-array>
+
+	<string-array name="sortID" translatable="false">
+		<item>11</item>
+		<item>12</item>
+		<item>21</item>
+		<item>22</item>
+		<item>31</item>
+		<item>32</item>
+		<item>41</item>
+		<item>42</item>
+		<item>51</item>
+		<item>52</item>
+		<item>999</item>
+	</string-array>
+
+	<string-array name="iconCache1">
+		<item>无损-192 约9.9m</item>
+		<item>95webp-192 约4.0m</item>
+		<item>95webp-144 约3.0m</item>
+		<item>80webp-144 约2.5m</item>
+		<item>90webp-120 约2.5m</item>
+		<item>80webp-120 约2.3m</item>
+		<item>50webp-120 约2.0m</item>
+		<item>50压缩率jpg 约2.0m</item>
+		<item>20压缩率jpg 约1.3m</item>
+		<item>能看就行jpg 约0.6m</item>
+	</string-array>
+
+	<string-array name="iconCache1ID" translatable="false">
+		<item>1900</item>
+		<item>1995</item>
+		<item>1895</item>
+		<item>1880</item>
+		<item>1790</item>
+		<item>1780</item>
+		<item>1750</item>
+		<item>2950</item>
+		<item>2920</item>
+		<item>2610</item>
+	</string-array>
+
+	<string-array name="pinyin1">
+		<item>全拼</item>
+		<item>搜狗双拼</item>
+		<item>微软双拼</item>
+		<item>自然码双拼</item>
+		<item>智能ABC双拼</item>
+		<item>拼音加加双拼</item>
+		<item>紫光双拼</item>
+		<item>小鹤双拼</item>
+		<item>国标双拼</item>
+		<item>————————\n双拼码表纯手打，有错误请反馈。\n由于算法问题，双拼方案有小部分改动。\n\n【带分号双拼】\n分号用Z键代替\n\n【微软双拼】\n原(T,V键→ue)改为仅(T键→ue)\n\n【智能ABC双拼】\n原(M,V键→ue)改为仅(M键→ue)</item>
+	</string-array>
+
+	<string-array name="pinyin1ID" translatable="false">
+		<item>0</item>
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+		<item>4</item>
+		<item>5</item>
+		<item>6</item>
+		<item>7</item>
+		<item>8</item>
+		<item>99</item>
+	</string-array>
+
+	<string-array name="DarkList">
+		<item>跟随深色模式</item>
+		<item>跟随省电模式</item>
+		<item>定时开启(19–07)</item>
+		<item>始终开启</item>
+		<item>始终关闭</item>
+	</string-array>
+	
+	<string-array name="DarkListID" translatable="false">
+		<item>2100001</item>
+		<item>2100002</item>
+		<item>2100003</item>
+		<item>2100004</item>
+		<item>2100005</item>
+	</string-array>
+
+
+	<string-array name="RandomTheme">
+		<item>剔除淡色、粉色系列</item>
+		<item>剔除淡色</item>
+		<item>全部</item>
+	</string-array>
+
+	<string-array name="RandomThemeID" translatable="false">
+		<item>3</item>
+		<item>2</item>
+		<item>1</item>
+	</string-array>
+
+	<string-array name="ClickMenuRadiusSize">
+		<item>32 dp</item>
+		<item>24 dp</item>
+		<item>20 dp(默认)</item>
+		<item>16 dp</item>
+		<item>12 dp</item>
+		<item>8 dp</item>
+		<item>4 dp</item>
+		<item>2 dp</item>
+		<item>0 dp</item>
+	</string-array>
+
+	<string-array name="ClickMenuRadiusSizeID" translatable="false">
+		<item>32</item>
+		<item>24</item>
+		<item>20</item>
+		<item>16</item>
+		<item>12</item>
+		<item>8</item>
+		<item>4</item>
+		<item>2</item>
+		<item>0</item>
+	</string-array>
+
+	<string-array name="SizeDecimalPlacesID" translatable="false">
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+		<item>0</item>
+	</string-array>
+
+
+	<string-array name="DrawerBgList">
+		<item>默认图片</item>
+		<item>主题色</item>
+		<item>主题色2</item>
+		<item>选择图片</item>
+		<item>无</item>
+	</string-array>
+
+	<string-array name="MainBgList">
+		<item>默认</item>
+		<item>主颜色</item>
+		<item>设置颜色</item>
+		<item>选择图片</item>
+		<item>(夜间模式不生效)</item>
+	</string-array>
+
+	<string-array name="fastClick">
+		<item>功能菜单</item>
+		<item>备份应用</item>
+		<item>分享应用</item>
+		<item>直接发送</item>
+		<item>应用信息</item>
+		<item>在应用市场内查看</item>
+		<item>二维码</item>
+		<item>打开应用</item>
+		<item>复制包名</item>
+		<item>提取资源</item>
+		<item>查看AM文件</item>
+		<item>冻结 / 解冻</item>
+		<item>简单信息</item>
+		<item>活动列表</item>
+		<item>隐藏此App</item>
+		<item>卸载应用</item>
+	</string-array>
+
+	<string-array name="static_receiver_filters" translatable="false">
+		<item>android.intent.action.LOCKED_BOOT_COMPLETED</item>
+		<item>android.intent.action.BOOT_COMPLETED</item>
+		<item>android.intent.action.USER_INITIALIZE</item>
+		<item>android.intent.action.USER_ADDED</item>
+		<item>android.intent.action.USER_REMOVED</item>
+		<item>android.intent.action.TIME_SET</item>
+		<item>android.intent.action.TIMEZONE_CHANGED</item>
+		<item>android.app.action.NEXT_ALARM_CLOCK_CHANGED</item>
+		<item>android.intent.action.LOCALE_CHANGED</item>
+		<item>android.hardware.usb.action.USB_ACCESSORY_ATTACHED</item>
+		<item>android.hardware.usb.action.USB_ACCESSORY_DETACHED</item>
+		<item>android.hardware.usb.action.USB_DEVICE_ATTACHED</item>
+		<item>android.hardware.usb.action.USB_DEVICE_DETACHED</item>
+		<item>android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED</item>
+		<item>android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED</item>
+		<item>android.bluetooth.device.action.ACL_CONNECTED</item>
+		<item>android.bluetooth.device.action.ACL_DISCONNECTED</item>
+		<item>android.telephony.action.CARRIER_CONFIG_CHANGED</item>
+		<item>android.intent.action.PHONE_STATE</item>
+		<item>android.telecom.action.PHONE_ACCOUNT_REGISTERED</item>
+		<item>android.telecom.action.PHONE_ACCOUNT_UNREGISTERED</item>
+		<item>android.accounts.LOGIN_ACCOUNTS_CHANGED</item>
+		<item>android.intent.action.PACKAGE_DATA_CLEARED</item>
+		<item>android.intent.action.PACKAGE_FULLY_REMOVED</item>
+		<item>android.intent.action.NEW_OUTGOING_CALL</item>
+		<item>android.app.action.DEVICE_OWNER_CHANGED</item>
+		<item>android.intent.action.EVENT_REMINDER</item>
+		<item>android.intent.action.MEDIA_MOUNTED</item>
+		<item>android.intent.action.MEDIA_CHECKING</item>
+		<item>android.intent.action.MEDIA_EJECT</item>
+		<item>android.intent.action.MEDIA_UNMOUNTED</item>
+		<item>android.intent.action.MEDIA_UNMOUNTABLE</item>
+		<item>android.intent.action.MEDIA_REMOVED</item>
+		<item>android.intent.action.MEDIA_BAD_REMOVAL</item>
+		<item>android.provider.Telephony.SMS_RECEIVED</item>
+		<item>android.provider.Telephony.WAP_PUSH_RECEIVED</item>
+		<item>android.permission.RECEIVE_SMS</item>
+		<item>android.permission.RECEIVE_WAP_PUSH</item>
+	</string-array>
+	<string-array name="theme_colors">
+		<item>白色</item>
+		<item>蓝灰</item>
+		<item>蓝色</item>
+		<item>棕色</item>
+		<item>紫色</item>
+		<item>绿色</item>
+		<item>粉色</item>
+		<item>红色</item>
+		<item>黄色</item>
+		<item>黑色</item>
+		<item>淡粉</item>
+	</string-array>
+	<string-array name="theme_nicknames">
+		<item>纯洁白</item>
+		<item>内敛灰</item>
+		<item>胖次蓝</item>
+		<item>异国棕</item>
+		<item>基佬紫</item>
+		<item>原谅绿</item>
+		<item>少女粉</item>
+		<item>初夜红</item>
+		<item>活力黄</item>
+		<item>美人黑</item>
+		<item>稚嫩粉</item>
+	</string-array>
+</resources>
+

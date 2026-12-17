@@ -1,0 +1,14 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+	<item>
+		<shape android:shape="oval">
+			<solid android:color="?darkModeColor02" />
+			<padding
+				android:bottom="12.5dp"
+				android:left="10.5dp"
+				android:right="10.5dp"
+				android:top="12.5dp"
+				/>
+		</shape>
+	</item>
+	<item android:drawable="@drawable/ic_delete_iconfont" />
+</layer-list>

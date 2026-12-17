@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	xmlns:tools="http://schemas.android.com/tools"
+	tools:context="com.lrqibazc.apkexport.ui.detail.AppDetailActivity"
+	
+	>
+
+	<com.lrqibazc.apkexport.view.ViewPager
+		android:id="@+id/scrollLayoutTest"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:layout_marginBottom="60dp"
+		>
+
+		<include android:id="@+id/details" layout="@layout/activity_app_detail" />
+
+		<ListView
+			android:id="@+id/testListview1"
+			style="@style/listview_detail_viewpager"
+			/>
+
+		<ListView
+			android:id="@+id/testListview2"
+			style="@style/listview_detail_viewpager"
+			/>
+
+		<ListView
+			android:id="@+id/testListview3"
+			style="@style/listview_detail_viewpager"
+			/>
+
+		<ListView
+			android:id="@+id/testListview4"
+			style="@style/listview_detail_viewpager"
+			/>
+
+		<ListView
+			android:id="@+id/testListview5"
+			style="@style/listview_detail_viewpager"
+			/>
+
+		<!--	<FrameLayout-->
+		<!--		android:background="#F00F"-->
+		<!--		android:layout_width="fill_parent"-->
+		<!--		android:layout_height="fill_parent">-->
+		<!--	</FrameLayout>-->
+	</com.lrqibazc.apkexport.view.ViewPager>
+
+	<RadioGroup
+		android:id="@+id/detail_app_rg1"
+		android:layout_alignParentBottom="true"
+		android:layout_width="match_parent"
+		android:layout_height="60dp"
+		android:orientation="horizontal"
+		android:elevation="16dp"
+		android:background="?darkModeColor"
+		>
+
+		<RadioButton
+			android:id="@+id/detail_app_rb0"
+			style="@style/NavBarRadioBtn1"
+			android:visibility="visible"
+			android:checked="true"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_if_text_24"
+
+			android:contentDescription="@string/ui_overview"
+			/>
+		
+		<RadioButton
+			android:id="@+id/detail_app_rb1"
+			style="@style/NavBarRadioBtn1"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_round_admin_panel_settings_24"
+
+			android:contentDescription="@string/activity_detail_permissions"
+			/>
+		<RadioButton
+			android:id="@+id/detail_app_rb2"
+			style="@style/NavBarRadioBtn1"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_if_app_actlist_24"
+
+			android:contentDescription="@string/activity_detail_activities"
+			/>
+		<RadioButton
+			android:id="@+id/detail_app_rb3"
+			style="@style/NavBarRadioBtn1"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_round_directions_car_24"
+
+			android:contentDescription="@string/activity_detail_services"
+			/>
+		<RadioButton
+			android:id="@+id/detail_app_rb4"
+			style="@style/NavBarRadioBtn1"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_round_hands_24"
+
+			android:contentDescription="@string/activity_detail_receivers"
+			/>
+		<RadioButton
+			android:id="@+id/detail_app_rb5"
+			style="@style/NavBarRadioBtn1"
+			android:paddingTop="16dp"
+			android:drawableTop="@drawable/ic_round_hands_24"
+
+			android:contentDescription="@string/activity_detail_providers"
+			/>
+	</RadioGroup>
+
+</RelativeLayout>

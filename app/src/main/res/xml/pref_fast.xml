@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/pref_quick">
+
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/pref_actions"/>
+
+	<com.lrqibazc.apkexport.view.pref.MyListPreference
+		android:defaultValue="999"
+		android:dialogTitle=""
+		android:entries="@array/sortName"
+		android:entryValues="@array/sortID"
+		android:key="OpenSort"
+		android:layout="@layout/preference_item2"
+		android:summary="@string/pref_sort_hint"
+		android:icon="@drawable/ic_sort_variant2"
+		android:title="@string/pref_sort" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="SaveLastGoDirectly"
+		android:icon="@drawable/ic_outline_turn_sharp_right_24"
+		android:layout="@layout/preference_item21"
+		android:summary="@string/pref_keep_tap"
+		android:title="@string/pref_keep_tap" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="SaveLastFilter"
+		android:icon="@drawable/ic_filter_variant"
+		android:layout="@layout/preference_item21"
+		android:summary="@string/pref_keep_filter"
+		android:title="@string/pref_keep_filter" />
+	<SwitchPreference
+		android:defaultValue="true"
+		android:key="SearchPkgName"
+		android:icon="@drawable/ic_magnify_outline2"
+		android:layout="@layout/preference_item21"
+		android:summary="@string/pref_search_package"
+		android:title="@string/pref_search_package" />
+	<SwitchPreference
+		android:defaultValue="true"
+		android:key="SearchUseEnglish"
+		android:icon="@drawable/ic_magnify_outline2"
+		android:layout="@layout/preference_item21"
+		android:title="@string/pref_keyboard" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:icon="@drawable/ic_magnify_outline2"
+		android:key="SearchSubmitClickFirstItem"
+		android:layout="@layout/preference_item21"
+		android:title="@string/pref_submit" />
+	<com.lrqibazc.apkexport.view.pref.MyListPreference
+		android:defaultValue="0"
+		android:dialogTitle=""
+		android:entries="@array/pinyin1"
+		android:icon="@drawable/ic_magnify_outline2"
+		android:entryValues="@array/pinyin1ID"
+		android:key="Search_Pinyin1"
+		android:layout="@layout/preference_item2"
+		android:summary="@string/pref_pinyin_hint"
+		android:title="@string/pref_pinyin" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="fast_open_drawer"
+		android:layout="@layout/preference_item2"
+		android:icon="@drawable/ic_expand_horizontal_24"
+		android:title="@string/pref_preload"
+		android:summary="@string/pref_preload_hint"/>
+	<SwitchPreference
+		android:defaultValue="true"
+		android:key="ZipFileSelOpenDrawer"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_expand_horizontal_24"
+		android:summary="@string/pref_open_zip"
+		android:title="@string/pref_open_zip" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="MainOpenSortDrawer"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_expand_horizontal_24"
+		android:summary="@string/pref_open_sort"
+		android:title="@string/pref_open_sort" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="MainOpenMoreDrawer"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_expand_horizontal_24"
+		android:summary="@string/pref_open_more"
+		android:title="@string/pref_open_more" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="MainFilterExtraExpand"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_expand_horizontal_24"
+		android:summary="@string/pref_expand"
+		android:title="@string/pref_expand" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="StartUpShowDirDialog"
+		android:layout="@layout/preference_item21"
+		android:title="@string/pref_show_folder" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="ClickMenuAlwaysOpenFirst"
+		android:layout="@layout/preference_item21"
+		android:summary="@string/pref_reset_menu"
+		android:title="@string/pref_reset_menu" />
+	<SwitchPreference
+		android:defaultValue="true"
+		android:icon="@drawable/ic_round_ac_unit_24"
+		android:key="OpenFailUnFrozen"
+		android:layout="@layout/preference_item21"
+		android:summary="@string/pref_unfreeze_hint"
+		android:title="@string/pref_unfreeze" />
+</PreferenceScreen>

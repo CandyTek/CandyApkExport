@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:descendantFocusability="blocksDescendants"
+	android:orientation="vertical"
+	tools:ignore="ExtraText"
+	>
+
+	<LinearLayout
+		android:id="@+id/itemLinearLayoutShadows1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="10dp"
+		android:layout_marginTop="3dp"
+		android:layout_marginRight="10dp"
+		android:layout_marginBottom="4.5dp"
+		android:background="@drawable/appitem_default_bg"
+		android:elevation="2dp"
+		style="@style/PressFeedback"
+		android:gravity="top"
+		android:minHeight="60dp"
+		android:orientation="vertical"
+		android:paddingLeft="12dp"
+		android:paddingBottom="12dp"
+		android:stateListAnimator="@animator/selector_animator"
+		>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			>
+
+			<ImageView
+				android:contentDescription="@null"
+				android:id="@+id/itemImageView1"
+				android:layout_width="60dp"
+				android:layout_height="71.5dp"
+				android:layout_marginRight="12dp"
+				android:paddingTop="11.5dp"
+				tools:src="@drawable/sourse_iconfont"
+				/>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginRight="52dp"
+				android:orientation="vertical"
+				android:paddingTop="11.5dp"
+				>
+
+				<TextView
+					android:id="@+id/tvLabel"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:textColor="?darkModeTextcl01"
+					android:textSize="19sp"
+					android:textStyle="bold"
+					tools:text="IconFont"
+					/>
+
+				<TextView
+					android:id="@+id/tvMore"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingTop="3dp"
+					android:paddingBottom="1dp"
+					android:textColor="?attr/darkModeTVDefColor10"
+					android:textSize="15sp"
+					tools:text="com.lrqibazc.apkexport"
+					/>
+
+
+			</LinearLayout>
+
+			<Button
+				android:id="@+id/itemOpenBtn"
+				android:layout_width="48dp"
+				android:layout_height="48dp"
+				android:layout_marginLeft="-52dp"
+				android:layout_marginTop="4dp"
+				android:contentDescription="@string/url"
+
+				android:background="?android:attr/selectableItemBackgroundBorderless"
+				android:drawableTop="@drawable/ic_baseline_link_24"
+				android:focusable="false"
+				android:paddingTop="12dp"
+				/>
+
+		</LinearLayout>
+
+		<TextView
+			android:id="@+id/tvDetail"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="4dp"
+			android:layout_marginRight="10dp"
+			android:background="@drawable/shape_openitem"
+			android:padding="8dp"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="14sp"
+			android:visibility="gone"
+			android:animateLayoutChanges="true"
+			tools:text="2.0 Beta3(7)"
+			tools:visibility="visible"
+			/>
+
+	</LinearLayout>
+
+</LinearLayout>

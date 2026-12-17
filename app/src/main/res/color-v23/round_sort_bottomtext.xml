@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+	<!--按钮选择的时候-->
+	<item android:color="?darkModeColor03" android:state_checked="true" />
+	<item android:color="@color/gray88"/>
+<!--	<item android:color="@color/gray88" android:state_checked="false" />-->
+</selector>

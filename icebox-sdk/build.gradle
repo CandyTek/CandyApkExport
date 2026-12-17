@@ -1,0 +1,12 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    compileSdk rootProject.ext.androidCompileSdk
+    namespace 'com.catchingnow.icebox.sdk_client'
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.0.2'
+}

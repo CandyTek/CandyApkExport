@@ -1,0 +1,24 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<item>
+	<shape android:shape="oval">
+		<solid android:color="?darkModeColor02"/>
+		<padding
+			android:left="15.2dp"
+			android:top="15.4dp"
+			android:right="15.2dp"
+			android:bottom="15dp" />
+	</shape>
+</item>
+<item >
+		<vector
+			android:width="19.6dp"
+			android:height="19.6dp"
+			android:viewportWidth="1024"
+			android:viewportHeight="1024">
+
+			<path
+				android:fillColor="@color/greymenu1"
+				android:pathData="M714.2 301.135a59.077 59.077 0 0 1-57.816-60.259V0L945.23 301.135zm0 60.258h231.03v542.09A118.154 118.154 0 0 1 829.676 1024H194.323A118.154 118.154 0 0 1 78.77 903.483V120.517A118.154 118.154 0 0 1 194.323 0h404.402v240.876A117.996 117.996 0 0 0 714.2 361.393zM341.228 843.225h226.146a60.258 60.258 0 0 0 60.259-60.259 60.258 60.258 0 0 0-60.259-60.258H341.307a60.258 60.258 0 0 0-60.338 60.258 60.258 60.258 0 0 0 60.259 60.259zm0-241.034h399.36a60.258 60.258 0 0 0 60.258-60.259 60.258 60.258 0 0 0-60.258-60.258h-399.36a60.258 60.258 0 0 0-60.18 60.258 60.258 60.258 0 0 0 60.18 60.259z" />
+	</vector>
+</item>
+</layer-list>

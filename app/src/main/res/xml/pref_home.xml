@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/pref_general" />
+
+
+	<Preference
+		android:layout="@layout/preference_item5"
+		android:icon="@drawable/ic_outline_archive_24"
+		android:key="HomePre_Backup"
+		android:title="@string/pref_main" />
+
+	<Preference
+		android:layout="@layout/preference_item5"
+		android:key="HomePre_Qrcode"
+		android:icon="@drawable/ic_outline_share_24"
+		android:title="@string/pref_transfer" />
+
+	<Preference
+		android:layout="@layout/preference_item5"
+		android:key="HomePre_Faster"
+		android:icon="@drawable/ic_baseline_speed_24"
+		android:title="@string/pref_shortcuts" />
+
+	<Preference
+		android:layout="@layout/preference_item5"
+		android:key="HomePre_Appearance"
+		android:icon="@drawable/ic_outline_palette_24"
+		android:title="@string/pref_appearance" />
+
+	<Preference
+		android:layout="@layout/preference_item5"
+		android:key="HomePre_Others"
+		android:icon="@drawable/ic_dots_horizontal_24"
+		android:title="@string/pref_other" />
+
+
+	<!-- 点击将浏览和打开网页 -->
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget"
+		android:title="@string/ui_more" />
+
+	<ListPreference
+		android:dialogTitle="@string/pref_help"
+		android:layout="@layout/preference_item5"
+		android:entries="@array/DarkListID"
+		android:entryValues="@array/DarkListID"
+		android:dialogMessage="@string/dialog_help_message"
+		android:negativeButtonText="@string/action_confirm"
+		android:icon="@drawable/ic_round_help_outline_24"
+		android:title="@string/pref_help" />
+
+	<Preference
+		android:key="HomePre_About"
+		android:layout="@layout/preference_item5"
+		android:icon="@drawable/ic_round_info_outline_24"
+		android:title="@string/pref_about" />
+
+</PreferenceScreen>

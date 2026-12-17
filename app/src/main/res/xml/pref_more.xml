@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/pref_more">
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/pref_cache"/>
+	<Preference
+		android:key="delIconCached1"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_outline_delete_24"
+		android:title="@string/pref_clear_icons" />
+	<com.lrqibazc.apkexport.view.pref.MySwitchPreference
+		android:defaultValue="false"
+		android:key="AppIcon_Cached01"
+		android:layout="@layout/preference_item2"
+		android:summary="@string/pref_cache_hint"
+		android:title="@string/pref_cache_icons" />
+	<com.lrqibazc.apkexport.view.pref.MyListPreference
+		android:defaultValue="1895"
+		android:dialogTitle="@string/pref_size_hint"
+		android:entries="@array/iconCache1"
+		android:entryValues="@array/iconCache1ID"
+		android:key="IconCacheMode1"
+		android:layout="@layout/preference_item21"
+		android:title="@string/pref_compression" />
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget"
+		android:title="@string/pref_misc"/>
+
+	<Preference
+		android:key="hidden_app1"
+		android:layout="@layout/preference_item2"
+		android:icon="@drawable/ic_outline_visibility_off_24"
+		android:summary="@string/pref_hidden_hint"
+		android:title="@string/pref_hidden" />
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="FrozenAppApiIsHeiYu"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_round_ac_unit_24"
+		android:title="@string/pref_freeze" />
+	<Preference
+		android:key="RequestHeiYuPermission"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_outline_admin_panel_settings_24"
+		android:title="@string/pref_brevent" />
+<!--	<Preference-->
+<!--		android:key="RequestFridgePermission1"-->
+<!--		android:layout="@layout/preference_item21"-->
+<!--		android:summary="请求冰箱权限"-->
+<!--		android:icon="@drawable/outline_admin_panel_settings_24"-->
+<!--		android:title="请求冰箱权限" />-->
+	<Preference
+		android:key="RequestStoragePermission"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_outline_admin_panel_settings_24"
+		android:title="@string/pref_storage" />
+	<Preference
+		android:key="FreshLabelCache"
+		android:layout="@layout/preference_item2"
+		android:summary="@string/pref_reload_hint"
+		android:icon="@drawable/ic_baseline_refresh_pref"
+		android:title="@string/pref_reload" />
+
+</PreferenceScreen>

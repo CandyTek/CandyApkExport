@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<style name="PressFeedback">
+		<item name="android:foreground">?android:attr/selectableItemBackgroundBorderless</item>
+	</style>
+	<style name="MenuPressFeedback">
+		<item name="android:foreground">@drawable/item_background_borderless_material</item>
+	</style>
+</resources>

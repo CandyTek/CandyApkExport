@@ -1,0 +1,19 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	
+
+	<item
+		android:id="@+id/main_choice5"
+		android:title="@string/ui_select_range"
+		android:showAsAction="ifRoom"/>
+
+	<item
+		android:id="@+id/main_choice4"
+		android:title="@string/ui_invert_selection"
+		android:showAsAction="ifRoom"/>
+
+	<item
+		android:id="@+id/main_choice3"
+		android:title="@string/ui_select_all"
+		android:showAsAction="ifRoom"/>
+
+</menu>

@@ -1,0 +1,14 @@
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<item>
+	<shape android:shape="oval">
+		<solid android:color="?darkModeColor02"/>
+		<padding
+			android:left="12.75dp"
+			android:top="13.4dp"
+			android:right="12.75dp"
+			android:bottom="12.1dp" />
+	</shape>
+</item>
+<item android:drawable="@drawable/ic_if_favorite"/>
+</layer-list>

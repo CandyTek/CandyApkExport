@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/footerLin1"
+	android:layout_width="fill_parent"
+	android:layout_height="wrap_content"
+	android:orientation="horizontal"
+	>
+
+	<LinearLayout
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		>
+
+		<TextView
+			android:id="@+id/footerTextTag1"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingLeft="18dp"
+			android:paddingTop="12dp"
+			android:text="@string/ui_apps_alt"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/footerTextTag2"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingLeft="18dp"
+			android:paddingTop="4dp"
+			android:text="@string/ui_total_apk_size"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/footerTextTag4"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingLeft="18dp"
+			android:paddingTop="4dp"
+			android:text="@string/ui_used"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/footerTextTag3"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingLeft="18dp"
+			android:paddingTop="4dp"
+			android:text="@string/ui_internal_storage"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+
+		<TextView
+			android:id="@+id/footerTextTag5"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingLeft="18dp"
+			android:paddingTop="4dp"
+			android:paddingBottom="12dp"
+			android:text="@string/ui_available_storage"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+	</LinearLayout>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		>
+
+		<TextView
+			android:id="@+id/viewfooterTextView1"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="12dp"
+			android:text=""
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/viewfooterTextView2"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="4dp"
+			android:text=""
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+
+		<TextView
+			android:id="@+id/viewfooterTextView4"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="4dp"
+			android:text=""
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/viewfooterTextView3"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="4dp"
+			android:text=""
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+		<TextView
+			android:id="@+id/viewfooterTextView5"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="4dp"
+			android:paddingBottom="12dp"
+			android:text=""
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="18sp"
+			/>
+
+	</LinearLayout>
+
+</LinearLayout>
+

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.lrqibazc.apkexport.view.FastScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:theme="@android:style/Widget.Material.ScrollView"
+	android:id="@+id/scroll"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:background="#ffffffff"
+	android:orientation="vertical"
+	android:textColor="#ff000000"
+	android:scrollbarSize="6dp"
+	>
+
+	<LinearLayout
+		android:id="@+id/linear"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:paddingRight="7dp"
+		android:paddingLeft="10dp"
+		android:paddingBottom="10dp"
+		android:paddingTop="10dp"
+		>
+
+		<TextView
+			android:id="@+id/txtEdit"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:gravity="fill_horizontal"
+			android:textIsSelectable="true"
+			android:textSize="14sp"
+			/>
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginTop="4dp"
+			android:background="#888888"
+			/>
+	</LinearLayout>
+</com.lrqibazc.apkexport.view.FastScrollView>
+

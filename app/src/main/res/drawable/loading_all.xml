@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:drawable="@drawable/loading1"
+	>
+	<target
+		android:animation="@animator/loading1"
+		android:name="balloon"/>
+
+	<target
+		android:animation="@animator/loading1"
+		android:name="box"/>
+
+	<target
+		android:animation="@animator/load_cloud1"
+		android:name="cloud1"/>
+
+	<target
+		android:animation="@animator/load_cloud2"
+		android:name="cloud2"/>
+
+	<target
+		android:animation="@animator/load_cloud3"
+		android:name="cloud3"/>
+
+	<target
+		android:animation="@animator/load_cloud4"
+		android:name="cloud4"/>
+</animated-vector>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:paddingLeft="10dp"
+	>
+
+	<LinearLayout
+		android:id="@+id/itemLinearLayoutShadows1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="24sp"
+		android:layout_marginTop="12sp"
+		android:layout_marginRight="10dp"
+		android:layout_marginBottom="6dp"
+		android:background="@drawable/appitem_card8_bg"
+		android:baselineAligned="false"
+		android:elevation="3dp"
+		style="@style/PressFeedback"
+		android:orientation="vertical"
+		android:paddingLeft="66sp"
+		android:paddingTop="10dp"
+		android:paddingRight="10dp"
+		android:paddingBottom="10dp"
+		>
+
+		<TextView
+			android:id="@+id/tvAppLabel"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:textColor="?darkModeColor03"
+			android:textSize="20sp"
+			tools:text="Apk 导出工具"
+			/>
+
+		<TextView
+			android:id="@+id/tvPkgName"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="2sp"
+			android:paddingBottom="4sp"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="14sp"
+			tools:text="com.lrqibazc.apkexport"
+			/>
+
+		<TextView
+			android:id="@+id/tvVersion"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:textColor="?attr/darkModeTVDefColor10"
+			android:textSize="14sp"
+			tools:text="2.0 Beta3(7)"
+			/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:baselineAligned="false"
+			android:orientation="horizontal"
+			android:paddingTop="6sp"
+			>
+
+			<TextView
+				android:id="@+id/tvApptime"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginRight="8dp"
+				android:background="@drawable/shape_bar1"
+				android:paddingLeft="14dp"
+				android:paddingTop="8sp"
+				android:paddingRight="14dp"
+				android:paddingBottom="8sp"
+				android:singleLine="true"
+				android:textColor="?attr/darkModeTVDefColor10"
+				android:textSize="12sp"
+				tools:text="2022-09-22"
+				/>
+
+			<TextView
+				android:id="@+id/tvAppsize"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:background="@drawable/shape_bar1"
+				android:paddingLeft="14dp"
+				android:paddingTop="8sp"
+				android:paddingRight="14dp"
+				android:paddingBottom="8sp"
+				android:singleLine="true"
+				android:textColor="?attr/darkModeTVDefColor10"
+				android:textSize="12sp"
+				tools:text="750 KB"
+				/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<ImageView
+		android:id="@+id/browseappitemImageView1"
+		android:layout_width="80sp"
+		android:layout_height="80sp"
+		android:layout_alignParentLeft="true"
+		android:translationZ="4dp"
+		tools:ignore="ContentDescription"
+		tools:src="@drawable/ic_launcher_round"
+		/>
+
+</RelativeLayout>
+

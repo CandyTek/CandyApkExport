@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/pref_display_options">
+
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/pref_interface">
+
+		<Preference
+			android:key="pref_child_card"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_style_24"
+			android:title="@string/pref_cards_icons" />
+		<Preference
+			android:key="list_theme001"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_palette_24"
+			android:title="@string/pref_theme" />
+		<com.lrqibazc.apkexport.view.pref.MyListPreference
+			android:defaultValue="2100001"
+			android:dialogTitle=""
+			android:entries="@array/DarkList"
+			android:entryValues="@array/DarkListID"
+			android:key="DarkMode001"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_dark_mode_24"
+			android:title="@string/pref_dark" />
+		<Preference
+			android:defaultValue="0"
+			android:key="Main_BG"
+			android:icon="@drawable/ic_outline_photo_24"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_background" />
+		<Preference
+			android:defaultValue="1001"
+			android:key="Drawer_TopPicture1"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_photo_24"
+			android:title="@string/pref_drawer_image" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="TopBar_TransparentAll"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_transparent_hint"
+			android:title="@string/pref_transparent" />
+		<SwitchPreference
+			android:defaultValue="true"
+			android:key="TopBar_Transparent1"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_translucent_hint"
+			android:title="@string/pref_translucent" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="NavBar_Transparent1"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_nav_hint"
+			android:title="@string/pref_nav" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory
+		android:layout="@layout/preference_category_widget"
+		android:title="@string/pref_details">
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="MDStatusBarDark"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_opaque_hint"
+			android:icon="@drawable/ic_google_material_design_logo"
+			android:title="@string/pref_status" />
+		<com.lrqibazc.apkexport.view.pref.MyEditPreference
+			android:key="Main_BG_ThemeColor"
+			android:inputType="numberDecimal"
+			android:defaultValue="0.95"
+			android:maxLength="6"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_theme_bg_hint"
+			android:icon="@drawable/ic_google_material_design_logo"
+			android:title="@string/pref_theme_bg" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="UseRandomThemeMode"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_outline_palette_24"
+			android:title="@string/pref_random" />
+		<com.lrqibazc.apkexport.view.pref.MyListPreference
+			android:defaultValue="3"
+			android:dialogTitle=""
+			android:entries="@array/RandomTheme"
+			android:entryValues="@array/RandomThemeID"
+			android:key="RangeOfRandomTheme"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_random_range" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="DarkModeStyle01"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_black_hint"
+			android:title="@string/pref_black" />
+		<com.lrqibazc.apkexport.view.pref.MyEditPreference
+			android:defaultValue="0.79"
+			android:dialogTitle="@string/pref_portrait_default"
+			android:inputType="numberDecimal"
+			android:maxLength="6"
+			android:key="Drawer_PortraitWidth"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_portrait_hint"
+			android:icon="@drawable/ic_outline_height2_24"
+			android:title="@string/pref_portrait" />
+		<com.lrqibazc.apkexport.view.pref.MyEditPreference
+			android:defaultValue="0.4"
+			android:dialogTitle="@string/pref_landscape_default"
+			android:maxLength="6"
+			android:inputType="numberDecimal"
+			android:key="Drawer_LandscapeWidth"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_outline_height2_24"
+			android:summary="@string/pref_landscape_hint"
+			android:title="@string/pref_landscape" />
+		<com.lrqibazc.apkexport.view.pref.MyListPreference
+			android:defaultValue="1"
+			android:dialogTitle="@string/pref_digits_hint"
+			android:entries="@array/SizeDecimalPlacesID"
+			android:entryValues="@array/SizeDecimalPlacesID"
+			android:key="file_size_decimal_places"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_digits" />
+		<com.lrqibazc.apkexport.view.pref.MyEditPreference
+			android:defaultValue="210"
+			android:dialogTitle="@string/pref_zoom_hint"
+			android:inputType="number"
+			android:key="XmlViewerZoom1"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_zoom" />
+		<com.lrqibazc.apkexport.view.pref.MyListPreference
+			android:defaultValue="20"
+			android:dialogTitle="@string/pref_menu_corners"
+			android:icon="@drawable/ic_outline_rounded_corner_24"
+			android:entries="@array/ClickMenuRadiusSize"
+			android:entryValues="@array/ClickMenuRadiusSizeID"
+			android:key="BottomSheetRadiusSize"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_menu_corners" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="ScrollHideActionbar"
+			android:layout="@layout/preference_item2"
+			android:summary="@string/pref_opaque_hint"
+			android:title="@string/pref_scroll" />
+		<SwitchPreference
+			android:defaultValue="true"
+			android:key="Main_FloatButton1"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_floating" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="ActionBar_DispShadow1"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_shadows_24"
+			android:title="@string/pref_shadow" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="Hide_ClickMenuTitle"
+			android:icon="@drawable/ic_outline_visibility_off_24"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_menu_title" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="ClickMenuRemoveHide1"
+			android:icon="@drawable/ic_outline_visibility_off_24"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_hide_actions" />
+		<SwitchPreference
+			android:defaultValue="true"
+			android:key="XmlViewerMode1"
+			android:layout="@layout/preference_item21"
+			android:title="@string/pref_xml_style" />
+		<SwitchPreference
+			android:defaultValue="false"
+			android:key="is_optimize_visual_accessibility"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_baseline_accessibility_new_24"
+			android:summary="@string/pref_accessibility_hint"
+			android:title="@string/pref_accessibility" />
+		<SwitchPreference
+			android:defaultValue="true"
+			android:key="auto_optimize_visual"
+			android:layout="@layout/preference_item21"
+			android:icon="@drawable/ic_baseline_accessibility_new_24"
+			android:title="@string/pref_auto_accessibility" />
+
+	</PreferenceCategory>
+
+</PreferenceScreen>

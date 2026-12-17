@@ -1,0 +1,115 @@
+name: Android checks
+
+'on': [push, pull_request]
+
+permissions:
+    contents: read
+
+jobs:
+    source:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - name: Check the source snapshot for secrets
+              run: |
+                  archive=gitleaks_8.28.0_linux_x64.tar.gz
+                  curl -fsSL --retry 3 "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/$archive" -o "$RUNNER_TEMP/$archive"
+                  echo "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  $RUNNER_TEMP/$archive" | sha256sum -c -
+                  tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+                  "$RUNNER_TEMP/gitleaks" dir --redact --no-banner --config .gitleaks.toml .
+            - name: Check device scripts without connecting to a phone
+              run: |
+                  for script in gradlew tools/devtest.sh tools/device-tests/*.sh; do bash -n "$script"; done
+                  python3 -m unittest discover -s tools -p 'test_*.py'
+                  python3 tools/smoke.py --list
+                  node --check tools/device-tests/prefs.js
+                  bash tools/device-tests/cleanup_test.sh
+
+    build:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: '17'
+            - uses: gradle/actions/setup-gradle@v4
+            - uses: android-actions/setup-android@v3
+              with:
+                  packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
+            - name: Build and test
+              run: |
+                  bash gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :icebox-sdk:assembleDebug :app:coverageDebug :app:testReleaseUnitTest :app:lintDebug
+                  bash gradlew --no-daemon :app:assembleRelease :icebox-sdk:assembleRelease
+            - name: Compare branch coverage and lint findings
+              run: python3 tools/quality.py | tee -a "$GITHUB_STEP_SUMMARY"
+            - name: Save test and lint reports
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: android-reports
+                  path: app/build/reports/
+                  if-no-files-found: ignore
+
+    device:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - api: 21
+                      arch: x86
+                    - api: 29
+                      arch: x86_64
+                    - api: 33
+                      arch: x86_64
+                    - api: 35
+                      arch: x86_64
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: '17'
+            - uses: gradle/actions/setup-gradle@v4
+            - uses: android-actions/setup-android@v3
+              with:
+                  packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
+            - name: Make room for emulator userdata on the hosted runner
+              run: |
+                  sdkmanager --list_installed | awk '$1 ~ /^ndk;/ { print $1 }' | xargs -r sdkmanager --uninstall
+                  df -h "$HOME"
+            - name: Build isolated test APKs
+              run: |
+                  python3 tools/devtest.py --build-only --r8
+            - name: Enable hardware acceleration
+              run: |
+                  echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+                  sudo udevadm control --reload-rules
+                  sudo udevadm trigger --name-match=kvm
+            - name: Test debug and R8 on API ${{ matrix.api }}
+              uses: reactivecircus/android-emulator-runner@v2
+              with:
+                  api-level: ${{ matrix.api }}
+                  arch: ${{ matrix.arch }}
+                  disk-size: 3072M
+                  sdcard-path-or-size: 256M
+                  emulator-boot-timeout: 300
+                  disable-animations: true
+                  script: bash tools/device-tests/isolated-ci.sh
+            - name: Save isolated emulator reports
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: device-reports-${{ matrix.api }}
+                  path: build/device-tests/
+                  if-no-files-found: ignore

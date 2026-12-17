@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/pref_primary">
+	<com.lrqibazc.apkexport.view.pref.MyEditPreference
+		android:defaultValue="/备份ApkExport"
+		android:dialogMessage="@string/pref_export_help"
+		android:dialogTitle=""
+		android:key="User_MainFolder"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_outline_folder_24"
+		android:title="@string/pref_export_folder" />
+
+	<SwitchPreference
+		android:defaultValue="false"
+		android:key="use_share_custom_name"
+		android:layout="@layout/preference_item21"
+		android:icon="@drawable/ic_outline_share_24"
+		android:title="@string/pref_share_name" />
+	<Preference
+		android:key="CustomNameRule1"
+		android:layout="@layout/preference_item2"
+		android:summary="@string/pref_naming_hint"
+		android:icon="@drawable/ic_round_edit_note_24"
+		android:title="@string/pref_naming" />
+
+
+
+
+</PreferenceScreen>

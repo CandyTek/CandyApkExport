@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><!-- 用作对话框内容的布局 “编辑文本首选项”的视图. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_marginTop="48dp"
+	android:layout_marginBottom="48dp"
+	android:overScrollMode="ifContentScrolls"
+	>
+
+	<RelativeLayout
+		style="@style/EditTextRL1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="16dp"
+		>
+
+		<TextView
+			android:id="@android:id/message"
+			style="?android:attr/textAppearanceSmall"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingBottom="8dp"
+			android:textColor="?android:attr/textColorSecondary"
+			tools:text="一些 message 提示啊啊啊啊啊啊啊啊"
+			/>
+
+		<LinearLayout
+			android:id="@+id/edittext_container"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@android:id/message"
+			android:layout_marginTop="7dp"
+			android:background="@drawable/bg_edit_stroke1"
+			android:orientation="horizontal"
+			tools:layout_height="56dp"
+			>
+
+		</LinearLayout>
+
+		<TextView
+			style="@style/EditTextTV1"
+			android:layout_below="@android:id/message"
+			android:layout_marginTop="0dp"
+			android:textColor="?android:colorAccent"
+			android:text="@string/ui_enter_text"
+			android:textSize="12sp"
+			/>
+<!--		android:background="?attr/darkModeColorFloating"-->
+
+	</RelativeLayout>
+
+</ScrollView>
