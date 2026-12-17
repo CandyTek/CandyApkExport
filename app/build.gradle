@@ -32,7 +32,7 @@ android {
         //noinspection ExpiredTargetSdkVersion
         targetSdk 29
         versionCode 14
-        versionName "2.0 RC4"
+        versionName "2.0-rc.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -67,6 +67,7 @@ dependencies {
     implementation files('libs/brevent-protocol-base-3.0.7.aar')
     implementation project(path: ':apk-parser')
     implementation project(path: ':photoview')
+    implementation project(':updater')
     implementation 'com.google.zxing:core:3.3.3'
     implementation 'commons-fileupload:commons-fileupload:1.6.0'
     implementation 'commons-io:commons-io:2.19.0'

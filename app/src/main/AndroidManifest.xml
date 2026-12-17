@@ -52,6 +52,9 @@
 		android:launchMode="singleTop"
 		android:supportsRtl="false"
 		tools:targetApi="n">
+		<meta-data android:name="com.rc.updater.edition" android:value="lite" />
+		<meta-data android:name="com.rc.updater.abi" android:value="universal" />
+
 		<activity
 			android:name=".ui.main.MainActivity"
 			android:theme="@style/AppThemeMain"

@@ -66,6 +66,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.lrqibazc.apkexport.R;
+import com.rc.updater.Updater;
 import com.lrqibazc.apkexport.databinding.ViewHeaderBinding;
 import com.lrqibazc.apkexport.view.RowSelection;
 import com.lrqibazc.apkexport.databinding.ActivityAmainBinding;
@@ -160,6 +161,7 @@ public class MainActivity extends BaseActivity {
 	List<AppInfo> mListAppInfo;                    // 主要的应用数据都在这个列表里面，包括名称、图标等
 	String selectedPackageName;                            // 点击选中的 包名
 	String selectedLabel;                        // 点击选中的 应用名
+	private boolean updateCheckStarted;
 	private boolean isFirstWindowFocusChanged = true;    // 第一次 运行 Focus方法                        // 点击功能栏 当前页，菜单翻页功能        // 暂时没用 弹出菜单需 增多一行，                // 侧边栏排序 顺序 逆序
 	boolean isWebpCache;                        // 是否 WEBP 缓存图标
 	int cacheIconCLevel;                        // 缓存JPG的 压缩等级
@@ -446,6 +448,10 @@ public class MainActivity extends BaseActivity {
 	@Override
 	public void onWindowFocusChanged(boolean hasFocus) {
 		super.onWindowFocusChanged(hasFocus);
+		if (hasFocus && !updateCheckStarted && SettingUtil.privacyAccepted()) {
+			updateCheckStarted = true;
+			Updater.auto(this);
+		}
 		if (isFirstWindowFocusChanged) {
 			isFirstWindowFocusChanged = false;
 

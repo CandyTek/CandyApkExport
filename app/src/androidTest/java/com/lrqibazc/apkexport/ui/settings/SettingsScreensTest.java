@@ -29,7 +29,8 @@ public class SettingsScreensTest {
 				Set<String> keys = new HashSet<>();
 				for (int i = 0; i < screen.getPreferenceCount(); i++) keys.add(screen.getPreference(i).getKey());
 				assertEquals(new HashSet<>(Arrays.asList("about_logo", "display_version_name", "privacy_policy",
-						"update_log_text", "about_share_app", "about_opensource_license")), keys);
+						"update_log_text", "about_share_app", "about_opensource_license", "check_updates",
+						"update_options")), keys);
 				assertNotNull(screen.findPreference("display_version_name").getSummary());
 				return null;
 			});

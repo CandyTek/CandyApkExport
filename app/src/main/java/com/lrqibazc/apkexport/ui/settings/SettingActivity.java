@@ -52,6 +52,8 @@ import android.widget.ListView;
 import android.widget.SimpleAdapter;
 import android.widget.Space;
 
+import com.lrqibazc.apkexport.AppUpdates;
+import com.rc.updater.Updater;
 import com.lrqibazc.apkexport.BuildConfig;
 import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.util.FileUriUtil;
@@ -518,12 +520,16 @@ public class SettingActivity extends Activity {
 				return true;
 			});
 			findPreference("display_version_name").setSummary("v" + BuildConfig.VERSION_NAME);
+			findPreference("check_updates").setOnPreferenceClickListener(preference -> {
+				Updater.check(getActivity());
+				return true;
+			});
 			findPreference("about_share_app").setOnPreferenceClickListener(preference -> {
 				shareMainApk();
 				return true;
 			});
 			findPreference("about_logo").setOnPreferenceClickListener(preference -> {
-				AppUtil.openBrowser(getActivity(), "https://github.com/CandyTek/CandyApkExport");
+				AppUtil.openBrowser(getActivity(), AppUpdates.HOMEPAGE);
 				return true;
 			});
 			findPreference("display_version_name").setOnPreferenceClickListener(preference -> {

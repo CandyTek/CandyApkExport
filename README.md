@@ -6,6 +6,12 @@
 
 **2.0 RC4（14）尚未发布。** 最低 Android 5.0（API 21）。正式发布后，请从 [GitHub Releases](https://github.com/CandyTek/CandyApkExport/releases) 获取签名 APK，按发布说明核对摘要。开发者可按下文从源码构建。已有安装升级前请阅读[更新记录和回退说明](CHANGELOG.md)。
 
+## 应用更新
+
+在 **设置 → 关于 → 检查更新** 查询本项目的 GitHub Releases。默认只检查正式版。启动检查、预发布版和备用清单均可单独开启，默认关闭。启用启动检查后，同一渠道在成功检查后的 24 小时内不会再次自动查询。“跳过此版本”只影响自动提醒，手动仍可检查。
+
+确认下载后可以暂停、续传或转到后台。再次点“检查更新”可回到进度页。应用核对摘要、包名、签名和版本等信息后才显示安装按钮，最后由 Android 确认安装。自行构建的 APK 可能与正式版签名不同，无法直接覆盖。仓库没有可用版本时可从提示页前往发布页查看。
+
 ## 第一次导出
 
 1. 阅读首次启动的说明。接受后，应用在本地扫描已安装的软件并缓存名称。拒绝存储权限仍可搜索。导出前请授予所需权限，并在设置中选择可写目录。不同系统对共享存储的限制可能不同。
@@ -54,9 +60,10 @@ Choose **Share app** for the Android chooser. For **Send directly**, open the re
 
 ## 构建与检查
 
-使用 JDK 17、Android SDK 35 和 Build Tools 34.0.0。项目使用 Gradle Wrapper 8.9，最低 Android API 21，目标 API 29。
+请使用 `git clone --recurse-submodules https://github.com/CandyTek/CandyApkExport.git` 获取源码和更新库。GitHub 自动生成的源码 ZIP 不含子模块内容。使用 JDK 17、Android SDK 35 和 Build Tools 34.0.0。项目使用 Gradle Wrapper 8.9，最低 Android API 21，目标 API 29。
 
 ```powershell
+git submodule update --init --recursive
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 .\gradlew.bat :app:assembleRelease
 ```

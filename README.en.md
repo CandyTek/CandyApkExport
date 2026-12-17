@@ -6,6 +6,12 @@ Find installed Android apps, back up their APKs, inspect an archive or its Andro
 
 **2.0 RC4 (14) is an unreleased candidate.** Android 5.0 (API 21) or later is required. After publication, get the signed APK from [GitHub Releases](https://github.com/CandyTek/CandyApkExport/releases) and compare its checksum with the release notes. Read the [upgrade and rollback notes](CHANGELOG.md) before updating. A build from source normally uses a different signing key. Keep the original installation if you need its private settings and database.
 
+## Updates
+
+Select **Settings → About → Check for updates** to check this repository’s GitHub Releases. Stable releases are the default. Launch checks, pre-releases and the fallback index are independent opt-ins. After a successful check, automatic checks wait 24 hours on that channel. Skipping a version only silences automatic prompts.
+
+Confirm the download to start it. You can pause, resume or return to it through **Check for updates**. The installer becomes available after the app verifies the file digest, package name, signing certificate and version. Android asks for final confirmation. A locally built APK may use a different signing key and cannot then be updated in place from a published APK.
+
 ## Export an app
 
 1. Review the first-run notice. Once you accept it, the app scans installed packages and caches their names locally. You can search with storage access denied. Before exporting, grant the requested access and select a writable directory in settings. Available directories depend on the Android version.
@@ -46,7 +52,10 @@ Pairing codes expire after five minutes and change after login. Browser sessions
 
 Use JDK 17, Android SDK 35 and Build Tools 34.0.0. The repository includes Gradle Wrapper 8.9. The minimum API is 21 and the target API is 29.
 
+Clone with `git clone --recurse-submodules https://github.com/CandyTek/CandyApkExport.git`. GitHub source ZIPs omit the updater submodule.
+
 ```powershell
+git submodule update --init --recursive
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 .\gradlew.bat :app:assembleRelease
 ```

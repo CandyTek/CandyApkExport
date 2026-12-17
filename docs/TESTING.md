@@ -7,6 +7,7 @@
 使用 JDK 17、Android SDK 35、Build Tools 34.0.0、ADB 和 Python 3.9 以上版本。Python 只用标准库。请确认 `JAVA_HOME`、`ANDROID_HOME` 指向本机 JDK 和 SDK，且 `adb` 在 PATH 中。在仓库根目录执行。Windows 使用 `python`，Linux 和 macOS 可替换为 `python3`。
 
 ```powershell
+git submodule update --init --recursive
 python tools/devtest.py --host-only
 python tools/devtest.py --device emulator-5554 --full
 ```
@@ -19,13 +20,19 @@ python tools/devtest.py --device emulator-5554 --full
 | 无设备时检查上述项目并编译隔离的测试、调试、泄漏检测和 R8 包 | `python tools/devtest.py --full --build-only` |
 | 设备功能回归，API 21 起 | `python tools/devtest.py --device emulator-5554` |
 | 只运行某个方法，多个类或方法用逗号分隔 | `python tools/devtest.py --device emulator-5554 "com.lrqibazc.apkexport.ui.viewer.ExportRoundTripTest#exportedApkIsByteIdenticalAndStillParses"` |
-| 设备回归后覆盖安装隔离 R8 包，验证二维码和配对 | `python tools/devtest.py --device emulator-5554 --r8` |
+| 设备回归后覆盖安装隔离 R8 包，验证二维码、配对和更新入口 | `python tools/devtest.py --device emulator-5554 --r8` |
 | 仅检查分包预览与直传中断恢复 | `python tools/devtest.py --device emulator-5554 "com.lrqibazc.apkexport.ui.install.BundleInstallTest,com.lrqibazc.apkexport.transfer.TransferRecoveryTest"` |
 | 查看压力测试场景，无需设备 | `python tools/smoke.py --list` |
 | 只运行指定场景和泄漏检查，API 26 起 | `python tools/smoke.py --device emulator-5554 export_apk inspect_apk foreground_restart` |
 | 在模拟器上运行所有确定性场景和泄漏检查，跳过 Monkey | `python tools/smoke.py --device emulator-5554 --deterministic` |
 
 Git Bash 下可使用 `DEVICE=emulator-5554 sh tools/devtest.sh --full`。全量模式需要 API 26 或更新系统。依次执行主机检查、设备回归、一次性能采样、R8 分享验证和冒烟测试。任一步骤失败返回非零状态。若需单独重跑，按上表选择相应层。
+
+## 更新回归
+
+`python tools/devtest.py --device emulator-5554 com.rc.updater.AppUpdateTest` 运行更新专项用例。构建脚本用隔离 ID 和调试密钥生成一个版本名为 `999.0`、版本码递增的 APK，只放进测试运行器的 assets。用例在内存中模拟 GitHub 响应，通过真实更新服务下载测试包，确认摘要、签名、版本和清单校验通过后出现安装按钮，并检查损坏文件无法安装。用例停在安装确认之前，不访问 GitHub，也不修改设备的安装来源设置。
+
+`--r8` 另测精简后的设置项、非导出组件和安装元数据。更新库自己的 JVM 测试覆盖版本比较、渠道、限流、备用清单与断点续传，执行 `bash gradlew :updater:testDebugUnitTest :updater:lintDebug` 可单独复查。
 
 ## 各层覆盖范围
 

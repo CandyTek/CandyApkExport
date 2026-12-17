@@ -25,5 +25,6 @@ public class MyApplication extends Application {
 		instance = this;
 		DataKeeper.init(instance);
 		SettingUtil.init(instance);
+		AppUpdates.init(this);
 	}
 }

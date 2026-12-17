@@ -12,7 +12,7 @@ import smoke
 from device import (Device, ENV, NS, PKG, ROOT, RUNNER, apk, gradle, instrumentation_passed,
                     isolated_build, report_dir, run_cli)
 
-R8_TEST = NS + ".ui.share.ShareSmokeTest"
+R8_TEST = NS + ".ui.share.ShareSmokeTest," + NS + ".ui.settings.UpdateEntryTest"
 PROMPT_TEST = NS + ".ui.settings.StoragePromptTest"
 
 
@@ -22,7 +22,7 @@ def host():
     if not result.wasSuccessful() or result.testsRun == len(result.skipped):
         raise RuntimeError("Host script tests failed or no tests ran")
     counts = {"python": result.testsRun - len(result.skipped)}
-    gradle(":app:coverageDebug", ":app:testReleaseUnitTest", ":app:lintDebug")
+    gradle(":updater:testDebugUnitTest", ":updater:lintDebug", ":app:coverageDebug", ":app:testReleaseUnitTest", ":app:lintDebug")
     for variant in ("Debug", "Release"):
         path = ROOT / f"app/build/test-results/test{variant}UnitTest"
         count = sum(int(result.get("tests")) - int(result.get("skipped", 0))
@@ -107,6 +107,7 @@ def run(args, folder, results):
         if args.build_only and args.full:
             isolated_build("-PsmokeLeaks", ":app:assembleDebug")
             apk("debug")
+        isolated_build("-PupdateFixture", ":app:stageUpdateFixture")
         # The test runner must not depend on desugared library methods removed from the R8 APK.
         isolated_build("-PisolatedRunnerOnly", ":app:assembleDebugAndroidTest")
         isolated_build(":app:assembleDebug", *([":app:assembleRelease"] if r8 else []))

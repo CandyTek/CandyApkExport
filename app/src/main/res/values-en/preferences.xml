@@ -119,4 +119,14 @@
 	<string name="pref_accessibility">Accessible layout</string>
 	<string name="pref_auto_accessibility">Follow system touch exploration</string>
 	<string name="pref_default">Default</string>
+	<string name="update_edition">Universal</string>
+	<string name="update_check">Check for updates</string>
+	<string name="update_check_summary">Check GitHub for a newer version or return to your download.</string>
+	<string name="update_options">Update settings</string>
+	<string name="update_auto">Check on launch</string>
+	<string name="update_auto_summary">After a successful check, wait 24 hours before checking the same channel again. Downloads require confirmation.</string>
+	<string name="update_preview">Pre-releases</string>
+	<string name="update_preview_summary">Check both stable and pre-release versions. Pre-releases may be unstable.</string>
+	<string name="update_fallback">Fallback index</string>
+	<string name="update_fallback_summary">If the GitHub API is unavailable, try updates.json from the latest stable release.</string>
 </resources>

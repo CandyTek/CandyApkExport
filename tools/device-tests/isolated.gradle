@@ -5,8 +5,22 @@ allprojects {
         if (project.hasProperty('smokeLeaks')) {
             dependencies.add('debugImplementation', 'com.squareup.leakcanary:leakcanary-android:2.14')
         }
+        // Build a real, newer APK signed exactly like the isolated app. Only the test runner carries it.
+        def fixture = rootProject.layout.buildDirectory.dir('isolated-upgrade')
+        if (project.hasProperty('updateFixture')) {
+            tasks.register('stageUpdateFixture', Sync) {
+                dependsOn 'assembleDebug'
+                from(layout.buildDirectory.file('outputs/apk/debug/ApkToolHua.apk'))
+                into fixture
+                rename { 'CandyApkExport.apk' }
+            }
+        }
         androidComponents.finalizeDsl { dsl ->
             dsl.defaultConfig.applicationId = 'com.lrqibazc.apkexport.p2test'
+            if (project.hasProperty('updateFixture')) {
+                dsl.defaultConfig.versionName = '999.0'
+                dsl.defaultConfig.versionCode += 1
+            }
             if (project.hasProperty('smokeLeaks')) {
                 def smoke = rootProject.file('tools/device-tests/smoke')
                 dsl.sourceSets.debug.java.srcDir(new File(smoke, 'java'))
@@ -15,6 +29,7 @@ allprojects {
             // The same test APK runs on Debug and R8. Keep AndroidX Test on platform APIs:
             // the optimized app only bundles desugared methods reached by the app itself.
             if (project.hasProperty('isolatedRunnerOnly')) {
+                dsl.sourceSets.androidTest.assets.srcDir(fixture)
                 dsl.compileOptions.coreLibraryDesugaringEnabled = false
             }
             // Let AGP provision its own debug key on clean machines.

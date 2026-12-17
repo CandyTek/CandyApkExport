@@ -16,3 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "ApkToolHua"
 include ':app', ':apk-parser', ':photoview', ':icebox-sdk'
+
+include ':updater'
+project(':updater').projectDir = file('github-rc-updater-android/updater')

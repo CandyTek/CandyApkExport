@@ -2,17 +2,17 @@
 
 ## Building
 
-1. Use JDK 17, Android SDK 35 and Build Tools 34.0.0. Run `bash gradlew :app:assembleDebug` or use Android Studio.
+1. Run `git submodule update --init --recursive` to check out the pinned updater. Use JDK 17, Android SDK 35 and Build Tools 34.0.0. Run `bash gradlew :app:assembleDebug` or use Android Studio.
 2. Optional: to sign debug builds with your own key, copy `keystore.properties.example` to `keystore.properties`.
    Without it, debug builds use the standard Android debug key. Never commit that file or a keystore.
 
 ## Reproducing a clean build
 
-Use a new checkout or extract `git archive HEAD` into an empty directory. Keep local configuration out of the archive. Select a JDK 17 installation for both the wrapper and the IDE, then check `bash gradlew --version`. Install `platforms;android-35`, `build-tools;34.0.0` and `platform-tools` using SDK Manager.
+Clone with `git clone --recurse-submodules https://github.com/CandyTek/CandyApkExport.git`. A plain `git archive` only records the parent tree and omits submodule contents. Keep local configuration out of the archive. Select a JDK 17 installation for both the wrapper and the IDE, then check `bash gradlew --version`. Install `platforms;android-35`, `build-tools;34.0.0` and `platform-tools` using SDK Manager.
 
 ```sh
 bash gradlew --no-daemon :app:archiveApks :app:assembleDebugAndroidTest \
-  :app:coverageDebug :app:testReleaseUnitTest :app:lintDebug \
+  :updater:testDebugUnitTest :updater:lintDebug :app:coverageDebug :app:testReleaseUnitTest :app:lintDebug \
   :icebox-sdk:assembleDebug :icebox-sdk:assembleRelease
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/quality.py
@@ -30,8 +30,8 @@ Use an access-controlled local signing environment or a protected CI job without
 
 ```sh
 bt="$ANDROID_HOME/build-tools/34.0.0"
-unsigned=app/build/archives/ApkToolHua-2.0-RC4-14-release-unsigned.apk
-signed=build/release/ApkToolHua-2.0-RC4-14-release-signed.apk
+unsigned=app/build/archives/ApkToolHua-2.0-rc.4-14-release-unsigned.apk
+signed=build/release/CandyApkExport.apk
 mkdir -p build/release
 "$bt/zipalign" -c 4 "$unsigned" &&
 "$bt/apksigner" sign --ks "$RELEASE_STORE" --ks-key-alias "$RELEASE_ALIAS" \
@@ -47,11 +47,26 @@ Compare the package ID and certificate SHA-256 against a trusted earlier APK. Ch
 
 Before publishing an APK, review [third-party notices](THIRD_PARTY_NOTICES.md), [reporting guidance](SECURITY.md) and [upgrade and rollback notes](CHANGELOG.md). Confirm the signing certificate, version code, upgrade result and checksums for the exact build being distributed.
 
+## GitHub update assets
+
+The app checks public releases of `CandyTek/CandyApkExport`. Keep the production ID, signer and universal metadata (`lite`, `universal`). Increment `versionCode` for every upgrade. Use the exact `versionName` prefixed with `v` for the release tag. For example, mark `v2.0-rc.4` as a pre-release and use `v2.0` for a later stable release with a higher version code.
+
+After signing and checking the certificate against a trusted previous build, run the following command locally.
+
+```sh
+python3 tools/prepare_update.py build/release/CandyApkExport.apk
+```
+
+The script checks the signature, package, build type, version and metadata. It writes `updates.json` beside the APK without publishing anything. It does not establish that the signing certificate belongs to the project. Attach the signed APK as `CandyApkExport.apk`. The updater expects its exact name, byte count and SHA-256 digest. Regenerate the index after any signing or APK change.
+
+The optional fallback reads `updates.json` from the latest stable release only. Attach the stable index there. If preview updates must also work during API outages, publish a JSON array containing both verified entries in that same asset. Normal checks use the GitHub API.
+
 ## Project layout
 
 | Module | Contents |
 |---|---|
 | `app` | The application |
+| `updater` | RC Updater library from the pinned `github-rc-updater-android` submodule |
 | `apk-parser` | Vendored APK and binary XML parser |
 | `photoview` | Vendored zoomable image view |
 | `icebox-sdk` | Standalone IceBox client SDK for future freeze support. CI builds it separately from the app. |

@@ -3,6 +3,10 @@
 本清单记录仓库中的依赖、来源和应用内署名。各组件的许可与版权声明分别保留。
 版本以 [应用构建脚本](app/build.gradle) 和对应模块为准。
 
+## 应用更新
+
+[RC Updater for Android](https://github.com/CandyTek/github-rc-updater-android) 通过 [Git 子模块](github-rc-updater-android) 按指定提交编译，使用 Apache-2.0。APK 在 `assets/rc-updater/` 中保留库的 LICENSE 和 NOTICE。
+
 ## 冻结功能
 
 | 组件 | 仓库位置 | 使用情况 |
