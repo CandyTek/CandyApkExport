@@ -32,6 +32,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import com.lrqibazc.apkexport.databinding.BottomsheetClickMenuBinding;
 import com.lrqibazc.apkexport.databinding.DialogClickMenuWearableBinding;
+import com.lrqibazc.apkexport.databinding.DirectoryFilterBinding;
 import com.lrqibazc.apkexport.databinding.DrawerMoreBinding;
 import com.lrqibazc.apkexport.databinding.DrawerSortBinding;
 import com.lrqibazc.apkexport.model.AppInfo;
@@ -40,6 +41,7 @@ import com.lrqibazc.apkexport.util.BitmapUtil;
 import com.lrqibazc.apkexport.util.ExportUtil;
 import com.lrqibazc.apkexport.util.FileUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
+import com.lrqibazc.apkexport.view.DoubleSeekBar;
 import com.lrqibazc.apkexport.view.RowSelection;
 
 import org.junit.Test;
@@ -105,10 +107,47 @@ public class ListDeviceTest {
 				MainAppAdapter rows = adapter(context, list, Arrays.asList(split, row(2)), layout);
 				View first = rows.getView(0, null, list);
 				TextView size = first.findViewById(R.id.tvAppsize);
-				assertTrue(size.getText().toString().contains(".apks"));
+				TextView badge = size.getVisibility() == View.VISIBLE ? size : first.findViewById(R.id.tvAppLabel);
+				assertEquals(SettingUtil.getFormatSize(split.getSize()), size.getText().toString());
+				assertNotNull(badge.getCompoundDrawablesRelative()[0]);
+				assertTrue(badge.getContentDescription().toString().contains(".apks"));
 				assertSame(first, rows.getView(1, first, list));
-				assertFalse(size.getText().toString().contains(".apks"));
+				assertFalse(size.getText().toString().contains(".apk"));
+				assertNull(badge.getCompoundDrawablesRelative()[0]);
+				assertNull(badge.getContentDescription());
+				assertEquals(0, badge.getCompoundDrawablePadding());
+				rows.getView(0, first, list);
+				assertNotNull(badge.getCompoundDrawablesRelative()[0]);
 			}
+		});
+	}
+
+	@Test public void sdkSliderUsesRealStepsAndResetsBothEndsAfterResizing() {
+		Ui.get(() -> {
+			Context context = new ContextThemeWrapper(app, R.style.WhiteTheme);
+			DoubleSeekBar slider = DrawerSortBinding.inflate(LayoutInflater.from(context)).seekbar2;
+			int[] selected = new int[2];
+			slider.setLevels(new int[]{21, 33, 37, 10000}, (low, high, committed) -> {
+				if (committed) {
+					selected[0] = low;
+					selected[1] = high;
+				}
+			});
+			assertArrayEquals(new int[]{21, 10000}, selected);
+			assertTrue(slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null));
+			assertTrue(slider.performClick());
+			assertTrue(slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null));
+			slider.layout(0, 0, 510, 160);
+			slider.layout(0, 0, 810, 160);
+			assertArrayEquals(new int[]{33, 37}, selected);
+			assertTrue(slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null));
+			assertTrue(slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null));
+			assertArrayEquals(new int[]{33, 33}, selected);
+			slider.reset();
+			assertArrayEquals(new int[]{21, 10000}, selected);
+			slider.setLevels(new int[]{36}, null);
+			assertFalse(slider.isEnabled());
+			return null;
 		});
 	}
 
@@ -123,6 +162,9 @@ public class ListDeviceTest {
 			assertTrue(SettingUtil.isDarkMode(night, "2100001"));
 			LayoutInflater inflater = LayoutInflater.from(night);
 			DrawerSortBinding sort = DrawerSortBinding.inflate(inflater);
+			TextView folder = DirectoryFilterBinding.inflate(inflater, sort.filterRGApkTwoDir, false).getRoot();
+			folder.setText("/system_ext/very_long_test_folder_name_with_multiple_parts");
+			sort.filterRGApkTwoDir.addView(folder);
 			float density = night.getResources().getDisplayMetrics().density;
 			int w = Math.round(cfg.screenWidthDp * density);
 			int h = Math.round(cfg.screenHeightDp * density);
@@ -136,6 +178,11 @@ public class ListDeviceTest {
 			}
 			assertTrue(sort.seekbar2.getWidth() > 0);
 			int target = Math.round(48 * density);
+			assertTrue(folder.getLineCount() > 1);
+			assertTrue(folder.getHeight() >= target);
+			assertTrue(folder.getRight() <= sort.filterRGApkTwoDir.getWidth());
+			assertTrue(folder.getBottom() <= sort.filterRGApkTwoDir.getHeight());
+			assertTrue(folder.getTop() >= sort.filterCBAllTwoDir.getBottom());
 			assertTrue(sort.sortCheck.getMeasuredHeight() >= target);
 			assertTrue(watch.btnBottomshMore01.getMeasuredHeight() >= target);
 			assertEquals(night.getString(R.string.ui_next_page), watch.btnBottomshMore01.getContentDescription());
@@ -210,6 +257,32 @@ public class ListDeviceTest {
 		loading.get(10, TimeUnit.SECONDS);
 		runner.waitForIdleSync();
 		assertFalse(delivered.get());
+	}
+
+	@Test public void firstLaunchLoadsEvenOffscreenIconsBeforeTheListIsPublished() {
+		org.junit.Assume.assumeTrue(app.getPackageName().endsWith(".p2test"));
+		android.content.SharedPreferences prefs = SettingUtil.getDefaultSP();
+		String first = prefs.getString("FirstOpenMainApp", null);
+		boolean icons = SettingUtil.showAppIcons();
+		prefs.edit().putBoolean("UserAcceptPrivacy12", true).putString("FirstOpenMainApp", "0")
+				.putBoolean("Main_DispAppIcon", true).commit();
+		MainActivity page = Ui.launch(MainActivity.class, new Intent());
+		try {
+			Ui.await("full first scan", () -> page.mIsMoreInfosLoadDone);
+			Ui.get(() -> {
+				assertTrue(page.isOpenFirstApp);
+				assertFalse(SettingUtil.isFirstLaunch());
+				assertTrue(page.mIsIconLoadDone);
+				assertFalse(page.mListAppInfo.isEmpty());
+				for (AppInfo row : page.mListAppInfo) {
+					assertNotNull(row.getPkgName(), page.iconExporter.cached(row.getPkgName()));
+				}
+				return null;
+			});
+		} finally {
+			Ui.finish(page);
+			prefs.edit().putString("FirstOpenMainApp", first).putBoolean("Main_DispAppIcon", icons).commit();
+		}
 	}
 
 	@Test public void removedRowStaysGoneAfterSearchAndSettingsFallbacksDoNotRewriteOldValues() {

@@ -1,7 +1,11 @@
 package com.lrqibazc.apkexport.ui.main;
 
 import com.lrqibazc.apkexport.util.SettingUtil;
+import com.lrqibazc.apkexport.model.AppInfo;
+
 import java.util.HashSet;
+import java.util.List;
+import java.util.TreeSet;
 
 final class AppFilters {
 	final boolean remember = SettingUtil.rememberFilter();
@@ -11,16 +15,26 @@ final class AppFilters {
 	int filterFrozenInfo = 1;	// 当前筛选 冻结未冻结
 	int filterHasIcon1 = 1;		// 当前筛选 是否图标包适配
 	int filterGoogleInfo = 1;	// 当前筛选 安装来源
-	int filterTargetLow = 0;		// 当前筛选 TargetSdk
-	int filterTargetBig = 35;	// 当前筛选 TargetSdk
-	int filterMinLow = 0;		// 当前筛选 MinSdk
-	int filterMinBig = 35;		// 当前筛选 MinSdk
+	int filterTargetLow, filterMinLow;
+	int filterTargetBig = Integer.MAX_VALUE;
+	int filterMinBig = Integer.MAX_VALUE;
 	boolean filterAllTwoDir=true;// 当前筛选 安装包源头的文件夹位置
 
-	// Zero includes unknown SDKs on older systems. The last slider tick covers future SDKs too.
+	// Use actual levels so a preview SDK (10000) cannot crowd the normal levels into one pixel.
+	static int[] sdkLevels(List<AppInfo> apps, int deviceApi, boolean target) {
+		TreeSet<Integer> levels = new TreeSet<>();
+		levels.add(deviceApi);
+		for (AppInfo app : apps) {
+			levels.add(Math.max(0, target ? app.getTargetSdk() : app.getMinSdk()));
+		}
+		int[] result = new int[levels.size()];
+		int i = 0;
+		for (int api : levels) result[i++] = api;
+		return result;
+	}
+
 	static boolean matchesSdk(int sdk, int min, int max) {
-		if (sdk <= 0) return min == 0;
-		return sdk >= min && (max >= 35 || sdk <= max);
+		return sdk <= 0 ? min == 0 : sdk >= min && sdk <= max;
 	}
 
 	AppFilters() {

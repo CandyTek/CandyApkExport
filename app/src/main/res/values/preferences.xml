@@ -119,12 +119,43 @@
 	<string name="pref_accessibility">视听无障碍优化</string>
 	<string name="pref_auto_accessibility">视听优化跟随系统</string>
 	<string name="pref_default">默认</string>
+	<string name="pref_custom">自定义</string>
+	<string name="list_font">列表字体</string>
+	<string name="font_preview">列表预览</string>
+	<string name="font_choose">选择列表字体</string>
+	<string name="font_search">搜索字体</string>
+	<string name="font_choice_sample" translatable="false">%1$s　Aa 123</string>
+	<string name="font_no_matches">未找到匹配的字体</string>
+	<string name="font_import">导入字体文件</string>
+	<string name="font_import_hint">支持 TTF、OTF 和 TTC，最大 64 MB。仅在本机保存一份导入字体。</string>
+	<string name="font_imported">已导入的字体</string>
+	<string name="font_importing">正在导入字体…</string>
+	<string name="font_import_failed">无法使用此字体，请选择有效的 TTF、OTF 或 TTC 文件</string>
+	<string name="font_too_large">字体文件不能超过 64 MB</string>
+	<string name="font_import_done">已应用导入的字体</string>
+	<string name="font_reset">恢复系统默认字体</string>
+	<string name="font_picker_missing">找不到可用的文件选择器</string>
+	<string-array name="list_font_families">
+		<item>@string/system_default</item>
+		<item>无衬线</item>
+		<item>无衬线细体</item>
+		<item>无衬线中等</item>
+		<item>无衬线紧凑</item>
+		<item>衬线</item>
+		<item>等宽</item>
+		<item>手写体</item>
+	</string-array>
 	<string name="update_edition">通用版</string>
-	<string name="update_check">检查更新</string>
-	<string name="update_check_summary">检查 GitHub 上的新版本，或查看当前下载进度。</string>
-	<string name="update_options">更新设置</string>
-	<string name="update_auto">启动时检查更新</string>
-	<string name="update_auto_summary">成功检查后，24 小时内不会再自动检查同一渠道。下载前会询问你。</string>
+	<string name="update_check">手动更新</string>
+	<string name="update_check_summary">立即检查 GitHub 上的新版本，或查看下载进度。</string>
+	<string name="update_options">更多更新设置</string>
+	<string name="update_frequency">更新频次</string>
+	<string name="update_frequency_dialog">启动时自动检查更新</string>
+	<string-array name="update_intervals">
+		<item>每天检查一次</item>
+		<item>每周检查一次</item>
+		<item>永远不检查</item>
+	</string-array>
 	<string name="update_preview">包含预发布版</string>
 	<string name="update_preview_summary">同时检查正式版和测试版。测试版可能不稳定。</string>
 	<string name="update_fallback">使用备用清单</string>

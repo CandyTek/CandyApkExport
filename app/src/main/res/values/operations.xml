@@ -157,11 +157,10 @@
 	<string name="ui_supported">图标已适配</string>
 	<string name="ui_unsupported">图标未适配</string>
 	<string name="ui_package_location">包位置</string>
-	<string name="ui_target_sdk">Target Sdk</string>
-	<string name="ui_api_0">API 0</string>
-	<string name="ui_range_separator">~</string>
-	<string name="ui_api_35">API 35</string>
-	<string name="ui_minimum_sdk">Min Sdk</string>
+	<string name="ui_target_sdk">目标 SDK</string>
+	<string name="sdk_endpoint">API %1$d\n%2$s</string>
+	<string name="sdk_unknown">未知版本</string>
+	<string name="ui_minimum_sdk">最低 SDK</string>
 	<string name="ui_expand_all">全部展开</string>
 	<string name="ui_label">Label</string>
 	<string name="ui_12_30">12:30</string>

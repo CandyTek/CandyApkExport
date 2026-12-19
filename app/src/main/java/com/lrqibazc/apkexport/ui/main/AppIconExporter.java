@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import com.lrqibazc.apkexport.model.AppInfo;
+import com.lrqibazc.apkexport.util.AppListLoader;
 import com.lrqibazc.apkexport.util.AppUtil;
 import com.lrqibazc.apkexport.util.BitmapUtil;
 import com.lrqibazc.apkexport.util.ExportUtil;
@@ -26,7 +27,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-/** Loads only visible icons. A recycled row never displays the previous request's result. */
+/** Eager first scan and bounded, view-aware lookups on subsequent launches. */
 final class AppIconExporter {
 	private final MainActivity host;
 	private final ExecutorService reads = Executors.newSingleThreadExecutor();
@@ -42,6 +43,48 @@ final class AppIconExporter {
 
 	AppIconExporter(MainActivity host) {
 		this.host = host;
+	}
+
+	AppListLoader.IconRequest preload(int count) {
+		// Fit the entire first list into a bounded cache, including large device inventories.
+		int budget = (int) Math.min(48L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 8);
+		icons.resize(Math.max(1, budget));
+		int fit = (int) Math.sqrt(budget / (4.0 * Math.max(1, count)));
+		int preferred = host.isWatchDevice ? 48 : host.isIconCached ? host.cacheIconWHValue : 192;
+		int size = Math.max(1, Math.min(preferred, fit));
+		if (host.isIconCached && cache == null) cache = new DatabaseHelper(host.getApplicationContext());
+		if (host.isUseIconThemePkg) theme = new IconPkg(host, size, host.iconThemePkgName);
+		boolean transparent = !host.isIconCached || host.isWebpCache;
+		// Many system overlays have no icon resource. Draw their common fallback only once.
+		Bitmap fallback = BitmapUtil.drawableToBitmapCache(host.pm.getDefaultActivityIcon(), size, transparent);
+		return (row, info) -> {
+			String pkg = row.getPkgName();
+			Bitmap bitmap = fallback;
+			if (info.icon != 0 || theme != null) {
+				try {
+					// Reuse ApplicationInfo from the single installed-package query.
+					Drawable icon = host.isSysSuptIcon && Build.VERSION.SDK_INT <= 26 && info.icon != 0
+							? host.pm.getResourcesForApplication(info).getDrawable(info.icon, null)
+							: host.pm.getApplicationIcon(info);
+					if (theme == null) {
+						bitmap = BitmapUtil.drawableToBitmapCache(icon, size, transparent);
+					} else {
+						String name = theme.drawableName(pkg);
+						row.setIconPkgExist(name != null);
+						bitmap = theme.bitmapForDrawable(name, icon);
+					}
+				} catch (PackageManager.NameNotFoundException | RuntimeException unavailable) {
+					// A package can disappear or have a broken icon during the initial scan.
+				}
+			}
+			icons.put(pkg, bitmap);
+			if (cache != null) {
+				Bitmap loaded = bitmap;
+				reads.execute(() -> {
+					if (!reads.isShutdown()) store(pkg, loaded);
+				});
+			}
+		};
 	}
 
 	void prepare(List<AppInfo> apps) {
@@ -107,24 +150,26 @@ final class AppIconExporter {
 			Drawable drawable = host.isSysSuptIcon && Build.VERSION.SDK_INT <= 26
 					? AppUtil.getApplicationIcon(host, pkg) : host.pm.getApplicationIcon(pkg);
 			if (drawable == null) return null;
-			if (theme != null) icon = theme.bitmap(pkg, drawable);
+			if (theme != null) icon = theme.bitmapForDrawable(theme.drawableName(pkg), drawable);
 			else if (cache != null) {
 				icon = BitmapUtil.drawableToBitmapCache(drawable, host.cacheIconWHValue, host.isWebpCache);
 			} else icon = BitmapUtil.drawableToBitmap(drawable, host.isWatchDevice ? 48 : 192);
 		} catch (PackageManager.NameNotFoundException | Resources.NotFoundException | SecurityException missing) {
 			return null;
 		}
-		if (cache != null && icon != null) {
-			ContentValues row = new ContentValues();
-			row.put("name", pkg);
-			row.put("pic", BitmapUtil.bitmapToBytes(icon, host.cacheIconCLevel));
-			try {
-				cache.getWritableDatabase().insertWithOnConflict("cachePNG", null, row, SQLiteDatabase.CONFLICT_REPLACE);
-			} catch (SQLiteException unavailable) {
-				// The decoded bitmap can still be displayed.
-			}
-		}
+		if (cache != null && icon != null) store(pkg, icon);
 		return icon;
+	}
+
+	private void store(String pkg, Bitmap icon) {
+		ContentValues row = new ContentValues();
+		row.put("name", pkg);
+		row.put("pic", BitmapUtil.bitmapToBytes(icon, host.cacheIconCLevel));
+		try {
+			cache.getWritableDatabase().insertWithOnConflict("cachePNG", null, row, SQLiteDatabase.CONFLICT_REPLACE);
+		} catch (SQLiteException unavailable) {
+			// The decoded bitmap can still be displayed.
+		}
 	}
 
 	void close() {

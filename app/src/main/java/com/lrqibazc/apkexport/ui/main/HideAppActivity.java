@@ -5,6 +5,7 @@ import com.lrqibazc.apkexport.databinding.ListitemAppHiddenBinding;
 import com.lrqibazc.apkexport.databinding.ActivityNormalListviewBinding;
 
 import com.lrqibazc.apkexport.util.ScreenUtil;
+import com.lrqibazc.apkexport.util.ListFont;
 import com.lrqibazc.apkexport.util.ThemeUtil;
 
 import com.lrqibazc.apkexport.data.DatabaseHelper;
@@ -177,6 +178,7 @@ public class HideAppActivity extends BaseActivity {
 			MyAppInfo myAppInfo = myAppInfos.get(position);
 			if (convertView == null) {
 				row = ListitemAppHiddenBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+				ListFont.apply(row.tvAppName, row.tvPkgName);
 				convertView = row.getRoot();
 				convertView.setTag(row);
 			} else {

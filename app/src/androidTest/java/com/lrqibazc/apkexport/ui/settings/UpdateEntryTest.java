@@ -47,7 +47,11 @@ public class UpdateEntryTest {
 					rows.put(row.getKey(), row);
 				}
 				assertNotNull(rows.get("check_updates").getOnPreferenceClickListener());
-				for (String key : new String[]{"app_update", "app_update_preview", "app_update_fallback"}) {
+				android.preference.ListPreference frequency = (android.preference.ListPreference) rows.get("app_update_frequency");
+				assertEquals(3, frequency.getEntries().length);
+				assertNotNull(frequency.getSummary());
+				assertNotNull(frequency.getOnPreferenceChangeListener());
+				for (String key : new String[]{"app_update_preview", "app_update_fallback"}) {
 					assertTrue(rows.get(key) instanceof SwitchPreference);
 					assertNotNull(rows.get(key).getSummary());
 				}

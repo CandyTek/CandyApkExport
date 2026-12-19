@@ -8,9 +8,9 @@ Find installed Android apps, back up their APKs, inspect an archive or its Andro
 
 ## Updates
 
-Select **Settings → About → Check for updates** to check this repository’s GitHub Releases. Stable releases are the default. Launch checks, pre-releases and the fallback index are independent opt-ins. After a successful check, automatic checks wait 24 hours on that channel. Skipping a version only silences automatic prompts.
+Select **Settings → About → Check for updates now** to check GitHub Releases. Stable releases are the default. **Update frequency** offers daily or weekly checks on launch, or no automatic checks (the default). Intervals start with the last successful check on each channel. Pre-releases and the fallback index are independent opt-ins.
 
-Confirm the download to start it. You can pause, resume or return to it through **Check for updates**. The installer becomes available after the app verifies the file digest, package name, signing certificate and version. Android asks for final confirmation. A locally built APK may use a different signing key and cannot then be updated in place from a published APK.
+**Skip this release** silences automatic prompts for that release. **Don't remind me again** turns off automatic checks. Manual checks still work in both cases. **Update now** starts the download. You can pause, resume or return to it through **Check for updates now**. The installer becomes available after the app verifies the file digest, package name, signing certificate and version. Android asks for final confirmation. A locally built APK may use a different signing key and cannot then be updated in place from a published APK.
 
 ## Export an app
 
@@ -19,10 +19,16 @@ Confirm the download to start it. You can pause, resume or return to it through 
 3. Check the export directory in the navigation drawer. The default folder is `备份ApkExport` in shared storage. Backups contain installation files only. Accounts, in-app settings and game saves stay on the original device.
 
 <p>
-  <img src="docs/images/settings.png" width="270" alt="Main, transfer, shortcut and appearance settings">
+  <img src="docs/images/settings.png" width="270" alt="The Customize section below Appearance on the main settings screen">
 </p>
 
 The screenshot shows the settings of the isolated test build on Android 13 in Chinese. The production application ID is `com.lrqibazc.apkexport`.
+
+### Lists and filters
+
+- In **Settings → Customize → List font**, choose a system font or import and preview a TTF, OTF or TTC file up to 64 MB. Each import replaces the previous local copy. You can restore the default at any time.
+- SDK filters in the right drawer use the API levels of the device and installed apps. The minimum SDK filter is available on Android 7.0 and later.
+- Long-press an activity to copy its class or component name, launch it, create a shortcut or open app settings. Names can still be copied when launching is restricted.
 
 ### File names and split APKs
 
@@ -35,7 +41,7 @@ The default pattern `?P-?C` produces `org.example.reader-12.apk` for a single AP
 | `?Y`, `?M`, `?D` | Year, month, day |
 | `?H`, `?I`, `?S` | Hour, minute, second |
 
-An app with splits is exported as one `.apks` archive containing the base APK and its installed splits. Keep the archive intact. Open it in APK Exporter, review the entries and follow the system installation prompts. Splits may depend on the original device's architecture, language or display density. Install only files you trust.
+A small green Android icon with stacked lines marks apps with splits. Each is exported as one `.apks` archive containing the base APK and its installed splits. Keep the archive intact. Open it in APK Exporter, review the entries and follow the system installation prompts. Splits may depend on the original device's architecture, language or display density. Install only files you trust.
 
 ## Share and receive
 

@@ -31,6 +31,12 @@
 
 	<Preference
 		android:layout="@layout/preference_item5"
+		android:key="HomePre_Custom"
+		android:icon="@drawable/ic_list_font"
+		android:title="@string/pref_custom" />
+
+	<Preference
+		android:layout="@layout/preference_item5"
 		android:key="HomePre_Others"
 		android:icon="@drawable/ic_dots_horizontal_24"
 		android:title="@string/pref_other" />

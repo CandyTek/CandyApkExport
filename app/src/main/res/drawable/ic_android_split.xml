@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="18dp"
+	android:height="18dp"
+	android:viewportWidth="24"
+	android:viewportHeight="24">
+	<!-- A robot head over two APK layers. -->
+	<path
+		android:fillColor="@color/sortGreenDark"
+		android:pathData="M2,13C2.4,9.8 4.2,7.4 6.9,6L5.1,2.9Q4.7,2.2 5.4,1.8Q6.1,1.4 6.5,2.1L8.4,5.3C10.7,4.5 13.3,4.5 15.6,5.3L17.5,2.1Q17.9,1.4 18.6,1.8Q19.3,2.2 18.9,2.9L17.1,6C19.8,7.4 21.6,9.8 22,13Z M7,9.4a1.1,1.1 0,1 0,2.2 0a1.1,1.1 0,1 0,-2.2 0 M14.8,9.4a1.1,1.1 0,1 0,2.2 0a1.1,1.1 0,1 0,-2.2 0" />
+	<path
+		android:strokeColor="@color/sortGreenDark"
+		android:strokeLineCap="round"
+		android:strokeWidth="2.2"
+		android:pathData="M3,16H21 M5,20H19" />
+</vector>

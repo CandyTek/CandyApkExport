@@ -11,6 +11,8 @@
 	<string name="activities_unavailable">Could not load activities</string>
 	<string name="shortcut_permission">Allow this app to create shortcuts in system settings.</string>
 	<string name="shortcut_unsupported">This launcher does not support pinned shortcuts.</string>
+	<string name="copy_component_name">Copy component name</string>
+	<string name="activity_restricted">This activity is private, disabled, or requires additional permissions.</string>
 	<string name="copy_class_name">Copy class name</string>
 	<string name="launch_activity">Launch activity</string>
 	<string name="create_shortcut">Create shortcut</string>
@@ -54,7 +56,6 @@
 	<string name="sort_descending">Descending</string>
 	<string name="icon_pack_unset">Select an icon pack in Settings</string>
 	<string name="icons_loading">Wait for icons to finish loading</string>
-	<string name="requires_newer_android">Requires a version newer than Android 7</string>
 	<string name="collapse_filters">Collapse all</string>
 	<string name="select_style">Select a style</string>
 	<string name="color_hex">Hex color, e.g. #fafafa</string>

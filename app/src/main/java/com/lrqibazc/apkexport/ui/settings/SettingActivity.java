@@ -36,6 +36,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
@@ -129,6 +130,10 @@ public class SettingActivity extends Activity {
 				childFragment = new SettingChildCardIcon();
 				strTitle = getString(R.string.pref_cards);
 				break;
+			case 8:
+				childFragment = new ListFontSettings();
+				strTitle = getString(R.string.pref_custom);
+				break;
 			case 0:
 			default:
 				childFragment = new FragmentSettingHome();
@@ -137,7 +142,9 @@ public class SettingActivity extends Activity {
 				break;
 		}
 		setTitle(strTitle);
-		getFragmentManager().beginTransaction().replace(R.id.root_fragment_layout,childFragment).commit();
+		if (getFragmentManager().findFragmentById(R.id.root_fragment_layout) == null) {
+			getFragmentManager().beginTransaction().replace(R.id.root_fragment_layout,childFragment).commit();
+		}
 	}
 
 	public static class FragmentSettingHome extends PreferenceFragment {
@@ -152,6 +159,10 @@ public class SettingActivity extends Activity {
 			findPreference("HomePre_Appearance").setOnPreferenceClickListener(preference -> {
 				openSettingChild(2);
 				return false;
+			});
+			findPreference("HomePre_Custom").setOnPreferenceClickListener(preference -> {
+				openSettingChild(8);
+				return true;
 			});
 			findPreference("HomePre_Qrcode").setOnPreferenceClickListener(preference -> {
 				openSettingChild(3);
@@ -505,6 +516,7 @@ public class SettingActivity extends Activity {
 	}
 
 	public static class SettingChildAbout extends PreferenceFragment {
+		private ListPreference frequency;
 		private int cisu = 0;
 		private boolean diyicikdqi = true;
 		private String[] eggs;
@@ -520,6 +532,14 @@ public class SettingActivity extends Activity {
 				return true;
 			});
 			findPreference("display_version_name").setSummary("v" + BuildConfig.VERSION_NAME);
+			frequency = (ListPreference) findPreference("app_update_frequency");
+			frequency.setEntryValues(new String[]{Updater.Frequency.DAILY.name(), Updater.Frequency.WEEKLY.name(),
+					Updater.Frequency.NEVER.name()});
+			frequency.setOnPreferenceChangeListener((preference, value) -> {
+				Updater.setFrequency(Updater.Frequency.valueOf((String) value));
+				showFrequency();
+				return true;
+			});
 			findPreference("check_updates").setOnPreferenceClickListener(preference -> {
 				Updater.check(getActivity());
 				return true;
@@ -546,6 +566,17 @@ public class SettingActivity extends Activity {
 				}
 				return true;
 			});
+		}
+
+		@Override public void onResume() {
+			super.onResume();
+			// The update dialog can also disable automatic checks.
+			showFrequency();
+		}
+
+		private void showFrequency() {
+			frequency.setValue(Updater.frequency().name());
+			frequency.setSummary(frequency.getEntry());
 		}
 
 		//分享APP安装包

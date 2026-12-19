@@ -17,9 +17,29 @@ import java.io.FileInputStream;
 import java.security.MessageDigest;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class AppDetailScreenTest {
 	private final Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
+
+	@Test public void activityLongPressOpensAndDismissesAnIndependentMenu() {
+		AppActivitiesActivity page = Ui.launch(AppActivitiesActivity.class, new Intent()
+				.putExtra("pkg", app.getPackageName()).putExtra("name", app.getString(R.string.app_name)));
+		try {
+			android.widget.ListView list = Ui.get(() -> page.findViewById(R.id.listviewApp2333));
+			Ui.await("activity list", () -> page.hasWindowFocus() && list.getChildCount() > 0);
+			Ui.get(() -> {
+				assertTrue(list.getOnItemLongClickListener().onItemLongClick(
+						list, list.getChildAt(0), 0, list.getItemIdAtPosition(0)));
+				return null;
+			});
+			Ui.await("activity menu", () -> !page.hasWindowFocus());
+			InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+			Ui.await("activity menu dismissed", () -> page.hasWindowFocus() && !page.isFinishing());
+		} finally {
+			Ui.finish(page);
+		}
+	}
 
 	@Test public void googleSuiteContainsExactlyTheFourExpectedPackages() {
 		GoogleAppsActivity screen = Ui.launch(GoogleAppsActivity.class, new Intent());

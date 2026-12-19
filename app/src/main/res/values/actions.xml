@@ -11,6 +11,8 @@
 	<string name="activities_unavailable">获取活动列表出错</string>
 	<string name="shortcut_permission">请前往本应用的设置授予 创建快捷方式权限！</string>
 	<string name="shortcut_unsupported">创建快捷方式失败：不支持固定快捷方式功能</string>
+	<string name="copy_component_name">复制组件名</string>
+	<string name="activity_restricted">此活动未对外开放、已停用或需要额外权限</string>
 	<string name="copy_class_name">复制类名</string>
 	<string name="launch_activity">运行活动</string>
 	<string name="create_shortcut">创建快捷方式</string>
@@ -54,7 +56,6 @@
 	<string name="sort_descending">逆序排序</string>
 	<string name="icon_pack_unset">未选择图标包，请前往设置</string>
 	<string name="icons_loading">请等待图标加载完成</string>
-	<string name="requires_newer_android">系统需大于 Android 7</string>
 	<string name="collapse_filters">全部折叠</string>
 	<string name="select_style">请选择</string>
 	<string name="color_hex">十六进制颜色值 #fafafa</string>

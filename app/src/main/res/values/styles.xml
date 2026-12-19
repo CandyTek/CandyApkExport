@@ -152,10 +152,12 @@
 		<item name="android:textColor">?darkModeColor03</item>
 	</style>
 	<style name="DrawerBtn1" parent="@android:style/Widget.Material.Button.Borderless">
-		<item name="android:layout_height">48dp</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:minHeight">@dimen/touch_target</item>
 		<item name="android:layout_width">match_parent</item>
 		<item name="android:gravity">left|center_vertical</item>
 		<item name="android:paddingLeft">20dp</item>
+		<item name="android:drawablePadding">16dp</item>
 		<!--		<item name="android:paddingBottom">0dp</item>
 				<item name="android:paddingRight">24dp</item>
 				<item name="android:paddingTop">0dp</item>
@@ -296,6 +298,25 @@
 		<item name="android:stateListAnimator">@animator/chip_btn</item>
 	</style>
 
+	<style name="DirectoryFilter" parent="ChipCheckBox1">
+		<item name="android:minHeight">54dp</item>
+		<item name="android:singleLine">false</item>
+		<item name="android:paddingLeft">16dp</item>
+		<item name="android:paddingRight">16dp</item>
+		<item name="android:paddingTop">12dp</item>
+		<item name="android:paddingBottom">12dp</item>
+	</style>
+
+	<style name="SdkEndpoint">
+		<item name="android:layout_width">0dp</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_weight">1</item>
+		<item name="android:paddingLeft">8dp</item>
+		<item name="android:paddingRight">8dp</item>
+		<item name="android:textSize">13sp</item>
+		<item name="android:textColor">?darkModeTextcl01</item>
+	</style>
+
 	<style name="SortLabelTextView1" parent="@android:style/Widget.Material.TextView">
 		<item name="android:layout_height">wrap_content</item>
 		<item name="android:layout_width">match_parent</item>
@@ -313,11 +334,12 @@
 
 	<style name="SortLabelBtn1" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
 		<item name="android:layout_height">wrap_content</item>
-		<item name="android:layout_width">120dp</item>
+		<item name="android:layout_width">match_parent</item>
 		<item name="android:paddingLeft">8dp</item>
-		<item name="android:paddingTop">18dp</item>
-		<item name="android:paddingBottom">3dp</item>
+		<item name="android:paddingTop">8dp</item>
+		<item name="android:paddingBottom">8dp</item>
 		<item name="android:paddingRight">12dp</item>
+		<item name="android:drawablePadding">8dp</item>
 		<item name="android:textSize">14sp</item>
 		<item name="android:textStyle">normal</item>
 		<item name="android:textFontWeight" tools:targetApi="p">400</item>
@@ -330,7 +352,7 @@
 		<item name="android:textColor">?darkModeColor03</item>
 		<item name="android:minWidth">0dp</item>
 		<item name="android:minHeight">@dimen/touch_target</item>
-		<item name="android:singleLine">true</item>
+		<item name="android:singleLine">false</item>
 	</style>
 
 	<!-- dialog主题 -->

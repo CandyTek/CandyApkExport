@@ -22,10 +22,12 @@ import com.lrqibazc.apkexport.model.AppInfo;
 import com.lrqibazc.apkexport.util.AppUtil;
 import com.lrqibazc.apkexport.util.BitmapUtil;
 import com.lrqibazc.apkexport.util.DialogUtil;
+import com.lrqibazc.apkexport.util.ExportUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
+import com.lrqibazc.apkexport.util.ListFont;
 import com.lrqibazc.apkexport.util.ThemeUtil;
+import com.lrqibazc.apkexport.view.AppRowViews;
 
-import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -84,7 +86,8 @@ public class GoogleAppsActivity extends Activity {
 				ApplicationInfo application = info.applicationInfo;
 				row.setVersionStr(info.versionName + " (" + info.versionCode + ")");
 				row.setTimeStr(app.getString(R.string.google_updated, format.format(info.lastUpdateTime)));
-				row.setSizeStr(SettingUtil.getFormatSize(new File(application.sourceDir).length()));
+				row.setSplitSourceDirs(application.splitSourceDirs);
+				row.setSize(ExportUtil.totalApkSize(application.sourceDir, application.splitSourceDirs));
 				boolean system = (application.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
 				row.setLabel(TextUtils.htmlEncode(application.loadLabel(pm).toString())
 						+ (application.enabled ? "<br><font color='green'>" : "<br><font color='blue'>")
@@ -93,6 +96,7 @@ public class GoogleAppsActivity extends Activity {
 				icon = application.loadIcon(pm);
 				installed.add(row);
 			} catch (PackageManager.NameNotFoundException | SecurityException unavailable) {
+				row.setSizeStr("");
 				row.setLabel(app.getString(labels[i]) + "<br>" + app.getString(unavailable instanceof SecurityException
 						? R.string.google_unknown : R.string.google_missing));
 				icon = pm.getDefaultActivityIcon();
@@ -122,6 +126,7 @@ public class GoogleAppsActivity extends Activity {
 			ListitemGoogleBinding item;
 			if (convertView == null) {
 				item = ListitemGoogleBinding.inflate(getLayoutInflater(), parent, false);
+				ListFont.apply(item.tvAppLabel, item.tvPkgName, item.tvVersion, item.tvApptime, item.tvAppsize);
 				item.getRoot().setTag(item);
 			} else {
 				item = (ListitemGoogleBinding) convertView.getTag();
@@ -131,7 +136,7 @@ public class GoogleAppsActivity extends Activity {
 			item.tvAppLabel.setText(Html.fromHtml(row.getLabel()));
 			item.tvPkgName.setText(row.getPkgName());
 			item.tvVersion.setText(row.getVersionStr());
-			item.tvAppsize.setText(row.getSizeStr());
+			AppRowViews.bindPackageSize(item.tvAppsize, item.tvAppLabel, row);
 			item.tvApptime.setText(row.getTimeStr());
 			return item.getRoot();
 		}

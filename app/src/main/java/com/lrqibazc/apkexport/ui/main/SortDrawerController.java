@@ -1,10 +1,7 @@
 package com.lrqibazc.apkexport.ui.main;
 
-import android.animation.AnimatorInflater;
-import android.content.res.ColorStateList;
 import android.os.Build;
 import android.util.DisplayMetrics;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,18 +9,19 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import com.lrqibazc.apkexport.R;
+import com.lrqibazc.apkexport.databinding.DirectoryFilterBinding;
 import com.lrqibazc.apkexport.databinding.DrawerSortBinding;
 
 import com.lrqibazc.apkexport.sort.AppSorter;
 import com.lrqibazc.apkexport.util.ScreenUtil;
 import com.lrqibazc.apkexport.view.FilterCount;
 import com.lrqibazc.apkexport.model.AppInfo;
-import java.util.HashSet;
+import java.util.TreeSet;
+import com.lrqibazc.apkexport.util.AndroidVersionUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
 import com.lrqibazc.apkexport.util.ThemeUtil;
 import com.lrqibazc.apkexport.view.DoubleSeekBar;
@@ -43,7 +41,6 @@ final class SortDrawerController extends MainDrawer {
 		DisplayMetrics dm = new DisplayMetrics();
 		WindowManager windowMgr = (WindowManager) host.getSystemService(MainActivity.WINDOW_SERVICE);
 		windowMgr.getDefaultDisplay().getRealMetrics(dm);
-		float dpi = dm.density;
 		// 匹配夜间模式
 		DrawerSortBinding views = DrawerSortBinding.inflate(host.getLayoutInflater());
 		LinearLayout root = views.getRoot();
@@ -54,46 +51,29 @@ final class SortDrawerController extends MainDrawer {
 		cb_Label_ApkTwoDir.setOnCheckedChangeListener(
 				(buttonView,isChecked) -> filterRGTwoDir.setVisibility(isChecked ? View.VISIBLE : View.GONE));
 		CheckBox filter_CB_AllTwoDir = views.filterCBAllTwoDir;
-		filter_CB_AllTwoDir.setOnCheckedChangeListener((buttonView,isChecked) -> {
-			adapter.filters.filterAllTwoDir = isChecked;
+		// Inflate the same style for every path so long names and large fonts can wrap.
+		TreeSet<String> directories = new TreeSet<>();
+		for (AppInfo app : host.mListAppInfo) directories.add(app.getTwoFolderPath());
+		for (String path : directories) {
+			CheckBox item = DirectoryFilterBinding.inflate(host.getLayoutInflater(), filterRGTwoDir, false).getRoot();
+			item.setText(path);
+			filterRGTwoDir.addView(item);
+			item.setOnCheckedChangeListener((button, checked) -> {
+				if (adapter.dontFilter) return;
+				if (checked) adapter.filters.directories.add(path);
+				else adapter.filters.directories.remove(path);
+				boolean all = adapter.filters.directories.isEmpty();
+				adapter.filters.filterAllTwoDir = all;
+				filter_CB_AllTwoDir.setChecked(all);
+				adapter.drawerFilterAppInfo();
+			});
+		}
+		filter_CB_AllTwoDir.setOnClickListener(v -> {
+			adapter.dontFilter = true;
+			resetDirectories(filterRGTwoDir, adapter.filters);
+			adapter.dontFilter = false;
 			adapter.drawerFilterAppInfo();
 		});
-		int minTarget = host.getResources().getDimensionPixelSize(R.dimen.touch_target);
-		final int cbPaddLeftRight = (int) (20 * dpi);
-		int[][] states = new int[][]{new int[]{android.R.attr.state_checked},new int[]{}}; // selector 是从上到下依次匹配的
-		int[] colors = new int[]{host.getResources().getColor(R.color.sortGreenDark),ThemeUtil.getAttrColor(host,R.attr.darkModeColor03)};
-		ColorStateList colorStateList = new ColorStateList(states,colors);
-		CompoundButton.OnCheckedChangeListener abc = (buttonView,isChecked) -> {
-			if (isChecked) {
-				adapter.filters.directories.add((String) buttonView.getText());
-			} else {
-				adapter.filters.directories.remove((String) buttonView.getText());
-			}
-			if (adapter.filters.filterAllTwoDir) {
-				filter_CB_AllTwoDir.setChecked(false);
-				adapter.filters.filterAllTwoDir = false;
-			}
-			adapter.drawerFilterAppInfo();
-		};
-		HashSet<String> directories = new HashSet<>();
-		for (AppInfo app : host.mListAppInfo) directories.add(app.getTwoFolderPath());
-		for (String s : directories) {
-			CheckBox tempCheckBox = new CheckBox(host);
-			tempCheckBox.setMinWidth(minTarget);
-			tempCheckBox.setMinHeight(minTarget);
-			tempCheckBox.setButtonDrawable(null);
-			tempCheckBox.setTextColor(colorStateList);
-			tempCheckBox.setBackgroundResource(R.drawable.filter_checkbox);
-			tempCheckBox.setSingleLine(true);
-			tempCheckBox.setGravity(Gravity.CENTER);
-			tempCheckBox.setText(s);
-
-			tempCheckBox.setTextSize(TypedValue.COMPLEX_UNIT_SP,14);
-			tempCheckBox.setPadding(cbPaddLeftRight,0,cbPaddLeftRight,0);
-			tempCheckBox.setOnCheckedChangeListener(abc);
-			tempCheckBox.setStateListAnimator(AnimatorInflater.loadStateListAnimator(host,R.animator.chip_filter));
-			filterRGTwoDir.addView(tempCheckBox, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-		}
 		// █排序一栏，RadioGroup监听事件
 		RadioGroup sortRG = views.sortRadioGroup;
 		int selSort = (host.defSortValue == 999 ? host.saveSortValue : host.defSortValue) / 10;// 如果为记住，则设置默认选中// 取第一个数字
@@ -317,6 +297,19 @@ final class SortDrawerController extends MainDrawer {
 			adapter.drawerFilterAppInfo();    // 筛选
 			// 因为google是新线程查询的，所以开始筛选里去掉这一项，避免打开软件列表闪烁
 		});
+		CheckBox cb_Label_TargetSdk = views.filterLabelCBTargetSdk;
+		CheckBox cb_Label_MinSdk = views.filterLabelCBMinSdk;
+		adapter.dontFilter = true;
+		bindSdk(true, cb_Label_TargetSdk, views.targetsdkRange, views.sortTargetsdk1, views.sortTargetsdk2,
+				views.seekbar2);
+		if (Build.VERSION.SDK_INT >= 24) {
+			bindSdk(false, cb_Label_MinSdk, views.minsdkRange, views.sortMinsdk1, views.sortMinsdk2, views.seekbar3);
+		} else {
+			cb_Label_MinSdk.setVisibility(View.GONE);
+			views.minsdkRange.setVisibility(View.GONE);
+			views.seekbar3.setVisibility(View.GONE);
+		}
+		adapter.dontFilter = false;
 		// █重置筛选，Button点击事件
 		Button resetBtn = views.leftDrawerBtnResetFilter;
 		resetBtn.setOnClickListener(v -> {
@@ -325,74 +318,15 @@ final class SortDrawerController extends MainDrawer {
 			adapter.filters.filterFrozenInfo = 1;
 			adapter.filters.filterHasIcon1 = 1;
 			adapter.filters.filterGoogleInfo = 1;
-			adapter.filters.filterAllTwoDir = true;
-			adapter.filters.filterTargetLow = 0;
-			adapter.filters.filterTargetBig = 35;
-			adapter.filters.filterMinLow = 0;
-			adapter.filters.filterMinBig = 35;
+			resetDirectories(filterRGTwoDir, adapter.filters);
+			views.seekbar2.reset();
+			views.seekbar3.reset();
 			filterRGIcon1.check(R.id.filter_Rb_AllPkgHasIcon);
 			filterRG1.check(R.id.filter_Rb_AllSU);
 			filterRG2.check(R.id.filter_Rb_AllFrozen);
 			filterRG3.check(R.id.filter_Rb_AllSource);
-			filter_CB_AllTwoDir.setChecked(true);
 			adapter.dontFilter = false;
 			adapter.drawerFilterAppInfo();    // 筛选
-		});
-		// █TargetSdk 筛选
-		TextView targetTV1 = views.sortTargetsdk1;
-		TextView targetTV2 = views.sortTargetsdk2;
-		TextView targetTVAndChar1 = views.sortTartgetsdk3;
-		DoubleSeekBar filterSBar1 = views.seekbar2;
-		CheckBox cb_Label_TargetSdk = views.filterLabelCBTargetSdk;
-		cb_Label_TargetSdk.setOnCheckedChangeListener((buttonView,isChecked) -> {
-			targetTV1.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			targetTV2.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			targetTVAndChar1.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			filterSBar1.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-		});
-		filterSBar1.setOnDSeekBarChangeListener(new DoubleSeekBar.onDSeekBarChangeListener() {
-			@Override
-			public void onProgressChanged(float low,float big) {
-				targetTV1.setText(host.getString(R.string.api_value, ScreenUtil.floatToIntBigZero(low)));
-				targetTV2.setText(host.getString(R.string.api_value, ScreenUtil.floatToIntBigZero(big)));
-			}
-
-			@Override
-			public void onStopTrackingTouch(float low,float big) {
-				adapter.filters.filterTargetLow = ScreenUtil.floatToIntBigZero(low);
-				adapter.filters.filterTargetBig = ScreenUtil.floatToIntBigZero(big);
-				adapter.drawerFilterAppInfo();    // 筛选
-			}
-		});
-		// █MinSdk 筛选
-		TextView minsdkTV1 = views.sortMinsdk1;
-		TextView minsdkTV2 = views.sortMinsdk2;
-		TextView minsdkTVAndChar2 = views.sortMinsdk3;
-		DoubleSeekBar filterSBar2 = views.seekbar3;
-		CheckBox cb_Label_MinSdk = views.filterLabelCBMinSdk;
-		cb_Label_MinSdk.setOnCheckedChangeListener((buttonView,isChecked) -> {
-			minsdkTV1.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			minsdkTV2.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			minsdkTVAndChar2.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-			filterSBar2.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-		});
-		filterSBar2.setOnDSeekBarChangeListener(new DoubleSeekBar.onDSeekBarChangeListener() {
-			@Override
-			public void onProgressChanged(float low,float big) {
-				minsdkTV1.setText(host.getString(R.string.api_value, ScreenUtil.floatToIntBigZero(low)));
-				minsdkTV2.setText(host.getString(R.string.api_value, ScreenUtil.floatToIntBigZero(big)));
-			}
-
-			@Override
-			public void onStopTrackingTouch(float low,float big) {
-				if (Build.VERSION.SDK_INT >= 24) {
-					adapter.filters.filterMinLow = ScreenUtil.floatToIntBigZero(low);
-					adapter.filters.filterMinBig = ScreenUtil.floatToIntBigZero(big);
-					adapter.drawerFilterAppInfo();    // 筛选
-				} else {
-					host.showMessage(host.getString(R.string.requires_newer_android));
-				}
-			}
 		});
 		// █全部展开、折叠
 		CheckBox cb_Label_AllExpand = views.filterLabelCBAllExpand;
@@ -436,8 +370,49 @@ final class SortDrawerController extends MainDrawer {
 		} else {
 			lp.width = (int) (dm.widthPixels * host.drawerWidth);
 		}
-		lp.height = dm.heightPixels;
+		lp.height = ScreenUtil.getDrawerHeight(host);
 		dialogWindow.setAttributes(lp);
 		FilterCount.bind(drawer, adapter, views.tvListSize);
+	}
+
+	private static void resetDirectories(RadioGroup group, AppFilters filters) {
+		filters.filterAllTwoDir = true;
+		filters.directories.clear();
+		for (int i = 0; i < group.getChildCount(); i++) ((CheckBox) group.getChildAt(i)).setChecked(i == 0);
+	}
+
+	private void bindSdk(boolean target, CheckBox label, View range, TextView first, TextView last, DoubleSeekBar bar) {
+		label.setOnCheckedChangeListener((button, expanded) -> {
+			range.setVisibility(expanded ? View.VISIBLE : View.GONE);
+			bar.setVisibility(expanded ? View.VISIBLE : View.GONE);
+		});
+		MainAppAdapter adapter = host.appAdapter;
+		int[] levels = AppFilters.sdkLevels(adapter.originalInfo, Build.VERSION.SDK_INT, target);
+		bar.setLevels(levels, (low, high, committed) -> {
+			first.setText(sdkLabel(low));
+			last.setText(sdkLabel(high));
+			if (!committed) return;
+			// A reset must also include unknown or newly discovered SDKs after the drawer was created.
+			if (low == levels[0] && high == levels[levels.length - 1]) {
+				low = 0;
+				high = Integer.MAX_VALUE;
+			}
+			if (target) {
+				adapter.filters.filterTargetLow = low;
+				adapter.filters.filterTargetBig = high;
+			} else {
+				adapter.filters.filterMinLow = low;
+				adapter.filters.filterMinBig = high;
+			}
+			adapter.drawerFilterAppInfo();
+		});
+	}
+
+	private String sdkLabel(int api) {
+		if (api == 0) return host.getString(R.string.sdk_unknown);
+		String version = AndroidVersionUtil.mVersionCodesMap.get(api);
+		if (version == null && api == Build.VERSION.SDK_INT) version = "Android " + Build.VERSION.RELEASE;
+		return version == null ? host.getString(R.string.api_value, api)
+				: host.getString(R.string.sdk_endpoint, api, version);
 	}
 }

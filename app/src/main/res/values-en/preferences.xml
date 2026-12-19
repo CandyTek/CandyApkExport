@@ -119,12 +119,42 @@
 	<string name="pref_accessibility">Accessible layout</string>
 	<string name="pref_auto_accessibility">Follow system touch exploration</string>
 	<string name="pref_default">Default</string>
+	<string name="pref_custom">Customize</string>
+	<string name="list_font">List font</string>
+	<string name="font_preview">List preview</string>
+	<string name="font_choose">Choose a list font</string>
+	<string name="font_search">Search fonts</string>
+	<string name="font_no_matches">No matching fonts</string>
+	<string name="font_import">Import font file</string>
+	<string name="font_import_hint">TTF, OTF or TTC, up to 64 MB. One imported font is kept on this device.</string>
+	<string name="font_imported">Imported font</string>
+	<string name="font_importing">Importing font…</string>
+	<string name="font_import_failed">Choose a valid TTF, OTF or TTC font file.</string>
+	<string name="font_too_large">Choose a font file no larger than 64 MB.</string>
+	<string name="font_import_done">Imported font applied</string>
+	<string name="font_reset">Restore system default</string>
+	<string name="font_picker_missing">No file picker available</string>
+	<string-array name="list_font_families">
+		<item>@string/system_default</item>
+		<item>Sans serif</item>
+		<item>Sans serif light</item>
+		<item>Sans serif medium</item>
+		<item>Sans serif condensed</item>
+		<item>Serif</item>
+		<item>Monospace</item>
+		<item>Cursive</item>
+	</string-array>
 	<string name="update_edition">Universal</string>
-	<string name="update_check">Check for updates</string>
-	<string name="update_check_summary">Check GitHub for a newer version or return to your download.</string>
-	<string name="update_options">Update settings</string>
-	<string name="update_auto">Check on launch</string>
-	<string name="update_auto_summary">After a successful check, wait 24 hours before checking the same channel again. Downloads require confirmation.</string>
+	<string name="update_check">Check for updates now</string>
+	<string name="update_check_summary">Check GitHub manually or return to your download.</string>
+	<string name="update_options">More update settings</string>
+	<string name="update_frequency">Update frequency</string>
+	<string name="update_frequency_dialog">Check automatically on launch</string>
+	<string-array name="update_intervals">
+		<item>Once a day</item>
+		<item>Once a week</item>
+		<item>Never</item>
+	</string-array>
 	<string name="update_preview">Pre-releases</string>
 	<string name="update_preview_summary">Check both stable and pre-release versions. Pre-releases may be unstable.</string>
 	<string name="update_fallback">Fallback index</string>

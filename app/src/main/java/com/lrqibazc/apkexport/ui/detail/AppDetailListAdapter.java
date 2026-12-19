@@ -1,6 +1,7 @@
 package com.lrqibazc.apkexport.ui.detail;
 
 import com.lrqibazc.apkexport.databinding.ListitemAppDetailBinding;
+import com.lrqibazc.apkexport.util.ListFont;
 //███████████████ 索引　索引　索引 ███████████████
 
 // getView_Goto
@@ -47,6 +48,7 @@ public class AppDetailListAdapter extends BaseAdapter {
 		ListitemAppDetailBinding row;
 		if (convertView == null) {
 			row = ListitemAppDetailBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+			ListFont.apply(row.tvLabel);
 			convertView = row.getRoot();
 			convertView.setTag(row);
 		} else {

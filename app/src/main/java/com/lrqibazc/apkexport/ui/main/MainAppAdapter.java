@@ -415,8 +415,7 @@ public class MainAppAdapter extends BaseAdapter implements Filterable {
 		holder.tvAppLabel.setText(appInfo.getLabel());
 		holder.tvPkgName.setText(appInfo.getPkgName());
 		holder.tvAppVersion.setText(appInfo.getVersionStr());
-		holder.tvAppSize.setText(com.lrqibazc.apkexport.util.ExportUtil.packageSummary(
-				context, appInfo.getSplitSourceDirs(), appInfo.getSize()));
+		AppRowViews.bindPackageSize(holder.tvAppSize, holder.tvAppLabel, appInfo);
 		holder.tvAppTime.setText(appInfo.getTimeStr());
 		if (holder.tvCheckedTips != null) holder.tvCheckedTips.setText(multiCallback.isActive() ?(listView.isItemChecked(position + listView.getHeaderViewsCount())? context.getString(R.string.choice_selected) : context.getString(R.string.choice_unselected)):"");
 

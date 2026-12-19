@@ -43,6 +43,7 @@ import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.databinding.ActivityAppDetailRootBinding;
 import com.lrqibazc.apkexport.util.AndroidVersionUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
+import com.lrqibazc.apkexport.view.AppRowViews;
 import com.lrqibazc.apkexport.util.ShowToast;
 import com.lrqibazc.apkexport.util.SignatureValidator;
 
@@ -163,8 +164,9 @@ public class AppDetailActivity extends ImmersiveBaseActivity  {
 		binding.details.appDetailPackageName.setText(mainAppInfo.getPackageName());
 		binding.details.appDetailVersionName.setText(mainAppInfo.getVersionName());
 		binding.details.appDetailVersionCode.setText(String.valueOf(mainAppInfo.getVersionCode()));
-		binding.details.appDetailSize.setText(com.lrqibazc.apkexport.util.ExportUtil.packageSummary(
-				this, currectPackageInfo.applicationInfo.splitSourceDirs, mainAppInfo.getSize()));
+		AppRowViews.bindPackageSize(binding.details.appDetailSize,
+				binding.details.appDetailPackageName, currectPackageInfo.applicationInfo.splitSourceDirs,
+				SettingUtil.getFormatSize(mainAppInfo.getSize()));
 		binding.details.appDetailSize2.setText(getString(R.string.apk_bytes, mainAppInfo.getSize()));
 		binding.details.appDetailInstallTime.setText(SimpleDateFormat.getDateTimeInstance().format(
 				new Date(currectPackageInfo.firstInstallTime)));

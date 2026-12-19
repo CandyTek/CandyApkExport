@@ -161,9 +161,8 @@
 	<string name="ui_unsupported">Unsupported</string>
 	<string name="ui_package_location">Package location</string>
 	<string name="ui_target_sdk">Target SDK</string>
-	<string name="ui_api_0">API 0</string>
-	<string name="ui_range_separator">~</string>
-	<string name="ui_api_35">API 35</string>
+	<string name="sdk_endpoint">API %1$d\n%2$s</string>
+	<string name="sdk_unknown">Unknown</string>
 	<string name="ui_minimum_sdk">Minimum SDK</string>
 	<string name="ui_expand_all">Expand all</string>
 	<string name="ui_label">Label</string>

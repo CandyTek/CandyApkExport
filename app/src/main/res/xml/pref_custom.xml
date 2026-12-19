@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+	<PreferenceCategory
+		android:order="-2"
+		android:layout="@layout/preference_category_widget2"
+		android:title="@string/font_preview" />
+	<Preference
+		android:key="list_font_choose"
+		android:layout="@layout/preference_item2_2"
+		android:title="@string/list_font" />
+	<Preference
+		android:key="list_font_import"
+		android:layout="@layout/preference_item2_2"
+		android:title="@string/font_import"
+		android:summary="@string/font_import_hint" />
+	<Preference
+		android:key="list_font_reset"
+		android:layout="@layout/preference_item2_2"
+		android:title="@string/font_reset" />
+</PreferenceScreen>

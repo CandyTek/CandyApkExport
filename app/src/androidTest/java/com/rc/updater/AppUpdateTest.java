@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.preference.ListPreference;
 import android.preference.PreferenceFragment;
 import android.preference.SwitchPreference;
 import android.view.View;
@@ -51,7 +52,7 @@ public class AppUpdateTest {
 	private static final String PAGE = "https://github.com/" + REPO + "/releases";
 	private static final String NAME = "CandyApkExport.apk";
 	private static final String DOWNLOAD = PAGE + "/download/v999.0/" + NAME;
-	private static final String[] OPTIONS = {"app_update", "app_update_preview", "app_update_fallback"};
+	private static final String[] OPTIONS = {"app_update_preview", "app_update_fallback"};
 	private final Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
 	private final List<String> calls = Collections.synchronizedList(new ArrayList<>());
 	private SharedPreferences prefs;
@@ -77,6 +78,7 @@ public class AppUpdateTest {
 
 	private void reset() {
 		SharedPreferences.Editor editor = prefs.edit().putBoolean("UserAcceptPrivacy12", consent)
+				.remove("app_update").remove("app_update_weekly")
 				.remove(Updater.SKIP).remove("app_update_at").remove("app_update_at_preview").remove("app_update_reset");
 		for (String key : OPTIONS) editor.remove(key);
 		assertTrue(editor.commit());
@@ -177,6 +179,11 @@ public class AppUpdateTest {
 		respond((url, offset) -> reply(404, new byte[0]));
 		settings();
 		Ui.get(() -> {
+			assertEquals(Updater.Frequency.NEVER, Updater.frequency());
+			ListPreference frequency = (ListPreference) about().findPreference("app_update_frequency");
+			assertEquals("NEVER", frequency.getValue());
+			assertTrue(frequency.getOnPreferenceChangeListener().onPreferenceChange(frequency, "WEEKLY"));
+			assertEquals(Updater.Frequency.WEEKLY, Updater.frequency());
 			for (String key : OPTIONS) {
 				SwitchPreference toggle = (SwitchPreference) about().findPreference(key);
 				assertFalse(toggle.isChecked());
@@ -187,6 +194,8 @@ public class AppUpdateTest {
 		});
 		host = Ui.recreate((SettingActivity) host, SettingActivity.class);
 		Ui.get(() -> {
+			ListPreference frequency = (ListPreference) about().findPreference("app_update_frequency");
+			assertEquals("WEEKLY", frequency.getValue());
 			for (String key : OPTIONS) assertTrue(((SwitchPreference) about().findPreference(key)).isChecked());
 			return null;
 		});
@@ -257,6 +266,31 @@ public class AppUpdateTest {
 		Ui.get(() -> { Updater.check(host); return null; });
 		click(R.string.up_title, android.R.string.cancel);
 		assertEquals(3, calls.size());
+	}
+
+	@Test public void weeklyChecksAndNeverRemindDoNotBlockManualUpdates() throws Exception {
+		release();
+		prefs.edit().putBoolean("app_update", true).commit();
+		assertEquals(Updater.Frequency.DAILY, Updater.frequency());
+		Updater.setFrequency(Updater.Frequency.WEEKLY);
+		settings();
+		long day = 86_400_000L;
+		prefs.edit().putLong("app_update_at", System.currentTimeMillis() - 6 * day).commit();
+		Ui.get(() -> { Updater.auto(host); return null; });
+		Updater.IO.submit(() -> {}).get();
+		assertTrue(calls.isEmpty());
+		prefs.edit().putLong("app_update_at", System.currentTimeMillis() - 7 * day).commit();
+		Ui.get(() -> { Updater.auto(host); return null; });
+		click(R.string.up_title, R.string.up_never);
+		assertEquals(Updater.Frequency.NEVER, Updater.frequency());
+		assertEquals("NEVER", Ui.get(() -> ((ListPreference) about().findPreference("app_update_frequency")).getValue()));
+		prefs.edit().remove("app_update_at").commit();
+		Ui.get(() -> { Updater.auto(host); return null; });
+		Updater.IO.submit(() -> {}).get();
+		assertEquals(1, calls.size());
+		manual();
+		click(R.string.up_title, android.R.string.cancel);
+		assertEquals(2, calls.size());
 	}
 
 	@Test public void installerRequiresMatchingEditionAndTagEvenForASignedApk() throws Exception {

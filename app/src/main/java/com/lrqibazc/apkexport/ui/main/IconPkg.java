@@ -11,6 +11,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 
@@ -154,60 +155,35 @@ public class IconPkg {
 	}
 
 	Drawable getDrawableIconForPackageJust(String pkg, Drawable fallback) {
-		String name = drawableName(pkg);
+		return resolveDrawable(drawableName(pkg), fallback);
+	}
+
+	private Drawable resolveDrawable(String name, Drawable fallback) {
 		int id = name == null ? 0 : drawableId(name);
 		return id == 0 ? fallback : iconPackRes.getDrawable(id);
 	}
 
-	Bitmap bitmap(String pkg, Drawable fallback) {
-		Drawable icon = getDrawableIconForPackageJust(pkg, fallback);
-		if (icon != fallback) return BitmapUtil.drawableToBitmap(icon, mCacheIconSize);
-		return generateBitmap(pkg, BitmapUtil.drawableToBitmap(fallback, mCacheIconSize));
-	}
-
-	private Bitmap generateBitmap(String appPackageName, Bitmap defaultBitmap){
-		// the key for the cache is the icon pack package name and the app package name
-		// if no support images in the icon pack return the bitmap itself
-		// create a bitmap for the result
-		// draw the background first
-		// create a mutable mask bitmap with the same mask
-		// draw the scaled bitmap without mask
-		if (mBackImages.size() == 0)return defaultBitmap;
-		Random r = new Random();
-		int backImageInd = r.nextInt(mBackImages.size());
-		Bitmap backImage = mBackImages.get(backImageInd);
-		int w = backImage.getWidth();
-		int h = backImage.getHeight();
-		// 为结果创建一个位图
-		Bitmap result = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-		Canvas mCanvas = new Canvas(result);
-		// 先画背景
-		mCanvas.drawBitmap(backImage, 0, 0, null);
-		// 创建一个具有相同掩码的可变掩码位图
-		if (defaultBitmap != null && (defaultBitmap.getWidth() > w || defaultBitmap.getHeight()> h))
-			Bitmap.createScaledBitmap(defaultBitmap, (int)(w * mFactor), (int)(h * mFactor), false);
-
-		if (mMaskImage != null){
-			// draw the scaled bitmap with mask
-			Bitmap mutableMask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-			Canvas maskCanvas = new Canvas(mutableMask);
-			maskCanvas.drawBitmap(mMaskImage,0, 0, new Paint());
-			// paint the bitmap with mask into the result
-			Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+	/** Render all layers at cache resolution, even when the pack supplies very large backgrounds. */
+	Bitmap bitmapForDrawable(String name, Drawable fallback) {
+		Drawable icon = resolveDrawable(name, fallback);
+		Bitmap base = BitmapUtil.drawableToBitmap(icon, mCacheIconSize);
+		if (icon != fallback || mBackImages.isEmpty()) return base;
+		Bitmap result = Bitmap.createBitmap(mCacheIconSize, mCacheIconSize, Bitmap.Config.ARGB_8888);
+		Canvas canvas = new Canvas(result);
+		Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+		Rect bounds = new Rect(0, 0, mCacheIconSize, mCacheIconSize);
+		canvas.drawBitmap(mBackImages.get(new Random().nextInt(mBackImages.size())), null, bounds, paint);
+		int inset = mFactor > 0 && mFactor < 1 ? Math.round(mCacheIconSize * (1 - mFactor) / 2) : 0;
+		Rect center = new Rect(bounds);
+		center.inset(inset, inset);
+		canvas.drawBitmap(base, null, center, paint);
+		base.recycle();
+		if (mMaskImage != null) {
 			paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-			mCanvas.drawBitmap(defaultBitmap, (w - defaultBitmap.getWidth())/2f, (h - defaultBitmap.getHeight())/2f, null);
-			mCanvas.drawBitmap(mutableMask, 0, 0, paint);
+			canvas.drawBitmap(mMaskImage, null, bounds, paint);
 			paint.setXfermode(null);
-			mutableMask.recycle();
 		}
-		// 绘制无遮挡的缩放位图
-		else mCanvas.drawBitmap(defaultBitmap, (w - defaultBitmap.getWidth())/2f, (h - defaultBitmap.getHeight())/2f, null);
-		// paint the front
-		if (mFrontImage != null)mCanvas.drawBitmap(mFrontImage, 0, 0, null);
-		// store the bitmap in cache
-		// return it
-		defaultBitmap.recycle();
-
+		if (mFrontImage != null) canvas.drawBitmap(mFrontImage, null, bounds, paint);
 		return result;
 	}
 }

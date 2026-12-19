@@ -21,6 +21,7 @@
 	<color name="transBColor40">#40000000</color>
 	<color name="trans_black30">#30000000</color>
 	<color name="trans_black3a">#3a000000</color>
+	<color name="drawer_status_light">#99FFFFFF</color>
 	
 	<color name="transGColor3a">#097A7A7A</color>
 	<color name="trans_grey35">#35888888</color>

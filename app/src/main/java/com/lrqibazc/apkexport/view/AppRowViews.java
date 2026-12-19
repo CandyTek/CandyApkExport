@@ -10,12 +10,37 @@ import com.lrqibazc.apkexport.databinding.AppitemAccessibilityBinding;
 import com.lrqibazc.apkexport.databinding.AppitemDefaultBinding;
 import com.lrqibazc.apkexport.databinding.AppitemList01IrBinding;
 import com.lrqibazc.apkexport.databinding.AppitemCard8IrBinding;
+import com.lrqibazc.apkexport.model.AppInfo;
+import com.lrqibazc.apkexport.util.ListFont;
+import com.lrqibazc.apkexport.util.SettingUtil;
 
 // All linear row styles expose the default IDs. Card 8 has a RelativeLayout root.
 public final class AppRowViews {
 	public final ImageView appIcon;
 	public final TextView tvAppLabel, tvPkgName, tvAppVersion, tvAppTime, tvAppSize, tvCheckedTips;
 	public final LinearLayout lin01;
+
+	public static void bindPackageSize(TextView size, TextView label, AppInfo row) {
+		String formatted = row.getSizeStr();
+		bindPackageSize(size, label, row.getSplitSourceDirs(),
+				formatted == null ? SettingUtil.getFormatSize(row.getSize()) : formatted);
+	}
+
+	/** Compact layouts can hide the size. Keep the split indicator on a visible field. */
+	public static void bindPackageSize(TextView size, TextView label, String[] splits, String formatted) {
+		size.setText(formatted);
+		TextView target = size.getVisibility() == View.VISIBLE ? size : label;
+		boolean split = splits != null && splits.length > 0;
+		target.setCompoundDrawablesRelativeWithIntrinsicBounds(split ? R.drawable.ic_android_split : 0, 0, 0, 0);
+		target.setCompoundDrawablePadding(split ? Math.round(4 * target.getResources().getDisplayMetrics().density) : 0);
+		CharSequence description = null;
+		if (split) {
+			String summary = target.getResources().getQuantityString(R.plurals.apk_split_info,
+					splits.length, splits.length, formatted);
+			description = target == size ? summary : label.getText() + ", " + summary;
+		}
+		target.setContentDescription(description);
+	}
 
 	public AppRowViews(View row, int layout) {
 		if (layout == R.layout.appitem_card8_ir) {
@@ -50,5 +75,6 @@ public final class AppRowViews {
 			tvCheckedTips = layout == R.layout.appitem_accessibility
 					? AppitemAccessibilityBinding.bind(row).checkBox11 : null;
 		}
+		ListFont.apply(tvAppLabel, tvPkgName, tvAppVersion, tvAppTime, tvAppSize, tvCheckedTips);
 	}
 }

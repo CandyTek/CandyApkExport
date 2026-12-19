@@ -74,8 +74,11 @@ public class SystemBarsTest {
 				}
 				Dialog drawer = page.moreDrawer.show();
 				checkFlags(drawer.getWindow(), dark, true);
+				assertEquals(bottom, drawer.findViewById(android.R.id.content).getPaddingBottom());
 				page.moreDrawer.dismiss();
-				checkFlags(page.sortDrawer.show().getWindow(), dark, true);
+				drawer = page.sortDrawer.show();
+				checkFlags(drawer.getWindow(), dark, true);
+				assertEquals(bottom, drawer.findViewById(android.R.id.content).getPaddingBottom());
 				page.sortDrawer.dismiss();
 				return null;
 			});

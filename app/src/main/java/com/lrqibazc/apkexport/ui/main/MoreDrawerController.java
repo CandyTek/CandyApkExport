@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
 import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,6 +50,9 @@ final class MoreDrawerController extends MainDrawer {
 		ViewGroup.LayoutParams lpLikeStatusBar = mTvBlankStats.getLayoutParams();
 		lpLikeStatusBar.height = statusBarHeight;
 		mTvBlankStats.setLayoutParams(lpLikeStatusBar);
+		if (Build.VERSION.SDK_INT >= 23 && host.isWhiteTheme && !host.isDarkMode) {
+			mTvBlankStats.setBackgroundResource(R.color.drawer_status_light);
+		}
 		// 快速点击按钮，是否显示
 		if (!host.isDispBtmRtFloatingBtn || host.isWatchDevice) {
 			views.drawerBtnFastGo.setVisibility(View.VISIBLE);
@@ -127,6 +131,10 @@ final class MoreDrawerController extends MainDrawer {
 				break;
 			case "defIMG1":
 			case "defIMG2":
+				// Leave room for Settings and the other primary actions on short displays.
+				int available = ScreenUtil.getDrawerHeight(host) - ScreenUtil.getNavigationBarHeight(host);
+				mTopBgImgView.setMaxHeight(Math.max(statusBarHeight, available / 4));
+				mTopBgImgView.setScaleType(ImageView.ScaleType.CENTER_CROP);
 				mTopBgImgView.setImageResource(R.drawable.bg_drawer3);
 				break;
 			case "colorIMG1":
