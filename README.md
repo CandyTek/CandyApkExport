@@ -4,7 +4,7 @@
 
 在 Android 上查找、导出和分享已安装应用。可以单独保存 APK，批量备份，查看安装包里的文件和 AndroidManifest.xml，或在可信局域网内传输。
 
-**2.0 RC4（14）尚未发布。** 最低 Android 5.0（API 21）。正式发布后，请从 [GitHub Releases](https://github.com/CandyTek/CandyApkExport/releases) 获取签名 APK，按发布说明核对摘要。开发者可按下文从源码构建。已有安装升级前请阅读[更新记录和回退说明](CHANGELOG.md)。
+**[2.0 RC5（15）预发布版](https://github.com/CandyTek/CandyApkExport/releases/tag/v2.0-rc.5)** 支持 Android 5.0（API 21）及以上。请下载签名包 `CandyApkExport.apk`，按发布说明核对 SHA-256。开发者可按下文从源码构建。已有安装升级前请阅读[更新记录和回退说明](CHANGELOG.md)。
 
 ## 应用更新
 
@@ -46,7 +46,7 @@
 ## 分享和接收
 
 - **系统分享**　点应用 → 分享应用，在系统选择器中选目标应用。返回可取消。接收方取得的是本次分享文件的只读访问权，已另存的副本由对方保管。
-- **设备直传**　双方使用兼容的 RC4 版本，连接同一可信局域网。接收方从侧栏打开「接收文件」，发送方点应用 → 直接发送 → 目标设备。接收方核对来源、文件名、总大小和目录，30 秒内确认或拒绝。传输中可点停止，退出接收页结束监听。旧协议不兼容。
+- **设备直传**　建议双方都升级到 RC5，连接同一可信局域网。接收方从侧栏打开「接收文件」，发送方点应用 → 直接发送 → 目标设备。接收方核对来源、文件名、总大小和目录，30 秒内确认或拒绝。传输中可点停止，退出接收页结束监听。旧协议不兼容。
 - **网页下载**　点应用 → 二维码，开启分享服务。另一台设备用浏览器扫描二维码或输入显示的地址，再输入分享端的 8 位配对码。点应用下载，检查文件后退出登录。返回分享端，关闭服务开关，确认通知消失。仅关闭浏览器标签页不能停止服务。
 - **网页文件传输**　从侧栏进入「网页端 文件传输」。文件模式只开放导出目录的 `WebShare` 子目录。把要提供的文件放到这里，按上面步骤下载。上传默认关闭，可在传输设置中单独启用。应用模式仅提供选中的安装包。
 
@@ -56,7 +56,7 @@
 
 ## English quick start
 
-RC4 is an unreleased candidate for Android 5.0 and later. Once published, obtain the signed APK from [GitHub Releases](https://github.com/CandyTek/CandyApkExport/releases) and verify its checksum. Review the first-run notice, grant storage access when needed and select a writable folder. Search for an app, tap it and choose **Export app**. Keep all parts of a split install together in the exported `.apks` file.
+[2.0 RC5 (15)](https://github.com/CandyTek/CandyApkExport/releases/tag/v2.0-rc.5) is a pre-release for Android 5.0 and later. Download the signed APK and verify its checksum. Review the first-run notice, grant storage access when needed and select a writable folder. Search for an app, tap it and choose **Export app**. Keep all parts of a split install together in the exported `.apks` file.
 
 Choose **Share app** for the Android chooser. For **Send directly**, open the receive screen on a second device running the same version and confirm the file list. For a browser download, choose **QR code**, start sharing, scan the code and enter the eight-digit pairing code. Download the file, sign out, then stop the service on the sending device. Use a trusted network. Both LAN modes send unencrypted data.
 

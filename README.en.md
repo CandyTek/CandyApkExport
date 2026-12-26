@@ -4,7 +4,7 @@
 
 Find installed Android apps, back up their APKs, inspect an archive or its AndroidManifest.xml, and share packages on a trusted local network.
 
-**2.0 RC4 (14) is an unreleased candidate.** Android 5.0 (API 21) or later is required. After publication, get the signed APK from [GitHub Releases](https://github.com/CandyTek/CandyApkExport/releases) and compare its checksum with the release notes. Read the [upgrade and rollback notes](CHANGELOG.md) before updating. A build from source normally uses a different signing key. Keep the original installation if you need its private settings and database.
+**[2.0 RC5 (15) pre-release](https://github.com/CandyTek/CandyApkExport/releases/tag/v2.0-rc.5)** requires Android 5.0 (API 21) or later. Download the signed `CandyApkExport.apk` and verify its SHA-256 against the release notes. Read the [upgrade and rollback notes](CHANGELOG.md) before updating. A build from source normally uses a different signing key. Keep the original installation if you need its private settings and database.
 
 ## Updates
 
@@ -46,7 +46,7 @@ A small green Android icon with stacked lines marks apps with splits. Each is ex
 ## Share and receive
 
 - **Android chooser** — Tap the app, choose **Share app** and select a destination. Press Back to cancel. The recipient gets read access to the shared file and can keep its own copy.
-- **Direct transfer** — Use compatible RC4 builds on the same trusted LAN. On the receiver, open the receive screen from the drawer. On the sender, tap the app, choose **Send directly** and select the device. The receiver has 30 seconds to review the source, file names, size and destination and accept or reject the request. Tap Stop to cancel. Leave the receive screen to stop listening. Earlier protocols are incompatible.
+- **Direct transfer** — Use RC5 on both devices on the same trusted LAN. On the receiver, open the receive screen from the drawer. On the sender, tap the app, choose **Send directly** and select the device. The receiver has 30 seconds to review the source, file names, size and destination and accept or reject the request. Tap Stop to cancel. Leave the receive screen to stop listening. Earlier protocols are incompatible.
 - **Browser download** — Choose **QR code** for an app and start sharing. On the second device, scan the QR code or open the displayed URL, then enter the eight-digit pairing code. Download the file and sign out. Stop sharing on the sender and check that the notification disappears. Closing the browser tab leaves the server running.
 - **Browser file transfer** — Open web file transfer from the drawer. File mode exposes only the `WebShare` subdirectory of the export directory. Put files there before downloading. Uploads are disabled by default and can be enabled in transfer settings. App mode exposes only selected packages.
 
