@@ -70,6 +70,22 @@ public class IncomingFileTest {
 		assertFalse(target.exists());
 	}
 
+	@Test public void oneConnectionSeparatesEmptyAndNonemptyFilesAndCleansUpOnlyTheShortOne() throws Exception {
+		ByteArrayInputStream input = new ByteArrayInputStream(new byte[]{1, 2, 3, 4, 5});
+		byte[] buffer = new byte[2];
+		FileItem first = reserve(), empty = reserve(), partial = reserve();
+		AtomicInteger count = new AtomicInteger();
+		IncomingFile.receive(input, first, 3, count::addAndGet, buffer, false);
+		IncomingFile.receive(input, empty, 0, count::addAndGet, buffer, false);
+		assertEquals(3, count.get());
+		assertEquals(2, input.available());
+		assertThrows(EOFException.class, () -> IncomingFile.receive(input, partial, 3, count::addAndGet, buffer, true));
+		assertArrayEquals(new byte[]{1, 2, 3}, Files.readAllBytes(first.getFile().toPath()));
+		assertTrue(empty.exists());
+		assertEquals(0, empty.length());
+		assertFalse(partial.exists());
+	}
+
 	@Test public void cancellationDuringWriteClosesAndRemovesTheFile() throws Exception {
 		FileItem target = reserve();
 		try {

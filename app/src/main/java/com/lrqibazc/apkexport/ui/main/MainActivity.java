@@ -626,21 +626,18 @@ public class MainActivity extends BaseActivity {
 				: getString(R.string.apk_formats), 2200);
 		String rule = mode == 0 && isUseShareCustomName ? apkShareNameRule : apkFileNameRule;
 		executor.execute(() -> {
-			List<File> files = ExportUtil.prepareForSharing(apps, ExportUtil.shareCache(this), rule);
+			Intent send = mode == 0 ? null : PreparedSendActivity.forApps(this, apps, rule);
+			List<File> files = mode == 0 ? ExportUtil.prepareForSharing(apps, ExportUtil.shareCache(this), rule)
+					: Collections.emptyList();
 			runOnUiThread(() -> {
-				if (isFinishing() || isDestroyed()) {
-					return;
-				}
-				if (files.isEmpty()) {
-					showMessage(getString(R.string.share_prepare_failed), 2200);
-				} else if (mode == 0) {
-					sharePreparedFiles(first, files);
-				} else {
-					ArrayList<String> paths = new ArrayList<>();
-					for (File file : files) paths.add(file.getPath());
-					Intent send = new Intent(this, PreparedSendActivity.class).putStringArrayListExtra("files", paths);
+				if (isFinishing() || isDestroyed()) return;
+				if (send != null) {
 					if (deviceItem != null) send.putExtra("deviceIp", deviceItem.getIp());
 					startActivityForResult(send, RESULT_CODE_FASTSEND_GET_DEVICE);
+				} else if (!files.isEmpty()) {
+					sharePreparedFiles(first, files);
+				} else {
+					showMessage(getString(R.string.share_prepare_failed), 2200);
 				}
 			});
 		});

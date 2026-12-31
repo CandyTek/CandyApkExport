@@ -5,6 +5,7 @@
 
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!--查看 网络状态-->
 	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!--查看 WLAN 连接状态-->
+	<uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" /> <!--完全网络访问-->
 
 	<uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />

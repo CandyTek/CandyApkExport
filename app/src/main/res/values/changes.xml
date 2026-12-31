@@ -15,6 +15,13 @@
 	<string name="receive_denied">已拒绝本次请求</string>
 	<string name="port_busy">无法监听端口。请关闭占用端口的服务或更改端口后重试。</string>
 	<string name="transfer_wait">正在等待对方确认…</string>
+	<string name="transfer_speed">%1$s/s</string>
+	<string name="transfer_size">%1$s / %2$s</string>
+	<string name="transfer_percent">%1$d%%</string>
+	<string name="transfer_remaining">预计剩余 %1$s</string>
+	<string name="transfer_measuring">正在等待数据…</string>
+	<string name="transfer_finishing">正在完成传输…</string>
+	<string name="transfer_complete">%1$s · 平均 %2$s</string>
 	<string name="quick_target">本次启动直接发送至此设备</string>
 	<string name="quick_hint">长按设备可设为本次启动的默认接收方</string>
 	<string name="xml_saved">XML 已导出</string>

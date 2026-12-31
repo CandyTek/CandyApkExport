@@ -13,6 +13,7 @@ import com.lrqibazc.apkexport.util.FileNames;
 import com.lrqibazc.apkexport.util.OutputUtil;
 import com.lrqibazc.apkexport.util.SPUtil;
 
+import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -77,13 +78,18 @@ final class NetReceiveTask {
 		this.callback = callback;
 		device = SPUtil.getDeviceName(context);
 		port = SPUtil.getPortNumber(context);
-		udp = new UdpThread(port, this::received);
+		udp = new UdpThread(this.context, port, this::received);
 		udp.start();
 		announce();
 	}
 
 	void announce() {
-		if (current == null) udp.send(IpMessage.command(MSG_ONLINE_ANSWER, device), broadcast, port);
+		if (current == null) answer(IpMessage.command(MSG_ONLINE_ANSWER, device), broadcast);
+	}
+
+	private void answer(IpMessage online, String address) {
+		if (!online.isLegacy()) udp.send(online.reply(MSG_BATCH_AVAILABLE, device), address, port);
+		udp.send(online, address, port);
 	}
 
 	void switchApMode(boolean ap) {
@@ -98,22 +104,20 @@ final class NetReceiveTask {
 		executor.shutdownNow();
 	}
 
-	private void received(String ip, int source, IpMessage message) {
+	void received(String ip, int source, IpMessage message) {
 		if (source != port) return;
 		int command = message.getCommand();
 		if (current != null) {
 			if (current.matches(message, ip, source) && (command == MSG_SEND_FILE_CANCELED
 					|| command == MSG_FILE_TRANSFERRING_INTERRUPT || command == MSG_FILE_TRANSFERRING_ERROR)) {
-				current.cancel();
-				current = null;
-				callback.interrupted(R.string.toast_send_canceled);
+				interrupt(current, R.string.toast_send_canceled);
 			}
 			return;
 		}
 		if (command == MSG_REQUEST_ONLINE_DEVICES) {
-			udp.send(message.reply(MSG_ONLINE_ANSWER, device), ip, port);
-		} else if (command == MSG_SEND_FILE_REQUEST) {
-			String id = message.getPackageNumber();
+			answer(message.reply(MSG_ONLINE_ANSWER, device), ip);
+		} else if (command == MSG_SEND_FILE_REQUEST || message.isBatch()) {
+			String id = ip + ":" + message.getPackageNumber();
 			long now = SystemClock.elapsedRealtime();
 			if (seen.containsKey(id) && now - seen.get(id) < 120_000) return;
 			if (seen.size() == 128) seen.remove(seen.keySet().iterator().next());
@@ -129,12 +133,23 @@ final class NetReceiveTask {
 	}
 
 	void decline(TransferJob job, int reason) {
-		if (job != current) return;
+		if (job != current || job.canceled) return;
 		int command = job.worker == null ? MSG_RECEIVE_FILE_REFUSE : MSG_FILE_TRANSFERRING_INTERRUPT;
 		udp.send(job.request.reply(command, device), job.ip, port);
+		interrupt(job, reason);
+	}
+
+	private void interrupt(TransferJob job, int reason) {
+		if (job.canceled) return;
 		job.cancel();
-		current = null;
-		callback.interrupted(reason);
+		Runnable finished = () -> {
+			if (current != job) return;
+			current = null;
+			callback.interrupted(reason);
+		};
+		// Wait for cleanup on the single worker before the UI allows a retry of the same name.
+		if (job.worker == null) finished.run();
+		else executor.execute(() -> job.main.post(finished));
 	}
 
 	void accept(TransferJob job) {
@@ -150,36 +165,45 @@ final class NetReceiveTask {
 
 	private void receive(TransferJob job, Destination folder) {
 		StringBuilder errors = new StringBuilder();
+		byte[] buffer = new byte[IncomingFile.BUFFER_SIZE];
+		boolean legacy = job.request.isLegacy();
 		for (int index = 0; index < job.files.size(); index++) {
-			ReceiveFileItem item = job.files.get(index);
 			try (Socket socket = new Socket()) {
 				job.socket = socket;
 				job.check();
+				socket.setTcpNoDelay(true);
 				socket.connect(new InetSocketAddress(job.ip, job.port), TransferJob.TIMEOUT);
 				socket.setSoTimeout(TransferJob.TIMEOUT);
-				DataOutputStream response = new DataOutputStream(socket.getOutputStream());
-				response.writeUTF(job.request.getPackageNumber());
-				response.writeInt(index);
 				InputStream in = socket.getInputStream();
-				if (in.read() != 1) throw new IOException("Missing transfer header");
+				if (!legacy) {
+					DataOutputStream response = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream(), 64));
+					response.writeUTF(job.request.getPackageNumber());
+					response.writeInt(index);
+					response.flush();
+					if (in.read() != 1) throw new IOException("Missing transfer header");
+				}
 				job.check();
-				FileItem target = folder.reserve(context, item.name);
-				IncomingFile.receive(in, target, item.length, count -> {
-					if (job.progress.advance(count, job.total)) {
-						long bytes = job.progress.bytes, speed = job.progress.speed;
-						job.post(() -> callback.progress(bytes, job.total, speed));
-					}
-				});
-				response.writeByte(1);
+				if (index == 0) job.startProgress(callback::progress);
+				while (true) {
+					job.check();
+					ReceiveFileItem item = job.files.get(index);
+					boolean last = !job.request.isBatch() || index + 1 == job.files.size();
+					FileItem target = folder.reserve(context, item.name);
+					IncomingFile.receive(in, target, item.length, job::advance, buffer, last);
+					if (last) break;
+					index++;
+				}
+				if (!legacy) socket.getOutputStream().write(1);
 			} catch (IOException | RuntimeException failure) {
 				if (job.canceled) return;
-				errors.append(item.name).append(" — ").append(FailureMessage.describe(context, failure));
+				errors.append(job.files.get(index).name).append(" — ").append(FailureMessage.describe(context, failure));
 				for (int i = index + 1; i < job.files.size(); i++) errors.append('\n').append(job.files.get(i).name);
 				break;
 			}
 		}
-		job.post(() -> {
+		job.postResult(errors.length() == 0, () -> {
 			if (current != job) return;
+			if (errors.length() != 0) udp.send(job.request.reply(MSG_FILE_TRANSFERRING_INTERRUPT, device), job.ip, port);
 			current = null;
 			job.main.removeCallbacksAndMessages(null);
 			context.sendBroadcast(new Intent(Constants.ACTION_REFRESH_AVAILIBLE_STORAGE).setPackage(context.getPackageName()));

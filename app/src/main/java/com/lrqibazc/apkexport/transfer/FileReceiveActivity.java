@@ -111,10 +111,12 @@ public class FileReceiveActivity extends BaseActivity implements NetReceiveTask.
 	}
 
 	@Override public void finished(String errors) {
+		String success = getString(R.string.toast_receiving_complete);
+		if (progress != null) success = progress.completion(success);
 		clearDialogs();
 		if (errors.isEmpty()) {
 			setResult(RESULT_OK);
-			log.add(getString(R.string.toast_receiving_complete));
+			log.add(success);
 		} else {
 			log.add(getString(R.string.dialog_receive_error_message) + errors);
 			prompt = new AlertDialog.Builder(this).setTitle(R.string.dialog_receive_error_title)

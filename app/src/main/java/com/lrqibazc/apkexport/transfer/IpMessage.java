@@ -12,26 +12,37 @@ import static com.lrqibazc.apkexport.transfer.IpMessageConstants.*;
 public final class IpMessage {
 	static final int MAX_FILES = 256;
 	static final int MAX_BYTES = 65500;
+	private final boolean legacy;
 	private String packageNumber;
 	private String deviceName = "MyDevice";
 	private int command;
 	private String additionalMessage = "null";
 
 	public IpMessage() {
-		packageNumber = UUID.randomUUID().toString().replace("-", "");
+		this(false);
+	}
+
+	private IpMessage(boolean legacy) {
+		this.legacy = legacy;
+		packageNumber = legacy ? Long.toString(System.currentTimeMillis())
+				: UUID.randomUUID().toString().replace("-", "");
 	}
 
 	public IpMessage(String wire) {
 		String[] fields = wire.split(":", 5);
-		if (fields.length < 4 || !getVersion().equals(fields[0]) || !fields[1].matches("[0-9a-f]{32}")
-				|| !fields[3].matches("[1-7]|17") || wire.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
+		legacy = String.valueOf(LEGACY_VERSION).equals(fields[0]);
+		if (fields.length < 4 || !getVersion().equals(fields[0])
+				|| !fields[1].matches(legacy ? "[0-9]{1,19}" : "[0-9a-f]{32}")
+				|| !fields[3].matches(legacy ? "[1-7]|17" : "[1-7]|1[7-9]")
+				|| wire.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
 			throw new IllegalArgumentException("Invalid transfer header");
 		}
+		if (legacy) Long.parseLong(fields[1]);
 		packageNumber = fields[1];
 		setDeviceName(fields[2]);
 		command = Integer.parseInt(fields[3]);
 		if (fields.length == 5) additionalMessage = fields[4];
-		if (command == MSG_SEND_FILE_REQUEST) NetReceiveTask.parseFiles(additionalMessage);
+		if (command == MSG_SEND_FILE_REQUEST || isBatch()) NetReceiveTask.parseFiles(additionalMessage);
 		else if (!"null".equals(additionalMessage)) throw new IllegalArgumentException("Unexpected payload");
 	}
 
@@ -46,23 +57,31 @@ public final class IpMessage {
 	}
 
 	static IpMessage command(int command, String name) {
-		IpMessage message = new IpMessage();
+		return command(command, name, false);
+	}
+
+	private static IpMessage command(int command, String name, boolean legacy) {
+		IpMessage message = new IpMessage(legacy);
 		message.setCommand(command);
 		if (validText(name)) message.setDeviceName(name);
 		return message;
 	}
 
 	IpMessage reply(int command, String name) {
-		IpMessage message = command(command, name);
+		IpMessage message = command(command, name, legacy);
 		message.packageNumber = packageNumber;
 		return message;
 	}
 
 	boolean belongsTo(IpMessage request, String ip, int port, String expectedIp, int expectedPort) {
-		return port == expectedPort && ip.equals(expectedIp) && packageNumber.equals(request.packageNumber);
+		// Original peers generate a new timestamp for every command, including refusal and cancellation.
+		return port == expectedPort && ip.equals(expectedIp) && legacy == request.legacy
+				&& (legacy || packageNumber.equals(request.packageNumber));
 	}
 
-	public String getVersion() { return String.valueOf(VERSION); }
+	boolean isLegacy() { return legacy; }
+	boolean isBatch() { return command == MSG_SEND_BATCH_REQUEST; }
+	public String getVersion() { return String.valueOf(legacy ? LEGACY_VERSION : VERSION); }
 	public String getDeviceName() { return deviceName; }
 	public void setDeviceName(String name) {
 		if (!validText(name)) throw new IllegalArgumentException("Invalid device name");
@@ -75,12 +94,12 @@ public final class IpMessage {
 	public String getPackageNumber() { return packageNumber; }
 
 	public String toProtocolString() {
-		return VERSION + ":" + packageNumber + ":" + deviceName + ":" + command + ":" + additionalMessage;
+		return getVersion() + ":" + packageNumber + ":" + deviceName + ":" + command + ":" + additionalMessage;
 	}
 
 	public static String fileInfoSplit() { return "\u0007"; }
 
-	static IpMessage request(String device, List<FileItem> files) {
+	static IpMessage request(String device, List<FileItem> files, IpMessage peer) {
 		if (files.isEmpty() || files.size() > MAX_FILES) throw new IllegalArgumentException("Invalid file count");
 		StringBuilder data = new StringBuilder();
 		for (FileItem file : files) {
@@ -89,7 +108,9 @@ public final class IpMessage {
 			if (data.length() != 0) data.append(':');
 			data.append(FileNames.toSafeFileName(name)).append(fileInfoSplit()).append(file.length());
 		}
-		IpMessage message = command(MSG_SEND_FILE_REQUEST, device);
+		boolean batch = peer != null && peer.command == MSG_BATCH_AVAILABLE && files.size() > 1;
+		IpMessage message = command(batch ? MSG_SEND_BATCH_REQUEST : MSG_SEND_FILE_REQUEST,
+				device, peer != null && peer.legacy);
 		message.setAdditionalMessage(data.toString());
 		return new IpMessage(message.toProtocolString());
 	}

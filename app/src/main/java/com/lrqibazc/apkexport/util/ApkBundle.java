@@ -1,10 +1,12 @@
 package com.lrqibazc.apkexport.util;
 
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.util.zip.Deflater;
 import java.util.zip.ZipEntry;
@@ -26,10 +28,7 @@ public final class ApkBundle {
 	/** Writes a bundle to a stream, leaving the stream open. */
 	public static void write(String basePath, String[] splitPaths, OutputStream out) throws IOException {
 		// Closing the ZIP releases the deflater. The caller still owns the enclosing stream.
-		try (ZipOutputStream zip = new ZipOutputStream(new java.io.FilterOutputStream(out) {
-			@Override public void write(byte[] data, int off, int count) throws IOException {
-				out.write(data, off, count);
-			}
+		try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(out, BUFFER_SIZE) {
 			@Override public void close() throws IOException { flush(); }
 		})) {
 			zip.setLevel(Deflater.BEST_SPEED);
@@ -65,6 +64,7 @@ public final class ApkBundle {
 			byte[] buffer = new byte[BUFFER_SIZE];
 			int read;
 			while ((read = in.read(buffer)) != -1) {
+				if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
 				zip.write(buffer, 0, read);
 			}
 		}

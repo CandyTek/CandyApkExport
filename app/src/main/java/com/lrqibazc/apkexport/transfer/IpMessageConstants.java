@@ -2,6 +2,7 @@ package com.lrqibazc.apkexport.transfer;
 
 public class IpMessageConstants {
 	// 协议版本号
+	public static final int LEGACY_VERSION = 1;
 	public static final int VERSION = 2;
 
 	// 请求在线设备
@@ -27,4 +28,8 @@ public class IpMessageConstants {
 
 	// 文件传输 错误，这是区别于开源项目的
 	public static final int MSG_FILE_TRANSFERRING_ERROR = 0x0011;
+
+	// Optional v2 extension. A regular online answer must still reach original peers.
+	static final int MSG_BATCH_AVAILABLE = 0x0012;
+	static final int MSG_SEND_BATCH_REQUEST = 0x0013;
 }

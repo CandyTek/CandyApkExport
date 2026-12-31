@@ -12,10 +12,10 @@ import com.lrqibazc.apkexport.util.SPUtil;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.ServerSocket;
+import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
+import java.nio.channels.ServerSocketChannel;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -37,10 +37,9 @@ final class NetSendTask {
 	private final Callback callback;
 	private final int port;
 	private final UdpThread udp;
-	private final ServerSocket server;
 	private final String device;
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
-	private final LinkedHashMap<String, DeviceItem> devices = new LinkedHashMap<>();
+	private final LinkedHashMap<String, IpMessage> devices = new LinkedHashMap<>();
 	private TransferJob current;
 	private boolean ap;
 
@@ -49,14 +48,7 @@ final class NetSendTask {
 		this.callback = callback;
 		device = SPUtil.getDeviceName(context);
 		port = SPUtil.getPortNumber(context);
-		server = new ServerSocket(port);
-		try {
-			server.setSoTimeout(500);
-			udp = new UdpThread(port, this::received);
-		} catch (IOException | RuntimeException failed) {
-			server.close();
-			throw failed;
-		}
+		udp = new UdpThread(this.context, port, this::received);
 		udp.start();
 		discover();
 	}
@@ -64,8 +56,12 @@ final class NetSendTask {
 	void discover() {
 		if (current != null) return;
 		devices.clear();
-		udp.send(IpMessage.command(MSG_REQUEST_ONLINE_DEVICES, device),
-				ap ? "192.168.43.255" : "255.255.255.255", port);
+		discover(ap ? "192.168.43.255" : "255.255.255.255");
+	}
+
+	void discover(String ip) {
+		// The original app accepts discovery from either version and replies with its own version.
+		udp.send(IpMessage.command(MSG_REQUEST_ONLINE_DEVICES, device), ip, port);
 	}
 
 	void setApMode(boolean enabled) {
@@ -78,12 +74,23 @@ final class NetSendTask {
 		List<FileItem> files = new ArrayList<>(input);
 		IpMessage request;
 		try {
-			request = IpMessage.request(device, files);
+			request = IpMessage.request(device, files, devices.get(target));
 		} catch (IllegalArgumentException | SecurityException invalid) {
 			callback.finished(context.getString(R.string.info_udp_too_long));
 			return;
 		}
 		TransferJob job = new TransferJob(request, target, port);
+		try {
+			// A v1 client sends no token. Never accept connections queued before the user chose a peer.
+			job.server = ServerSocketChannel.open().socket();
+			job.server.setReuseAddress(true);
+			job.server.bind(new InetSocketAddress(port));
+			job.server.setSoTimeout(500);
+		} catch (IOException | SecurityException busy) {
+			job.cancel();
+			callback.finished(context.getString(R.string.port_busy));
+			return;
+		}
 		current = job;
 		callback.waiting(job);
 		udp.send(request, target, port);
@@ -99,15 +106,28 @@ final class NetSendTask {
 		}, 1000);
 	}
 
-	private void received(String ip, int source, IpMessage message) {
+	void received(String ip, int source, IpMessage message) {
 		if (source != port) return;
 		int command = message.getCommand();
-		if (command == MSG_ONLINE_ANSWER || command == MSG_OFFLINE) {
-			if (command == MSG_OFFLINE) devices.remove(ip);
-			else devices.put(ip, new DeviceItem(message.getDeviceName(), ip));
-			callback.devices(new ArrayList<>(devices.values()));
+		if (command == MSG_ONLINE_ANSWER || command == MSG_BATCH_AVAILABLE || command == MSG_OFFLINE) {
+			IpMessage previous = devices.get(ip);
+			if (command == MSG_OFFLINE) {
+				if (devices.remove(ip) == null) return;
+			} else {
+				// Keep the richer of the two replies even if UDP delivers them in reverse order.
+				if (previous != null && previous.getCommand() == MSG_BATCH_AVAILABLE
+						&& previous.getPackageNumber().equals(message.getPackageNumber())) return;
+				devices.put(ip, message);
+				if (previous != null && previous.getDeviceName().equals(message.getDeviceName())) return;
+			}
+			List<DeviceItem> online = new ArrayList<>(devices.size());
+			for (String address : devices.keySet()) {
+				online.add(new DeviceItem(devices.get(address).getDeviceName(), address));
+			}
+			callback.devices(online);
 		} else if (current != null && current.matches(message, ip, source)) {
-			if (command == MSG_RECEIVE_FILE_REFUSE || command == MSG_FILE_TRANSFERRING_INTERRUPT) {
+			if (command == MSG_RECEIVE_FILE_REFUSE || command == MSG_FILE_TRANSFERRING_INTERRUPT
+					|| command == MSG_FILE_TRANSFERRING_ERROR) {
 				complete(current, context.getString(command == MSG_RECEIVE_FILE_REFUSE
 						? R.string.toast_receive_refuse : R.string.toast_receive_interrupt));
 			}
@@ -116,7 +136,8 @@ final class NetSendTask {
 
 	void stop(TransferJob job, int reason) {
 		if (current != job) return;
-		udp.send(job.request.reply(MSG_FILE_TRANSFERRING_INTERRUPT, device), job.ip, port);
+		int command = job.progressStarted() ? MSG_FILE_TRANSFERRING_INTERRUPT : MSG_SEND_FILE_CANCELED;
+		udp.send(job.request.reply(command, device), job.ip, port);
 		complete(job, context.getString(reason));
 	}
 
@@ -132,47 +153,42 @@ final class NetSendTask {
 		current = null;
 		udp.close();
 		executor.shutdownNow();
-		try {
-			server.close();
-		} catch (IOException alreadyClosed) {
-			// No further accepts will be scheduled.
-		}
 	}
 
 	private void sendFiles(TransferJob job, List<FileItem> files) {
-		byte[] buffer = new byte[64 * 1024];
+		OutgoingFile sender = new OutgoingFile();
+		boolean legacy = job.request.isLegacy();
 		for (int index = 0; index < files.size(); index++) {
-			NetReceiveTask.ReceiveFileItem item = job.files.get(index);
-			try (Socket socket = awaitAcceptance(job, index);
-					InputStream in = files.get(index).getInputStream()) {
-				if (in == null) throw new IOException("Missing input");
+			try (Socket socket = awaitAcceptance(job, index)) {
 				job.check();
-				if (index == 0) job.post(() -> callback.started(job));
-				OutputStream out = socket.getOutputStream();
-				out.write(1);
-				long remaining = item.getLength();
-				int count;
-				while ((count = in.read(buffer)) != -1) {
-					job.check();
-					if (count > remaining) throw new IOException("Source grew");
-					out.write(buffer, 0, count);
-					remaining -= count;
-					job.lastActivity = SystemClock.elapsedRealtime();
-					if (job.progress.advance(count, job.total)) {
-						long bytes = job.progress.bytes, speed = job.progress.speed;
-						job.post(() -> callback.progress(bytes, job.total, speed));
-					}
+				if (!legacy) socket.getOutputStream().write(1);
+				if (index == 0) {
+					job.post(() -> callback.started(job));
+					job.startProgress(callback::progress);
 				}
-				if (remaining != 0) throw new java.io.EOFException();
+				// Only a receiver that advertised batching can consume consecutive lengths on one socket.
+				while (true) {
+					FileItem source = files.get(index);
+					job.check();
+					try (InputStream in = source.getInputStream()) {
+						if (in == null) throw new IOException("Missing input");
+						sender.send(socket, in, source.isFileInstance(), job.files.get(index).getLength(), job::advance);
+					}
+					if (!job.request.isBatch() || index + 1 == files.size()) break;
+					index++;
+				}
 				socket.shutdownOutput();
-				if (socket.getInputStream().read() != 1) throw new IOException("Destination did not confirm");
+				if (!legacy && socket.getInputStream().read() != 1) throw new IOException("Destination did not confirm");
 			} catch (IOException | RuntimeException failure) {
-				String reason = item.getFileName() + " — " + FailureMessage.describe(context, failure);
-				job.post(() -> complete(job, reason));
+				String reason = job.files.get(index).getFileName() + " — " + FailureMessage.describe(context, failure);
+				job.post(() -> {
+					if (legacy) udp.send(job.request.reply(MSG_FILE_TRANSFERRING_ERROR, device), job.ip, port);
+					complete(job, reason);
+				});
 				return;
 			}
 		}
-		job.post(() -> complete(job, ""));
+		job.postResult(true, () -> complete(job, ""));
 	}
 
 	private Socket awaitAcceptance(TransferJob job, int index) throws IOException {
@@ -181,7 +197,7 @@ final class NetSendTask {
 			job.check();
 			Socket socket;
 			try {
-				socket = server.accept();
+				socket = job.server.accept();
 			} catch (SocketTimeoutException polling) {
 				continue;
 			}
@@ -190,9 +206,12 @@ final class NetSendTask {
 			try {
 				job.check();
 				if (!job.ip.equals(socket.getInetAddress().getHostAddress())) continue;
-				socket.setSoTimeout(2000);
-				DataInputStream in = new DataInputStream(socket.getInputStream());
-				if (!job.request.getPackageNumber().equals(in.readUTF()) || in.readInt() != index) continue;
+				socket.setTcpNoDelay(true);
+				if (!job.request.isLegacy()) {
+					socket.setSoTimeout(2000);
+					DataInputStream in = new DataInputStream(socket.getInputStream());
+					if (!job.request.getPackageNumber().equals(in.readUTF()) || in.readInt() != index) continue;
+				}
 				socket.setSoTimeout(TransferJob.TIMEOUT);
 				job.lastActivity = SystemClock.elapsedRealtime();
 				accepted = true;

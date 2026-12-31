@@ -1,6 +1,7 @@
 package com.lrqibazc.apkexport.transfer;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Environment;
@@ -9,6 +10,7 @@ import android.os.SystemClock;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.lrqibazc.apkexport.R;
+import com.lrqibazc.apkexport.model.AppInfo;
 import com.lrqibazc.apkexport.model.DeviceItem;
 import com.lrqibazc.apkexport.model.FileItem;
 import com.lrqibazc.apkexport.testing.Ui;
@@ -21,8 +23,12 @@ import org.junit.Test;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.net.DatagramSocket;
+import java.net.InetAddress;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -35,6 +41,7 @@ public class PairedTransferTest {
 	private final Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
 	private final LinkedBlockingQueue<String> results = new LinkedBlockingQueue<>();
 	private final LinkedBlockingQueue<TransferJob> pending = new LinkedBlockingQueue<>();
+	private TransferJob outgoing;
 
 	private final NetReceiveTask.Callback receiver = new NetReceiveTask.Callback() {
 		public void request(TransferJob job, String destination) { pending.add(job); }
@@ -45,11 +52,129 @@ public class PairedTransferTest {
 	};
 	private final NetSendTask.Callback sender = new NetSendTask.Callback() {
 		public void devices(List<DeviceItem> devices) {}
-		public void waiting(TransferJob job) {}
+		public void waiting(TransferJob job) { outgoing = job; }
 		public void started(TransferJob job) {}
 		public void progress(long bytes, long total, long speed) {}
 		public void finished(String error) { results.add(error); }
 	};
+
+	@Test public void directTransferKeepsTheOriginalApkAndDisambiguatesNames() throws Exception {
+		AppInfo installed = new AppInfo();
+		installed.setPkgName(app.getPackageName());
+		installed.setLabel("本机");
+		installed.setSourceDir("/untrusted");
+		Intent intent = PreparedSendActivity.forApps(app, Arrays.asList(installed, installed), "demo");
+		List<FileItem> items = PreparedSendActivity.prepare(app, intent);
+		assertEquals("demo.apk", items.get(0).getName());
+		assertEquals("demo(1).apk", items.get(1).getName());
+		for (FileItem item : items) assertEquals(new File(app.getApplicationInfo().sourceDir), item.getFile());
+		assertThrows(java.io.IOException.class, () -> PreparedSendActivity.prepare(app,
+				new Intent().putExtra("files", "/untrusted")));
+	}
+
+	/** Replay the original APK Export wire format, without letting both sides use the new codec. */
+	@Test public void originalAndConfirmedPeersGetExactBytesIncludingEmptyFiles() throws Exception {
+		Assume.assumeTrue(app.getPackageName().endsWith(".p2test"));
+		SharedPreferences prefs = SPUtil.getGlobalSharedPreferences(app);
+		String saved = prefs.getString("port_number", null);
+		int port;
+		try (ServerSocket available = new ServerSocket(0)) { port = available.getLocalPort(); }
+		File file = File.createTempFile("测试-", ".apk", app.getCacheDir());
+		File empty = File.createTempFile("empty", ".txt", app.getCacheDir());
+		try {
+			prefs.edit().putString("port_number", String.valueOf(port)).commit();
+			try (FileOutputStream out = new FileOutputStream(file)) { out.write(data()); }
+			NetSendTask task = Ui.get(() -> new NetSendTask(app, sender));
+			try {
+				String host = "127.0.0.1";
+				for (boolean legacy : new boolean[]{true, false, true}) {
+					Ui.get(() -> {
+						IpMessage answer = legacy ? new IpMessage("1:1671000000000:Phone:2:null")
+								: new IpMessage("2:0123456789abcdef0123456789abcdef:Phone:2:null");
+						task.received(host, port, answer);
+						task.send(Arrays.asList(new FileItem(file), new FileItem(empty)), host);
+						assertEquals(legacy, outgoing.request.isLegacy());
+						return null;
+					});
+					for (int i = 0; i < 2; i++) {
+						try (Socket socket = new Socket(host, port)) {
+							socket.setSoTimeout(5000);
+							DataInputStream in = new DataInputStream(socket.getInputStream());
+							DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+							if (!legacy) {
+								out.writeUTF(outgoing.request.getPackageNumber());
+								out.writeInt(i);
+								assertEquals(1, in.read());
+							}
+							if (i == 0) {
+								byte[] bytes = new byte[data().length];
+								in.readFully(bytes);
+								assertArrayEquals(data(), bytes);
+							}
+							assertEquals(-1, in.read());
+							if (!legacy) out.writeByte(1);
+						}
+					}
+					assertEquals("", results.poll(5, TimeUnit.SECONDS));
+				}
+			} finally {
+				Ui.get(() -> { task.close(); return null; });
+			}
+		} finally {
+			prefs.edit().putString("port_number", saved).commit();
+			file.delete();
+			empty.delete();
+		}
+	}
+
+	@Test public void legacyReceiveWaitsForConsentAndWritesNoHandshakeBytes() throws Exception {
+		Assume.assumeTrue(app.getPackageName().endsWith(".p2test"));
+		SharedPreferences prefs = SPUtil.getGlobalSharedPreferences(app);
+		String saved = prefs.getString("User_MainFolder", null);
+		String oldPort = prefs.getString("port_number", null);
+		File folder = new File(app.getExternalFilesDir(null), "legacy-" + System.nanoTime());
+		assertTrue(folder.mkdirs());
+		try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+			int port = server.getLocalPort();
+			server.setSoTimeout(5000);
+			prefs.edit().putString("User_MainFolder", folder.getPath().substring(
+					Environment.getExternalStorageDirectory().getPath().length()))
+					.putString("port_number", String.valueOf(port)).commit();
+			NetReceiveTask task = Ui.get(() -> new NetReceiveTask(app, receiver));
+			try {
+				Ui.get(() -> {
+					task.received("127.0.0.1", port, new IpMessage(
+							"1:1671000000000:Phone:4:测试.apk\u0007262151:empty.txt\u00070"));
+					return null;
+				});
+				TransferJob job = pending.poll(5, TimeUnit.SECONDS);
+				assertNotNull(job);
+				assertEquals(0, folder.list().length);
+				Ui.get(() -> { task.accept(job); return null; });
+				for (int i = 0; i < 2; i++) {
+					try (Socket peer = server.accept()) {
+						peer.setSoTimeout(5000);
+						if (i == 0) peer.getOutputStream().write(data());
+						peer.shutdownOutput();
+						assertEquals(-1, peer.getInputStream().read());
+					}
+				}
+				assertEquals("", results.poll(5, TimeUnit.SECONDS));
+				assertTrue(new File(folder, "empty.txt").isFile());
+				byte[] bytes = new byte[data().length];
+				try (DataInputStream in = new DataInputStream(new FileInputStream(new File(folder, "测试.apk")))) {
+					in.readFully(bytes);
+					assertEquals(-1, in.read());
+				}
+				assertArrayEquals(data(), bytes);
+			} finally {
+				Ui.get(() -> { task.close(); return null; });
+			}
+		} finally {
+			prefs.edit().putString("User_MainFolder", saved).putString("port_number", oldPort).commit();
+			FileUtil.deleteFolder(folder);
+		}
+	}
 
 	@Test public void portConflictReleasesBothSocketsForRetry() throws Exception {
 		Assume.assumeTrue(app.getPackageName().endsWith(".p2test"));
@@ -120,6 +245,7 @@ public class PairedTransferTest {
 				assertNotNull("waiting for request " + run, job);
 				assertEquals(peer, job.ip);
 				assertEquals(2, job.files.size());
+				if (run >= 2) assertTrue("batch transfer negotiated", job.request.isBatch());
 				assertEquals("测试.apk", job.files.get(0).getFileName());
 				if (run < 2) assertEquals(0, folder.list().length);
 				if (run == 0) Ui.get(() -> { task.decline(job, R.string.receive_denied); return null; });
@@ -165,6 +291,7 @@ public class PairedTransferTest {
 				assertNotNull(result);
 				if (run == 0) assertEquals(app.getString(R.string.toast_receive_refuse), result);
 				assertEquals("batch " + run, run >= 2, result.isEmpty());
+				if (run < 2) Ui.get(() -> { task.discover(peer); return null; });
 				SystemClock.sleep(400);
 			}
 		} finally {

@@ -24,13 +24,11 @@ import com.lrqibazc.apkexport.model.DeviceItem;
 import com.lrqibazc.apkexport.model.FileItem;
 import com.lrqibazc.apkexport.ui.base.BaseActivity;
 import com.lrqibazc.apkexport.util.EnvironmentUtil;
-import com.lrqibazc.apkexport.util.ExportUtil;
 import com.lrqibazc.apkexport.util.ExternalInput;
 import com.lrqibazc.apkexport.util.SettingUtil;
 import com.lrqibazc.apkexport.util.ShowToast;
 import com.lrqibazc.apkexport.util.ThemeUtil;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -47,6 +45,7 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 	private FileTransferringDialog progress;
 	private NetSendTask sender;
 	private String direct;
+	private boolean findingDirect;
 	private ListAdapter adapter;
 	private final Runnable refresh = new Runnable() {
 		@Override public void run() {
@@ -70,8 +69,11 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 				sender.discover();
 			}
 		});
-		binding.activityFileSendRecyclerview.setOnItemClickListener((parent, view, index, id) ->
-				sender.send(files, adapter.list.get(index).getIp()));
+		binding.activityFileSendRecyclerview.setOnItemClickListener((parent, view, index, id) -> {
+			findingDirect = false;
+			direct = null;
+			sender.send(files, adapter.list.get(index).getIp());
+		});
 		if (this instanceof PreparedSendActivity) {
 			if (state == null) direct = getIntent().getStringExtra("deviceIp");
 			binding.activityFileSendRecyclerview.setOnItemLongClickListener((parent, view, index, id) -> {
@@ -105,40 +107,29 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 		});
 	}
 
-	private List<FileItem> readInput(Intent intent) throws IOException {
+	List<FileItem> readInput(Intent intent) throws IOException {
 		List<FileItem> input = new ArrayList<>();
-		if (this instanceof PreparedSendActivity) {
-			ArrayList<String> paths = intent.getStringArrayListExtra("files");
-			if (paths == null || paths.size() > IpMessage.MAX_FILES) throw new IOException();
-			String cache = ExportUtil.shareCache(this).getCanonicalPath() + File.separator;
-			for (String path : paths) {
-				File file = new File(path).getCanonicalFile();
-				if (!file.getPath().startsWith(cache) || !file.isFile() || !file.canRead()) throw new IOException();
-				input.add(new FileItem(file));
+		List<Uri> uris;
+		if (Intent.ACTION_SEND.equals(intent.getAction())) {
+			uris = new ArrayList<>();
+			uris.add(intent.getParcelableExtra(Intent.EXTRA_STREAM));
+		} else if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
+			uris = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+		} else throw new IOException();
+		if (uris == null || uris.size() > IpMessage.MAX_FILES) throw new IOException();
+		for (Uri uri : uris) {
+			if (!ExternalInput.readable(this, intent, uri)) throw new SecurityException();
+			String name = EnvironmentUtil.getFileNameFromContentUri(this, uri);
+			String size = EnvironmentUtil.getFileLengthFromContentUri(this, uri);
+			if (!IpMessage.validText(name) || size == null) throw new IOException();
+			long length = Long.parseLong(size);
+			try (InputStream stream = getContentResolver().openInputStream(uri)) {
+				if (stream == null || length < 0) throw new IOException();
 			}
-		} else {
-			List<Uri> uris;
-			if (Intent.ACTION_SEND.equals(intent.getAction())) {
-				uris = new ArrayList<>();
-				uris.add(intent.getParcelableExtra(Intent.EXTRA_STREAM));
-			} else if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
-				uris = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
-			} else throw new IOException();
-			if (uris == null || uris.size() > IpMessage.MAX_FILES) throw new IOException();
-			for (Uri uri : uris) {
-				if (!ExternalInput.readable(this, intent, uri)) throw new SecurityException();
-				String name = EnvironmentUtil.getFileNameFromContentUri(this, uri);
-				String size = EnvironmentUtil.getFileLengthFromContentUri(this, uri);
-				if (!IpMessage.validText(name) || size == null) throw new IOException();
-				long length = Long.parseLong(size);
-				try (InputStream stream = getContentResolver().openInputStream(uri)) {
-					if (stream == null || length < 0) throw new IOException();
-				}
-				input.add(new FileItem(getApplicationContext(), uri) {
-					@Override public String getName() { return name; }
-					@Override public long length() { return length; }
-				});
-			}
+			input.add(new FileItem(getApplicationContext(), uri) {
+				@Override public String getName() { return name; }
+				@Override public long length() { return length; }
+			});
 		}
 		if (input.isEmpty()) throw new IOException();
 		return input;
@@ -148,7 +139,17 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 		try {
 			sender = new NetSendTask(this, this);
 			devices(new ArrayList<>());
-			if (direct != null) sender.send(files, direct);
+			if (direct != null) {
+				// A remembered IP may belong to an older phone. Discover before choosing the TCP framing.
+				findingDirect = true;
+				sender.discover(direct);
+				handler.postDelayed(() -> {
+					if (!findingDirect) return;
+					findingDirect = false;
+					direct = null;
+					ShowToast.toast(this, getString(R.string.failure_timeout));
+				}, 5000);
+			}
 		} catch (IOException | SecurityException busy) {
 			binding.activityFileSendNoDeviceAtt.setVisibility(View.GONE);
 			prompt = new AlertDialog.Builder(this).setMessage(R.string.port_busy)
@@ -158,6 +159,15 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 	}
 
 	@Override public void devices(List<DeviceItem> devices) {
+		if (findingDirect) {
+			for (DeviceItem device : devices) {
+				if (direct.equals(device.getIp())) {
+					findingDirect = false;
+					sender.send(files, direct);
+					break;
+				}
+			}
+		}
 		adapter = new ListAdapter(devices);
 		binding.activityFileSendRecyclerview.setAdapter(adapter);
 		binding.activityFileSendNoDeviceAtt.setVisibility(devices.isEmpty() ? View.VISIBLE : View.GONE);
@@ -192,8 +202,10 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 	}
 
 	@Override public void finished(String error) {
+		String success = getString(R.string.toast_sending_complete);
+		if (progress != null) success = progress.completion(success);
 		clearDialogs();
-		if (error.isEmpty()) ShowToast.toast(this, getString(R.string.toast_sending_complete));
+		if (error.isEmpty()) ShowToast.toast(this, success);
 		else prompt = new AlertDialog.Builder(this).setMessage(error).setPositiveButton(android.R.string.ok, null).show();
 		if (direct != null && error.isEmpty()) finish();
 	}
@@ -206,6 +218,7 @@ public class FileSendActivity extends BaseActivity implements NetSendTask.Callba
 	}
 
 	private void release() {
+		findingDirect = false;
 		reader.shutdownNow();
 		handler.removeCallbacksAndMessages(null);
 		if (sender != null) sender.close();

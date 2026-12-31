@@ -15,6 +15,13 @@
 	<string name="receive_denied">Request declined</string>
 	<string name="port_busy">Cannot listen on this port. Close the other service or change the port and retry.</string>
 	<string name="transfer_wait">Waiting for confirmation…</string>
+	<string name="transfer_speed">%1$s/s</string>
+	<string name="transfer_size">%1$s / %2$s</string>
+	<string name="transfer_percent">%1$d%%</string>
+	<string name="transfer_remaining">About %1$s remaining</string>
+	<string name="transfer_measuring">Waiting for data…</string>
+	<string name="transfer_finishing">Finishing transfer…</string>
+	<string name="transfer_complete">%1$s · Average %2$s</string>
 	<string name="quick_target">Use this device for the rest of this launch</string>
 	<string name="quick_hint">Hold a device to reuse it for this launch.</string>
 	<string name="xml_saved">XML exported</string>

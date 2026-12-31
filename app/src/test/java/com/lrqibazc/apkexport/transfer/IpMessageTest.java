@@ -1,11 +1,16 @@
 package com.lrqibazc.apkexport.transfer;
 
+import com.lrqibazc.apkexport.model.FileItem;
+
 import org.junit.Test;
 
+import java.io.File;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -57,9 +62,63 @@ public class IpMessageTest {
 		assertFalse(new IpMessage().belongsTo(original, "phone", 6565, "phone", 6565));
 		for (String packet : new String[]{HEADER + ":6", HEADER + "device:8", HEADER + "device:6:extra",
 				HEADER + "phone:4:", HEADER + "phone:4:a\u00071:", HEADER + "phone:2:a",
-				"2:1:device:6", "1:42:device:6", HEADER + "\ndevice:1"}) {
+				"2:1:device:6", "1:time:device:6", "3:42:device:6", HEADER + "\ndevice:1"}) {
 			assertThrows(packet, IllegalArgumentException.class, () -> new IpMessage(packet));
 		}
+	}
+
+	@Test public void legacyTimestampsAndFreshReplyIdsAreScopedToTheOriginalPeerAndVersion() {
+		String wire = "1:1670000000123:旧手机:4:空.txt\u00070:测试.apk\u00073600000000";
+		IpMessage request = new IpMessage(wire);
+		assertTrue(request.isLegacy());
+		assertEquals(wire, request.toProtocolString());
+		assertEquals("1", request.reply(6, "tablet").getVersion());
+		IpMessage stop = new IpMessage("1:1670000001234:MyDevice:7:null");
+		assertTrue(stop.belongsTo(request, "phone", 6565, "phone", 6565));
+		assertFalse(stop.belongsTo(request, "other", 6565, "phone", 6565));
+		assertFalse(stop.belongsTo(request, "phone", 6566, "phone", 6565));
+		assertFalse(stop.belongsTo(new IpMessage(), "phone", 6565, "phone", 6565));
+		assertFalse(new IpMessage().belongsTo(request, "phone", 6565, "phone", 6565));
+		assertThrows(IllegalArgumentException.class, () -> new IpMessage("1:9223372036854775808:A:1"));
+		assertThrows(IllegalArgumentException.class, () -> new IpMessage("1:42:A:4:bad\u0007-1"));
+	}
+
+	@Test public void batchingRequiresAnExplicitV2AdvertisementAndMultipleFiles() {
+		FileItem item = new FileItem(new File("fixture.apk"));
+		List<FileItem> files = Arrays.asList(item, item);
+		IpMessage capable = new IpMessage(HEADER + "A:18:null");
+		assertTrue(IpMessage.request("B", files, capable).isBatch());
+		assertFalse(IpMessage.request("B", Collections.singletonList(item), capable).isBatch());
+		assertFalse(IpMessage.request("B", files, new IpMessage(HEADER + "A:2")).isBatch());
+		assertFalse(IpMessage.request("B", files, null).isBatch());
+		assertTrue(IpMessage.request("B", files, new IpMessage("1:1:A:2:null")).isLegacy());
+		assertThrows(IllegalArgumentException.class, () -> new IpMessage("1:1:A:18:null"));
+		assertThrows(IllegalArgumentException.class, () -> new IpMessage("1:1:A:19:f\u00071"));
+		assertThrows(IllegalArgumentException.class, () -> new IpMessage(HEADER + "A:19:invalid"));
+		assertThrows(IllegalArgumentException.class, () -> IpMessage.request("B", Collections.emptyList(), capable));
+	}
+
+	@Test public void speedExcludesConsentSmoothsBurstsAndDecaysWhenStalled() {
+		TransferProgress stats = new TransferProgress();
+		stats.start(30_000);
+		stats.bytes = 1024;
+		assertEquals(4096, stats.sample(30_250));
+		assertEquals(2048, stats.sample(30_500));
+		stats.bytes = 4096;
+		assertEquals(5461, stats.sample(30_750));
+		assertEquals(4096, stats.sample(31_000));
+		assertEquals(3072, stats.sample(31_250));
+		assertEquals(3072, stats.sample(31_500));
+		assertEquals(0, stats.sample(31_750));
+		assertEquals(2048, stats.average(32_000));
+		assertEquals(2, TransferProgress.secondsRemaining(1, 12, 10));
+		assertEquals(0, TransferProgress.secondsRemaining(1, 12, 0));
+		assertEquals(0, TransferProgress.secondsRemaining(12, 12, 1));
+		assertEquals("0 B", TransferProgress.size(0));
+		assertEquals(String.format("%.2f MiB", 1.5), TransferProgress.size(1536 * 1024));
+		assertTrue(TransferProgress.size(Long.MAX_VALUE).endsWith(" EiB"));
+		stats.start(40_000);
+		assertEquals(0, stats.sample(40_250));
 	}
 
 	@Test public void limitsFileCountsAndBytesWithoutParsingFormattedNumbers() {
