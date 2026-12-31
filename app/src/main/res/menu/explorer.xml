@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:id="@+id/explorer_search" android:title="@string/explorer_search"
+		android:icon="@drawable/ic_explorer_search" android:actionViewClass="android.widget.SearchView"
+		android:showAsAction="ifRoom|collapseActionView" />
+	<item android:id="@+id/explorer_new" android:title="@string/explorer_new"
+		android:icon="@drawable/ic_explorer_add" android:showAsAction="ifRoom" />
+	<item android:id="@+id/explorer_export" android:title="@string/explorer_export" />
+	<item android:id="@+id/explorer_download" android:title="@string/explorer_download" />
+	<item android:id="@+id/explorer_refresh" android:title="@string/explorer_refresh" />
+	<item android:id="@+id/explorer_hidden" android:title="@string/explorer_hidden" android:checkable="true" />
+	<item android:id="@+id/explorer_copy" android:title="@string/explorer_copy" />
+</menu>

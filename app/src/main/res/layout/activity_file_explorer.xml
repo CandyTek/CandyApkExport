@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:fitsSystemWindows="true">
+
+	<View android:id="@+id/actionBarShadows" style="@style/ActionBarShadows" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center_vertical"
+		android:paddingStart="4dp"
+		android:paddingEnd="8dp">
+
+		<ImageButton
+			android:id="@+id/explorer_home"
+			android:layout_width="48dp"
+			android:layout_height="48dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:src="@drawable/ic_explorer_home"
+			android:contentDescription="@string/explorer_home" />
+
+		<HorizontalScrollView
+			android:id="@+id/path_scroll"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:overScrollMode="never"
+			android:scrollbars="none">
+			<LinearLayout
+				android:id="@+id/breadcrumbs"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:gravity="center_vertical"
+				android:orientation="horizontal" />
+		</HorizontalScrollView>
+	</LinearLayout>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor02"
+		android:gravity="center_vertical"
+		android:paddingStart="16dp"
+		android:paddingEnd="4dp">
+		<TextView
+			android:id="@+id/directory_count"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:paddingTop="4dp"
+			android:paddingBottom="4dp"
+			android:textColor="?android:attr/textColorSecondary"
+			android:textSize="13sp" />
+		<Button
+			android:id="@+id/directory_sort"
+			style="?android:attr/borderlessButtonStyle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:minHeight="48dp"
+			android:drawableStart="@drawable/ic_explorer_sort"
+			android:drawablePadding="6dp"
+			android:textAllCaps="false"
+			android:textSize="13sp" />
+	</LinearLayout>
+
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<ListView
+			android:id="@+id/listiewApp2333"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:clipToPadding="false"
+			android:paddingBottom="8dp"
+			android:divider="?list_divider_opacity_material"
+			android:dividerHeight="0.5dp"
+			android:fastScrollEnabled="true"
+			android:saveEnabled="false" />
+
+		<ScrollView
+			android:id="@+id/empty"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:fillViewport="true"
+			android:visibility="gone">
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:padding="16dp"
+				android:gravity="center">
+				<ImageView
+					android:layout_width="64dp"
+					android:layout_height="64dp"
+					android:src="@drawable/ic_fileext_folder"
+					android:contentDescription="@null" />
+				<TextView
+					android:id="@+id/empty_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="10dp"
+					android:gravity="center"
+					android:textSize="16sp"
+					android:textColor="?android:attr/textColorSecondary" />
+				<Button
+					android:id="@+id/empty_action"
+					style="?android:attr/borderlessButtonStyle"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:minHeight="48dp"
+					android:layout_marginTop="8dp"
+					android:textAllCaps="false" />
+			</LinearLayout>
+		</ScrollView>
+
+		<ProgressBar
+			android:id="@+id/loading"
+			android:layout_width="40dp"
+			android:layout_height="40dp"
+			android:layout_gravity="center"
+			android:contentDescription="@string/explorer_loading" />
+	</FrameLayout>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="?darkModeColor"
+		android:elevation="6dp"
+		android:gravity="center_vertical"
+		android:paddingStart="16dp"
+		android:paddingEnd="12dp"
+		android:paddingTop="8dp"
+		android:paddingBottom="8dp">
+		<TextView
+			android:id="@+id/directory_space"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:gravity="center_vertical"
+			android:minHeight="24dp"
+			android:textColor="?android:attr/textColorSecondary"
+			android:textSize="13sp" />
+		<Button
+			android:id="@+id/use_folder"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:minHeight="48dp"
+			android:background="@drawable/explorer_choose"
+			android:paddingStart="18dp"
+			android:paddingEnd="18dp"
+			android:text="@string/explorer_use"
+			android:textColor="#FFFFFF"
+			android:textAllCaps="false"
+			android:visibility="gone" />
+	</LinearLayout>
+</LinearLayout>

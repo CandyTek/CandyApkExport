@@ -21,7 +21,7 @@ public final class ListTimeFormatter {
 		this.resources = resources;
 		this.file = file;
 		this.relative = relative;
-		absolute = new SimpleDateFormat(file ? "yyyy-MM-dd HH-mm" : "yyyy-MM-dd",
+		absolute = new SimpleDateFormat(file ? "yyyy-MM-dd HH:mm" : "yyyy-MM-dd",
 				resources.getConfiguration().locale);
 	}
 

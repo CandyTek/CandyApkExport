@@ -7,11 +7,14 @@ import com.lrqibazc.apkexport.common.Constants;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import java.io.File;
 
 public class SPUtil {
 	public static String getDisplayingExportPath(@NonNull Context context) {
@@ -41,6 +44,14 @@ public class SPUtil {
 
 	public static boolean allowWebUploads(Context context) {
 		return booleanValue(context, "webUploadEnabled", false);
+	}
+
+	public static File webFolder(Context context) {
+		SharedPreferences prefs = getGlobalSharedPreferences(context);
+		if (!prefs.contains("webFolder")) return Environment.getExternalStorageDirectory();
+		// A missing or invalid custom folder must never broaden the share to all storage.
+		String path = stringValue(context, "webFolder");
+		return new File(path == null ? "" : path);
 	}
 
 	public static boolean allowRangeDownloads(Context context) {
