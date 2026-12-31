@@ -26,11 +26,11 @@ python3 tools/quality.py
 
 Debug uses Android's generated key unless an existing optional debug keystore is configured. The isolated test build has a separate application ID and signs both variants with a debug key. The split fixture has its own disposable key. Keep production signing separate. The ordinary Release build is unsigned.
 
-Use an access-controlled local signing environment or a protected CI job without command tracing. Mount the keystore outside the checkout. Supply `RELEASE_STORE`, `RELEASE_ALIAS`, `RELEASE_STORE_PASSWORD` and `RELEASE_KEY_PASSWORD` via the job's secret manager or a local protected session. Keep passwords out of command arguments and shell history. The example uses the RC5 filename.
+Use an access-controlled local signing environment or a protected CI job without command tracing. Mount the keystore outside the checkout. Supply `RELEASE_STORE`, `RELEASE_ALIAS`, `RELEASE_STORE_PASSWORD` and `RELEASE_KEY_PASSWORD` via the job's secret manager or a local protected session. Keep passwords out of command arguments and shell history. The example uses the RC4 filename.
 
 ```sh
 bt="$ANDROID_HOME/build-tools/34.0.0"
-unsigned=app/build/archives/ApkToolHua-2.0-rc.5-15-release-unsigned.apk
+unsigned=app/build/archives/ApkToolHua-2.0-rc.4-14-release-unsigned.apk
 signed=build/release/CandyApkExport.apk
 mkdir -p build/release
 "$bt/zipalign" -c 4 "$unsigned" &&
@@ -49,7 +49,7 @@ Before publishing an APK, review [third-party notices](THIRD_PARTY_NOTICES.md), 
 
 ## GitHub update assets
 
-The app checks public releases of `CandyTek/CandyApkExport`. Keep the production ID, signer and universal metadata (`lite`, `universal`). Increment `versionCode` for every upgrade. Use the exact `versionName` prefixed with `v` for the release tag. For example, mark `v2.0-rc.5` as a pre-release and use `v2.0` for a later stable release with a higher version code.
+The app checks public releases of `CandyTek/CandyApkExport`. Keep the production ID, signer and universal metadata (`lite`, `universal`). Increment `versionCode` for every upgrade. Use the exact `versionName` prefixed with `v` for the release tag. For example, mark `v2.0-rc.4` as a pre-release and use `v2.0` for a later stable release with a higher version code.
 
 After signing and checking the certificate against a trusted previous build, run the following command locally.
 
