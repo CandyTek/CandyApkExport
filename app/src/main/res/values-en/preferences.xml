@@ -72,7 +72,7 @@
 	<string name="pref_web">Browser sharing</string>
 	<string name="pref_web_port">Web server port</string>
 	<string name="pref_uploads">Allow uploads</string>
-	<string name="pref_uploads_hint">Paired browsers can upload to WebShare. Each request is limited to 1 GiB.</string>
+	<string name="pref_uploads_hint">Allow uploads to the current folder in file mode. Maximum 1 GiB per request.</string>
 	<string name="pref_experimental">Experimental</string>
 	<string name="pref_ranges">Allow parallel and resumed downloads (experimental)</string>
 	<string name="pref_reset_sessions">End all browser sessions</string>
@@ -159,4 +159,15 @@
 	<string name="update_preview_summary">Check both stable and pre-release versions. Pre-releases may be unstable.</string>
 	<string name="update_fallback">Fallback index</string>
 	<string name="update_fallback_summary">If the GitHub API is unavailable, try updates.json from the latest stable release.</string>
+	<string name="pref_web_code">Use a one-time code</string>
+	<string name="pref_web_code_on">Scan to sign in. Codes change after one use or 5 minutes.</string>
+	<string name="pref_web_code_off">Use the access password. Without one, anyone on this network can access the share.</string>
+	<string name="pref_password">Web access password</string>
+	<string name="pref_password_set">Set. Used when one-time codes are off.</string>
+	<string name="pref_password_empty">Not set. Turning off codes allows access without signing in.</string>
+	<string name="pref_password_hint">Used when one-time codes are off. Changing the active password or folder stops sharing. Choose a unique password.</string>
+	<string name="pref_password_clear">Remove password</string>
+	<string name="pref_password_required">Enter a password</string>
+	<string name="pref_password_failed">Could not save the password. Try again.</string>
+	<string name="pref_web_folder">Shared folder for web access</string>
 </resources>

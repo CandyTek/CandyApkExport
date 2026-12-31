@@ -17,6 +17,10 @@ public class HttpRespond {
 	}
 
 	public void sendResFile(String fileName) throws IOException {
+		sendResFile(fileName, null);
+	}
+
+	void sendResFile(String fileName, String token) throws IOException {
 		if (!fileName.startsWith("/")) {
 			fileName = "/" + fileName;
 		}
@@ -28,7 +32,7 @@ public class HttpRespond {
 				return;
 			}
 			String retHead = "HTTP/1.0 200 OK \r\n" +
-					"Cache-Control: no-store\r\nX-Frame-Options: DENY\r\n" +
+					"Cache-Control: no-store\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\n" + cookie(token) +
 					"Content-Length: " + is.available() + "\r\n" +
 					"Content-Type: " + ServerUtils.getContentTypeByExpansion(ServerUtils.getExtensionByCutStr(resource)) + "; charset=UTF-8\r\n" +
 					"\r\n";
@@ -61,12 +65,20 @@ public class HttpRespond {
 		sendContent(content, null);
 	}
 
+	private static String cookie(String token) {
+		return token == null ? "" : "Set-Cookie: token=" + token + "; Path=/; HttpOnly; SameSite=Strict"
+				+ (token.isEmpty() ? "; Max-Age=0" : "") + "\r\n";
+	}
+
+	void redirectToRoot(String token) throws IOException {
+		sendStatus("303 See Other", "Location: /\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\n"
+				+ cookie(token));
+	}
+
 	void sendContent(String content, String token) throws IOException {
 		byte[] body = content.getBytes(StandardCharsets.UTF_8);
-		String cookie = token == null ? "" : "Set-Cookie: token=" + token + "; Path=/; HttpOnly; SameSite=Strict"
-				+ (token.isEmpty() ? "; Max-Age=0" : "") + "\r\n";
 		String head = "HTTP/1.0 200 OK\r\nContent-Type: application/json; charset=UTF-8\r\n"
-				+ "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n" + cookie
+				+ "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n" + cookie(token)
 				+ "Content-Length: " + body.length + "\r\n\r\n";
 		os.write(head.getBytes(StandardCharsets.UTF_8));
 		os.write(body);

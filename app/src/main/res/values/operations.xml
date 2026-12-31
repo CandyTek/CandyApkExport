@@ -66,7 +66,7 @@
 	<string name="ui_underscore_label">下划线</string>
 	<string name="ui_broadcast_again">重新广播</string>
 	<string name="ui_search_again">重新查找</string>
-	<string name="ui_scan_with_a_browser">请打开浏览器 扫一扫</string>
+	<string name="ui_scan_with_a_browser">扫码访问 · 点击地址复制链接</string>
 	<string name="ui_connect_both_devices_to_the_same_wi_fi_network_or_hotspot">注：请双方处于同一WIFI网络，或者\n开启热点让对方连接</string>
 	<string name="ui_expand_list">展开列表</string>
 	<string name="ui_dark_status_bar">使用暗色状态栏</string>
@@ -200,7 +200,6 @@
 	<string name="ui_100kb_or_more">≥100KB</string>
 	<string name="ui_1mb_or_more">≥1MB</string>
 	<string name="ui_50mb_or_more">≥50MB</string>
-	<string name="ui_download_over_wi_fi">零流量下载!!</string>
 	<string name="ui_select_range">连选</string>
 	<string name="ui_invert_selection">反选</string>
 	<string name="ui_select_all">全选</string>

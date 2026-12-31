@@ -69,7 +69,7 @@
 	<string name="ui_underscore_label">Underscore</string>
 	<string name="ui_broadcast_again">Broadcast again</string>
 	<string name="ui_search_again">Search again</string>
-	<string name="ui_scan_with_a_browser">Scan with a browser</string>
+	<string name="ui_scan_with_a_browser">Scan or tap the address to copy the link</string>
 	<string name="ui_connect_both_devices_to_the_same_wi_fi_network_or_hotspot">Connect both devices to the same Wi-Fi network or hotspot</string>
 	<string name="ui_expand_list">Expand list</string>
 	<string name="ui_dark_status_bar">Dark status bar</string>
@@ -203,7 +203,6 @@
 	<string name="ui_100kb_or_more">≥100KB</string>
 	<string name="ui_1mb_or_more">≥1MB</string>
 	<string name="ui_50mb_or_more">≥50MB</string>
-	<string name="ui_download_over_wi_fi">Download over Wi-Fi</string>
 	<string name="ui_select_range">Select range</string>
 	<string name="ui_invert_selection">Invert selection</string>
 	<string name="ui_select_all">Select all</string>

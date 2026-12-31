@@ -62,7 +62,8 @@ AndroidX Test Runner 1.5.2 和 Kotlin 标准库 1.9.20 仅用于设备测试，J
 
 ## 网页与图形资源
 
-- [网页资源](app/src/main/assets) 中的 [jQuery](https://github.com/jquery/jquery/blob/3.4.1/LICENSE.txt) 内嵌版本为 3.4.1。[Waves](https://github.com/fians/Waves)、[download.js](https://github.com/rndme/download) 和 [Showdown](https://github.com/showdownjs/showdown) 对应上游 MIT 项目。[Code Prettify](https://github.com/google/code-prettify) 对应 Apache 2.0 项目。后四者的压缩或修改副本未保留可验证的发行标签，公开前逐件与上游发行文件核对，无法匹配时从可追溯的版本重新引入并复测离线预览及下载。已去掉未使用的脚本加载器。
+- [网页分享](app/src/main/assets) 使用本地脚本和样式。RC4 已移除旧分享页使用的 jQuery 3.4.1、Waves 和 download.js。
+- 文件预览仍使用 [Showdown](https://github.com/showdownjs/showdown)（上游 MIT）与 [Code Prettify](https://github.com/google/code-prettify)（上游 Apache 2.0）。本地副本未保留可验证的发行标签，公开前逐件与上游发行文件核对，无法匹配时从可追溯的版本重新引入并复测离线预览。
 - 原 [Fontello](https://fontello.com/) 字体没有字形清单，原 [Kentaury 灯塔照片](https://backiee.com/wallpaper/lighthouse-in-the-mountains/120877) 没有再分发记录。RC4 已移除字体、图片和缩略图。网页改用系统字符，抽屉使用本项目的 [Android 矢量图](app/src/main/res/drawable/bg_drawer3.xml)。
 - 插画来源为 [unDraw](https://undraw.co/license)（Katerina Limpitsouni）。图标包括 [Icons8](https://icons8.com/)、[Google Fonts 图标](https://fonts.google.com/icons)、[Material Design Icons](https://github.com/Templarian/MaterialDesign) 和 [Iconfont](https://www.iconfont.cn/)。各商标归其权利人所有。未逐个对应到原件的图标仍须核查，尤其是 Iconfont 的作者许可。无法核对时替换为自行绘制或来源明确的图标。
 

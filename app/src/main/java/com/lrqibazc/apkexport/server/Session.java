@@ -23,16 +23,46 @@ final class Session {
 		private final SecureRandom random = new SecureRandom();
 		private final Map<String, Session> sessions = new LinkedHashMap<>();
 		private final Clock clock;
+		private final boolean useCode;
+		private final WebPassword password;
+		private int generation;
 		private String code;
 		private long expires;
 		private int failures;
 		private long retryAt = Long.MIN_VALUE;
 
 		Store(Clock clock) {
+			this(clock, true, null);
+		}
+
+		Store(Clock clock, boolean useCode, WebPassword password) {
 			this.clock = clock;
+			this.useCode = useCode;
+			this.password = useCode ? null : password;
+		}
+
+		boolean requiresPassword() {
+			return password != null;
+		}
+
+		boolean usesCode() {
+			return useCode;
+		}
+
+		synchronized void rotateCode() {
+			expires = clock.now();
+		}
+
+		boolean isPublic() {
+			return !useCode && !requiresPassword();
+		}
+
+		synchronized Session guest() {
+			return isPublic() ? create(clock.now()) : null;
 		}
 
 		synchronized String pairingCode() {
+			if (!useCode) return "";
 			long now = clock.now();
 			if (code == null || now >= expires) {
 				String previous = code;
@@ -46,18 +76,44 @@ final class Session {
 
 		synchronized Session pair(String input) {
 			long now = clock.now();
-			if (now < retryAt) {
-				return null;
-			}
+			if (!useCode || now < retryAt) return null;
 			if (!pairingCode().equals(input)) {
-				if (++failures >= 5) {
-					retryAt = now + 30_000;
-					failures = 0;
-					expires = now;
-				}
+				rejected(now);
 				return null;
 			}
 			expires = now;
+			return create(now);
+		}
+
+		Session signIn(String input) {
+			if (password == null) return null;
+			// Serialize expensive checks without blocking a download or the UI's revoke action.
+			synchronized (password) {
+				int attempt;
+				synchronized (this) {
+					if (clock.now() < retryAt) return null;
+					attempt = generation;
+				}
+				boolean correct = password.matches(input);
+				synchronized (this) {
+					if (generation != attempt) return null;
+					long now = clock.now();
+					if (correct) return create(now);
+					rejected(now);
+					return null;
+				}
+			}
+		}
+
+		private void rejected(long now) {
+			if (++failures >= 5) {
+				retryAt = now + 30_000;
+				failures = 0;
+				expires = now;
+			}
+		}
+
+		private Session create(long now) {
 			failures = 0;
 			if (sessions.size() >= MAX_SESSIONS) {
 				sessions.remove(sessions.keySet().iterator().next());
@@ -81,6 +137,7 @@ final class Session {
 		}
 
 		synchronized void clear() {
+			generation++;
 			sessions.clear();
 			expires = clock.now();
 			failures = 0;
@@ -131,6 +188,8 @@ final class Session {
 		return name != null && !name.isEmpty() && !name.equals(".") && !name.equals("..")
 				&& !name.contains("/") && !name.contains("\\") && name.indexOf('\0') < 0;
 	}
+
+	boolean isPublic() { return store.isPublic(); }
 
 	boolean isActive() {
 		return store.find(token) == this;

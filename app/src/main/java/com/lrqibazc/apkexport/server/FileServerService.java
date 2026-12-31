@@ -10,15 +10,17 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Binder;
 import android.os.Build;
 import android.os.IBinder;
 
 import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.ui.share.ApkShareActivity;
+import com.lrqibazc.apkexport.util.SPUtil;
 
 
-public class FileServerService extends Service {
+public class FileServerService extends Service implements SharedPreferences.OnSharedPreferenceChangeListener {
 	private final ExecutorService server = Executors.newSingleThreadExecutor();
 	private static volatile Session.Store activeStore;
 	private final Binder binder = new mBinder();
@@ -40,8 +42,27 @@ public class FileServerService extends Service {
 		return current != null && current.ready ? current.sessions.pairingCode() : "";
 	}
 
+	public void rotateCode() {
+		if (current != null && current.ready) current.sessions.rotateCode();
+	}
+
+	public boolean isReady() {
+		return current != null && current.ready;
+	}
+
+	public boolean isClosed() {
+		return current == null || current.closed;
+	}
+
+	public boolean requiresPassword() {
+		return current != null && current.sessions.requiresPassword();
+	}
+
 	public String getScope() {
-		return current == null ? "" : current.scope;
+		if (current == null) return "";
+		if (current.root == null) return current.scope;
+		return current.scope + "\n" + getString(SPUtil.allowWebUploads(this)
+				? R.string.share_upload_enabled : R.string.share_upload_disabled);
 	}
 
 	public int getPort() {
@@ -55,6 +76,7 @@ public class FileServerService extends Service {
 	@Override
 	public void onCreate() {
 		super.onCreate();
+		SPUtil.getGlobalSharedPreferences(this).registerOnSharedPreferenceChangeListener(this);
 		Notification.Builder builder;
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 			NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
@@ -71,6 +93,21 @@ public class FileServerService extends Service {
 				.setSmallIcon(R.drawable.ic_round_share_24)
 				.setOngoing(true)
 				.setContentIntent(PendingIntent.getActivity(this, 0, open, flags)).build();
+	}
+
+	@Override public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+		if (current == null || current.closed) return;
+		// Android writes defaults on the first visit to settings. Only stop for effective changes.
+		boolean codeChanged = "webCodeEnabled".equals(key) && SPUtil.useWebCode(this) != current.sessions.usesCode();
+		boolean folderChanged = "webFolder".equals(key) && current.root != null && !current.root.equals(SPUtil.webFolder(this));
+		boolean passwordChanged = !current.sessions.usesCode()
+				&& (WebPassword.KEY.equals(key) || "password".equals(key) || "authType".equals(key));
+		// Never leave a previous folder or weaker access policy live after a settings change.
+		if (key == null || codeChanged || folderChanged || passwordChanged) {
+			current.close();
+			stopForeground(true);
+			stopSelf();
+		}
 	}
 
 	@Override
@@ -105,6 +142,7 @@ public class FileServerService extends Service {
 
 	@Override
 	public void onDestroy() {
+		SPUtil.getGlobalSharedPreferences(this).unregisterOnSharedPreferenceChangeListener(this);
 		if (current != null) {
 			current.close();
 			activeStore = null;

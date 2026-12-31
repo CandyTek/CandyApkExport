@@ -67,9 +67,6 @@ class ApkHttpHandler extends BaseHttpHandler {
 		JSONArray files = new JSONArray();
 		JSONArray dirs = new JSONArray();
 		int count = packageNames.size();
-		if (count != 1) {
-			dirs.put("..");
-		}
 		for (int i = 0; i < count; i++) {
 			String[] splits = splitsOf(packageNames.get(i));
 			String format = splits == null || splits.length == 0 ? ".apk" : ApkBundle.EXTENSION;
@@ -79,6 +76,8 @@ class ApkHttpHandler extends BaseHttpHandler {
 		result.put("status", 0);
 		result.put("dir", dirs);
 		result.put("NeedUploadBtn", 0);
+		result.put("public", session.isPublic());
+		result.put("apps", true);
 		result.put("files", files);
 		if (count == 1) {
 			result.put("icon", iconBase64 == null ? "" : iconBase64);
@@ -94,11 +93,6 @@ class ApkHttpHandler extends BaseHttpHandler {
 		int index = packageNames.indexOf(packageName);
 		String token = index < 0 ? null : session.createDownloadToken(sourcePaths.get(index));
 		hr.sendContent(new JSONObject().put("status", token == null ? 1 : 0).put("token", token).toString());
-	}
-
-	@Override
-	protected void sendMainPage() throws IOException {
-		hr.sendResFile(packageNames.size() == 1 ? "main2.html" : "main.html");
 	}
 
 	@Override

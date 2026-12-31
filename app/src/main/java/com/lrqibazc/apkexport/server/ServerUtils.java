@@ -20,30 +20,29 @@ public class ServerUtils {
 			{".bmp", "image/bmp"},
 			{".gif", "image/gif"},
 			{".png", "image/png"},
-			{".js", "application/x-javascript"},
+			{".js", "application/javascript"},
 	};
 	private static HashMap<String, String> mimeMapKeyIsExpands = null;
 
 	public static String getLocalIpAddress() {
+		String fallback = "0";
 		try {
-			Enumeration<NetworkInterface> en = NetworkInterface
-					.getNetworkInterfaces();
-			while (en.hasMoreElements()) {
-				NetworkInterface ni = en.nextElement();
-				Enumeration<InetAddress> enIp = ni.getInetAddresses();
-				while (enIp.hasMoreElements()) {
-					InetAddress inet = enIp.nextElement();
-					if (!inet.isLoopbackAddress()
-							&& (inet instanceof Inet4Address)) {
-						return inet.getHostAddress().toString();
-					}
+			Enumeration<NetworkInterface> networks = NetworkInterface.getNetworkInterfaces();
+			while (networks != null && networks.hasMoreElements()) {
+				NetworkInterface network = networks.nextElement();
+				if (!network.isUp() || network.isLoopback() || network.isPointToPoint()) continue;
+				for (InterfaceAddress address : network.getInterfaceAddresses()) {
+					InetAddress ip = address.getAddress();
+					if (!(ip instanceof Inet4Address) || ip.isLoopbackAddress() || ip.isAnyLocalAddress()) continue;
+					// Prefer the local Wi-Fi, hotspot or Ethernet address over a cellular interface.
+					if (address.getBroadcast() != null && ip.isSiteLocalAddress()) return ip.getHostAddress();
+					if (address.getBroadcast() != null || "0".equals(fallback)) fallback = ip.getHostAddress();
 				}
 			}
-		} catch (SocketException e) {
-			return "0";
+		} catch (SocketException | SecurityException unavailable) {
+			// The share screen retries while the network changes.
 		}
-
-		return "0";
+		return fallback;
 	}
 
 	public static String getExtensionByCutStr(String fileName) {

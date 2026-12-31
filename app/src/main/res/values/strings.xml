@@ -91,24 +91,24 @@
 	<string name="activity_send_no_device_att2"><u>查看帮助？</u></string>
 
 <string name="help_send">
-请对方安装好本软件(相同版本)，并和当前设备处于同一个局域网(相同Wifi&#160;或&#160;开启热点让对方连接)，打开本软件后在左侧边栏选择“接收文件”。
+新旧版 APK 导出工具均可直传。请将两台设备连接到同一个可信局域网(相同Wifi&#160;或&#160;开启热点让对方连接)，打开本软件后在左侧边栏选择“接收文件”。
 \n\n如果对方连接的是本设备的热点，可以尝试勾选“热点模式”。
 </string>
 
 <string name="help_receive">
-请对方安装好本软件(相同版本)，并和当前设备处于同一个局域网(相同WiFi&#160;或&#160;开启热点让对方连接)，发送端选择需分享的应用后点击“直接发送”，再选择本设备即可。
+新旧版 APK 导出工具均可直传。请将两台设备连接到同一个可信局域网(相同WiFi&#160;或&#160;开启热点让对方连接)，发送端选择需分享的应用后点击“直接发送”，再选择本设备即可。
 \n\n如果本设备连接的是发送端的热点，可尝试勾选“热点模式”。
 \n\n如果发送端未检测到本设备，试试“重新广播”按钮，若处于同一个Wifi请检查路由是否有“AP隔离”。
 \n\n文件将保存至“导出路径”，重复名称文件将自动重命名保存。
-\n\n软件暂无查看安装包功能(后续添加)，通过其他文件管理器到导出路径查看接收到的文件。
-\n\n传输速度存在木桶效应：网络带宽(100Mbps/1000Mbps,&#160;&#160;2.4GHz/5GHz…)、储存读写速度(UFS/EMMC…)、CPU处理速度、手机心情…
+\n\n可从侧栏打开导出目录查看已接收的文件。
+\n\n传输速度受局域网和两端设备读写速度影响。旧版发送端可能在 10 秒后超时，请及时确认。
 </string>
-<string name="app_PrivacyPolicy">【隐私政策】\n\n接受后读取已安装应用列表，在本机缓存名称、包名和隐藏名单。拒绝存储权限仍可浏览列表。导出和接收文件需要可写目录，导出的文件在卸载后可能保留。\n\n仅在主动使用市场查询或打开市场网页时向对应站点提供包名。冻结功能调用黑阈。\n\n手动检查更新或启用启动检查时，应用通过 HTTPS 访问 GitHub，不发送已安装应用列表。确认后才下载，安装由系统提示。\n\n设备直传会在局域网广播设备名，经对端确认后传输。网页分享通过 HTTP 提供所选安装包或 WebShare 目录。两种方式均未加密，请仅在可信网络使用并在完成后关闭。</string>
+<string name="app_PrivacyPolicy">【隐私政策】\n\n接受后读取已安装应用列表，在本机缓存名称、包名和隐藏名单。拒绝存储权限仍可浏览列表。导出和接收文件需要可写目录，导出的文件在卸载后可能保留。\n\n仅在主动使用市场查询或打开市场网页时向对应站点提供包名。冻结功能调用黑阈。\n\n手动检查更新或启用启动检查时，应用通过 HTTPS 访问 GitHub，不发送已安装应用列表。确认后才下载，安装由系统提示。\n\n设备直传会在局域网广播设备名，经对端确认后传输。网页分享通过 HTTP 提供所选安装包或指定目录。文件模式默认共享主存储根目录，允许上传。一次性码默认开启，若关闭且未设置密码，局域网内任何人都可访问。两种方式均未加密，请仅在可信网络使用并在完成后关闭。</string>
 <string name="updateLog" tools:ignore="Typos">
 2.0 RC4（待发布）\n在“设置 → 关于”手动更新，或设置每天、每周自动检查。自动检查默认关闭，可跳过此版本或关闭提醒。\n
 分包应用显示多层安卓图标。首次扫描会加载完整列表及图标。优化侧栏布局，按实际 API 版本筛选。\n
 在“设置 → 自定义”中选择系统字体或导入字体。长按活动可复制名称、运行、创建快捷方式或打开应用设置。\n
-直传需要双方升级并确认接收。修复升级保留隐藏名单、批量导出重试、分包安装校验及横屏分享。图标导出重名时保留原文件，文本预览支持页面重建。\n\n
+局域网直传兼容旧版，优化批量传输和速度显示。文件浏览支持搜索、排序和路径导航。\n网页分享支持扫码自动验证。一次性码默认开启，关闭后未设置密码则允许免登录访问。共享目录默认为主存储根目录，默认允许上传，可在传输设置更改。\n修复升级保留隐藏名单、批量导出重试、分包安装校验及横屏分享。图标导出重名时保留原文件，文本预览支持页面重建。\n\n
 2.0 RC3 更新日志\n
 【增加】简单浏览文件夹\n
 【增加】网页分享添加下载此页\n
@@ -246,10 +246,10 @@
 	<string name="open_permission_tips">\n软件需要用户允许 [储存] [读取所有应用列表] 权限，不给的话，软件的主要功能将无法使用。\n\n软件不能备份应用的数据，只支持备份 APK 文件。\nʕ•ᴥ•ʔ</string>
 
 	<string name="picture" tools:ignore="ExtraTranslation">图片</string>
-	<string name="start_server">启动服务</string>
-	<string name="genqr_fail">无法生成二维码，点我重试。也可以通过访问%s访问您共享的文件。</string>
-	<string name="server_started">在同一可信网络中扫描二维码或打开 %1$s，输入本机显示的配对码。退出登录或关闭服务后，原下载链接失效。</string>
-	<string name="no_internet">您的设备似乎没有有效的ipv4连接，请连接WiFi或打开WiFi热点后点本段文字重试</string>
+	<string name="start_server">开启分享</string>
+	<string name="genqr_fail">无法生成二维码，请在浏览器中打开 %s。</string>
+	<string name="server_started">用同一可信网络下的设备扫码或打开 %1$s，按提示访问。关闭分享后，所有会话和下载链接失效。</string>
+	<string name="no_internet">暂无可用的 IPv4 地址。连接 Wi-Fi 或开启热点后，将自动更新二维码。</string>
 	<string name="dot">.</string>
 	<string name="url">链接</string>
 	<string name="activity_detail_is_debuggable">调试应用</string>
@@ -261,17 +261,17 @@
 	<string name="bundle_install_done">安装完成</string>
 	<string name="bundle_install_failed">安装失败：%1$s</string>
 	<string name="bundle_install_invalid">这个文件里没有可安装的 APK。</string>
-	<string name="share_revoke_hint">重置一次性配对码，注销所有浏览器并使下载链接失效</string>
+	<string name="share_revoke_hint">重置一次性码，注销所有浏览器并使下载链接失效</string>
 	<string name="share_revoked">已撤销网页访问权限</string>
-	<string name="share_code">配对码 %1$s</string>
-	<string name="share_notice">配对码 5 分钟内有效，每次登录后更新。会话有效期 30 分钟。HTTP 传输未加密，仅在可信网络中使用。</string>
+	<string name="share_code">一次性码 %1$s</string>
+	<string name="share_notice">HTTP 传输未加密，仅在可信的局域网中使用。</string>
 	<plurals name="share_apks">
 		<item quantity="other">仅分享选中的 %1$d 个应用</item>
 	</plurals>
-	<string name="share_folder">仅分享 %1$s</string>
+	<string name="share_folder">共享目录 %1$s</string>
 	<string name="share_stopped">分享已关闭</string>
 	<string name="share_failed">分享服务启动失败</string>
-	<string name="share_folder_failed">无法访问 WebShare 目录，请检查存储权限和导出路径</string>
+	<string name="share_folder_failed">无法访问分享目录，请检查存储权限或在传输设置中重新选择目录。</string>
 	<string name="share_selection_failed">没有可分享的应用，请重新选择</string>
 	<string name="share_running">文件分享服务运行中</string>
 	<string name="share_channel">查看当前分享</string>
@@ -282,4 +282,12 @@
 	<string name="media_refresh_starting">正在查找媒体文件…</string>
 	<string name="media_refresh_queued">已提交 %1$d 个文件供系统扫描</string>
 	<string name="media_refresh_failed">部分文件无法扫描，请检查目录和存储权限</string>
+	<string name="share_code_notice">扫码自动验证，失败时请手动输入。一次性码 5 分钟内有效，使用后自动更新。</string>
+	<string name="share_password">需要访问密码</string>
+	<string name="share_password_notice">扫码后输入分享端设置的网页访问密码。</string>
+	<string name="share_open">无需登录</string>
+	<string name="share_open_notice">同一网络中的任何人都可访问，使用后请关闭分享。</string>
+	<string name="share_upload_enabled">允许上传</string>
+	<string name="share_upload_disabled">仅可下载</string>
+	<string name="password_rejected">密码错误。连续失败 5 次后请等待 30 秒再试。</string>
 </resources>

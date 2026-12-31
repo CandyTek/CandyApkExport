@@ -85,9 +85,6 @@ public class OpenSourceLicenseActivity extends Activity {
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_github),192));
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_github),192));
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_github),192));
-		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_github),192));
-		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_github),192));
-		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_sourse_jquery),192));
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.sourse_undraw2),192));
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_source_google_font),192));
 		mapIcon.put(++index,BitmapUtil.drawableToBitmap(c.getDrawable(R.drawable.ic_source_mdicon),192));
@@ -206,9 +203,6 @@ public class OpenSourceLicenseActivity extends Activity {
 			"SmartRefreshLayout",
 			"Commons FileUpload",
 			"Commons IO",
-			"download",
-			"Waves",
-			"jQuery",
 			"unDraw",
 			"Google Fonts",
 			"Material Design Icons",
@@ -228,9 +222,6 @@ public class OpenSourceLicenseActivity extends Activity {
 			"开源项目scwang90/SmartRefreshLayout",
 			"开源项目apache/commons-fileupload",
 			"开源项目apache/commons-io",
-			"开源项目rndme/download",
-			"开源项目fians/Waves",
-			"开源项目jQuery",
 			"部分插画来源于 unDraw",
 			"多数交互图标来源于 Google Fonts",
 			"多数交互图标来源于 Templarian/MaterialDesign",
@@ -251,9 +242,6 @@ public class OpenSourceLicenseActivity extends Activity {
 			"https://github.com/scwang90/SmartRefreshLayout",
 			"https://github.com/apache/commons-fileupload",
 			"https://github.com/apache/commons-io",
-			"https://github.com/rndme/download",
-			"https://github.com/fians/Waves",
-			"https://jquery.com/",
 			"https://undraw.co/illustrations",
 			"https://fonts.google.com",
 			"https://github.com/Templarian/MaterialDesign",
@@ -379,33 +367,6 @@ public class OpenSourceLicenseActivity extends Activity {
 	"This product includes software developed at\n" +
 	"The Apache Software Foundation (https://www.apache.org/).\n\nhttps://github.com/apache/commons-io/blob/master/NOTICE.txt",
 	//██ Commons IO
-	"MIT License\n\nCopyright (c) 2016 dandavis\n" +
-	"\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without" +
-	" restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to " +
-	"whom the Software is furnished to do so, subject to the following conditions:\n" +
-	"\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n" +
-	"\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE " +
-	"AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE," +
-	" ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nhttps://github.com/rndme/download/blob/master/LICENSE.md",
-	//██ download
-	"The MIT License (MIT)\n\nCopyright (c) 2014-2018 Alfiana E. Sibuea\n\n" +
-	"Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction" +
-	", including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is " +
-	"furnished to do so, subject to the following conditions:\n" +
-	"\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n" +
-	"\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND " +
-	"NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT " +
-	"OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nhttps://github.com/fians/Waves/blob/master/LICENSE",
-	//██ Waves
-	"MIT License\n\nCopyright (c) JS Foundation and other contributors\n" +
-	"\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without" +
-	" restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to " +
-	"whom the Software is furnished to do so, subject to the following conditions:\n" +
-	"\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n" +
-	"\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE " +
-	"AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE," +
-	" ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nhttps://jquery.org/license",
-	//██ jQuery
 	"unDraw License\n\n" +
 	"Copyright 2022 Katerina Limpitsouni\n" +
 	"All images, assets and vectors published on unDraw can be used for free. You can use them for noncommercial and commercial purposes. You do not need to ask permission from or provide " +

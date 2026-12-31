@@ -6,6 +6,7 @@ import android.os.SystemClock;
 import android.content.Context;
 
 import com.lrqibazc.apkexport.R;
+import com.lrqibazc.apkexport.util.FileMgr;
 import com.lrqibazc.apkexport.util.SPUtil;
 
 import java.io.Closeable;
@@ -31,7 +32,7 @@ final class WebShare implements Runnable {
 	private static final ExecutorService CLIENTS = new ThreadPoolExecutor(
 			0, 32, 60, TimeUnit.SECONDS, new SynchronousQueue<>());
 	private final Context context;
-	final Session.Store sessions = new Session.Store(SystemClock::elapsedRealtime);
+	final Session.Store sessions;
 	final Set<Socket> clients = Collections.synchronizedSet(new HashSet<>());
 	final Intent selection;
 	final ArrayList<String> packages;
@@ -49,24 +50,20 @@ final class WebShare implements Runnable {
 
 	WebShare(Context context, Intent intent) {
 		this.context = context;
+		sessions = new Session.Store(SystemClock::elapsedRealtime, SPUtil.useWebCode(context), WebPassword.read(context));
 		selection = intent;
 		packages = intent.getStringArrayListExtra("list1");
 		labels = intent.getStringArrayListExtra("list2");
 		paths = intent.getStringArrayListExtra("list3");
 		icon = intent.getStringExtra("base64");
-		root = intent.getIntExtra("fileType", 0) == 0
-				? new File(Environment.getExternalStorageDirectory() + SPUtil.exportFolder(context), "WebShare")
-				: null;
+		root = intent.getIntExtra("fileType", 0) == 0 ? SPUtil.webFolder(context) : null;
 	}
 
 	@Override
 	public void run() {
 		try {
 			if (root != null) {
-				File storage = Environment.getExternalStorageDirectory().getCanonicalFile();
-				if (!root.getCanonicalPath().startsWith(storage.getPath() + File.separator)
-						|| !root.getCanonicalFile().equals(new File(root.getParentFile().getCanonicalFile(), "WebShare"))
-						|| (!root.isDirectory() && !root.mkdirs()) || !root.canRead()) {
+				if (!FileMgr.readableDirectory(Environment.getExternalStorageDirectory(), root)) {
 					throw new IOException(context.getString(R.string.share_folder_failed));
 				}
 				scope = context.getString(R.string.share_folder, root.getPath());

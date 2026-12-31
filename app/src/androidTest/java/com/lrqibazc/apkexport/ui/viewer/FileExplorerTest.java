@@ -3,13 +3,19 @@ package com.lrqibazc.apkexport.ui.viewer;
 import android.app.Instrumentation;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.preference.Preference;
+import android.preference.SwitchPreference;
 import android.widget.ListView;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.testing.Ui;
+import com.lrqibazc.apkexport.ui.settings.SettingActivity;
+import com.lrqibazc.apkexport.ui.settings.WebShareSettings;
 import com.lrqibazc.apkexport.util.FileUtil;
+import com.lrqibazc.apkexport.util.SPUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
 
 import org.junit.Assume;
@@ -57,6 +63,64 @@ public class FileExplorerTest {
 		} finally {
 			if (activity != null) Ui.finish(activity);
 			Ui.get(() -> { SettingUtil.bkAllPath = old; return null; });
+			FileUtil.deleteFolder(parent);
+		}
+	}
+
+	@Test public void sharingSettingsOnlySaveAnExplicitlyChosenDirectory() throws Exception {
+		Assume.assumeTrue(app.getPackageName().endsWith(".p2test"));
+		SharedPreferences prefs = SPUtil.getGlobalSharedPreferences(app);
+		String previous = prefs.getString("webFolder", null);
+		String export = prefs.getString("User_MainFolder", null);
+		File parent = new File(app.getExternalFilesDir(null), "picker-" + System.nanoTime());
+		File sub = new File(parent, "分享");
+		assertTrue(sub.mkdirs());
+		assertTrue(new File(parent, "not-a-folder.txt").createNewFile());
+		assertTrue(new File(parent, ".hidden").mkdir());
+		prefs.edit().putString("webFolder", parent.getPath()).commit();
+		SettingActivity settings = Ui.launch(SettingActivity.class, new Intent().putExtra("childPosition", 3));
+		Instrumentation.ActivityMonitor monitor = runner.addMonitor(FileExplorerActivity.class.getName(), null, false);
+		FileExplorerActivity page = null;
+		try {
+			WebShareSettings fragment = Ui.get(() -> (WebShareSettings) settings.getFragmentManager()
+					.findFragmentById(R.id.root_fragment_layout));
+			Ui.get(() -> {
+				assertEquals(SPUtil.useWebCode(app), ((SwitchPreference) fragment.findPreference("webCodeEnabled")).isChecked());
+				assertEquals(SPUtil.allowWebUploads(app), ((SwitchPreference) fragment.findPreference("webUploadEnabled")).isChecked());
+				Preference folder = fragment.findPreference("webFolder");
+				assertEquals(parent.getPath(), folder.getSummary());
+				assertTrue(folder.getOnPreferenceClickListener().onPreferenceClick(folder));
+				return null;
+			});
+			page = (FileExplorerActivity) monitor.waitForActivityWithTimeout(8000);
+			assertNotNull(page);
+			FileExplorerActivity picker = page;
+			Ui.await("directory rows", () -> {
+				ListView list = picker.findViewById(R.id.listiewApp2333);
+				return list != null && list.getCount() == 1 && list.getChildCount() == 1;
+			});
+			ListView list = Ui.get(() -> picker.findViewById(R.id.listiewApp2333));
+			Ui.get(() -> {
+				assertEquals(sub, list.getItemAtPosition(0));
+				list.performItemClick(list.getChildAt(0), 0, 0);
+				return null;
+			});
+			Ui.await("no subfolders", () -> list.getCount() == 0 && picker.findViewById(R.id.use_folder).isEnabled());
+			assertEquals(parent, SPUtil.webFolder(app));
+			page = Ui.recreate(page, FileExplorerActivity.class);
+			FileExplorerActivity restored = page;
+			Ui.await("restored leaf", () -> restored.findViewById(R.id.use_folder).isEnabled()
+					&& ((ListView) restored.findViewById(R.id.listiewApp2333)).getCount() == 0);
+			assertEquals(parent, SPUtil.webFolder(app));
+			Ui.get(() -> restored.findViewById(R.id.use_folder).performClick());
+			Ui.await("folder result", () -> settings.hasWindowFocus() && sub.equals(SPUtil.webFolder(app)));
+			assertEquals(sub.getPath(), Ui.get(() -> fragment.findPreference("webFolder").getSummary()));
+			assertEquals(export, prefs.getString("User_MainFolder", null));
+		} finally {
+			runner.removeMonitor(monitor);
+			if (page != null && !page.isDestroyed()) Ui.finish(page);
+			Ui.finish(settings);
+			prefs.edit().putString("webFolder", previous).commit();
 			FileUtil.deleteFolder(parent);
 		}
 	}

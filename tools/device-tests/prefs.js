@@ -7,9 +7,11 @@ if (!/^\/Download\/ApkToolHua-test\.[a-zA-Z0-9]{10}\/[\w-]+$/.test(folder)
 }
 let xml = fs.readFileSync(input, 'utf8').replace(/<map\s*\/>/, '<map></map>');
 if (!xml.includes('</map>')) throw new Error('Invalid preferences');
-xml = xml.replace(/<string name="(?:User_MainFolder|serverPort|font_apk)">[^<]*<\/string>/g, '')
-	.replace(/<boolean name="(?:multiThread|allowUpload|webUploadEnabled)"[^>]*>/g, '');
+xml = xml.replace(/<string name="(?:User_MainFolder|webFolder|serverPort|font_apk)">[^<]*<\/string>/g, '')
+	.replace(/<boolean name="(?:multiThread|allowUpload|webUploadEnabled|webCodeEnabled)"[^>]*>/g, '');
 const values = [
+	'<string name="webFolder">/storage/emulated/0' + folder + '/WebShare</string>',
+	'<boolean name="webCodeEnabled" value="true" />',
 	'<string name="User_MainFolder">' + folder + '</string>',
 	'<string name="serverPort">' + port + '</string>',
 	'<string name="font_apk">?P-?C</string>',

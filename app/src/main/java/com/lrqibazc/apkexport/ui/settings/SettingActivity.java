@@ -60,7 +60,6 @@ import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.util.FileUriUtil;
 import com.lrqibazc.apkexport.util.SettingUtil;
 import com.lrqibazc.apkexport.common.Global;
-import com.lrqibazc.apkexport.server.FileServerService;
 import com.lrqibazc.apkexport.util.ShowToast;
 import com.lrqibazc.apkexport.view.pref.MyEditPreference;
 import com.lrqibazc.apkexport.view.pref.MySwitchPreference;
@@ -111,7 +110,7 @@ public class SettingActivity extends Activity {
 				strTitle = getString(R.string.pref_appearance);
 				break;
 			case 3:
-				childFragment = new SettingChildQrcode();
+				childFragment = new WebShareSettings();
 				strTitle = getString(R.string.pref_transfer);
 				break;
 			case 4:
@@ -212,19 +211,6 @@ public class SettingActivity extends Activity {
 		public void onCreate(Bundle savedInstanceState) {
 			super.onCreate(savedInstanceState);
 			addPreferencesFromResource(R.xml.pref_fast);//加载xml文件
-		}
-	}
-
-	public static class SettingChildQrcode extends PreferenceFragment {
-		@Override
-		public void onCreate(Bundle savedInstanceState) {
-			super.onCreate(savedInstanceState);
-			addPreferencesFromResource(R.xml.pref_share);
-			findPreference("cleanv").setOnPreferenceClickListener(preference -> {
-				FileServerService.revokeAccess();
-				ShowToast.toast(getActivity(), getString(R.string.share_revoked));
-				return true;
-			});
 		}
 	}
 

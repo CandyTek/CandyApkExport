@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:gravity="center_horizontal"
+	android:orientation="vertical">
+	<ProgressBar
+		android:id="@+id/progressBar"
+		style="@android:style/Widget.Material.ProgressBar.Horizontal"
+		android:layout_width="match_parent"
+		android:layout_height="4dp"
+		android:indeterminate="true"
+		android:indeterminateDrawable="@drawable/progress_indeterminate_horizontal_material"
+		android:indeterminateTint="#FFFFFF"
+		android:visibility="invisible" />
+	<android.widget.Switch
+		android:id="@+id/fragment_status_switch"
+		android:layout_width="wrap_content"
+		android:layout_height="@dimen/touch_target"
+		android:layout_gravity="end"
+		android:switchPadding="8dp"
+		android:theme="@android:style/ThemeOverlay.Material.Dark"
+		android:text="@string/start_server"
+		android:textColor="#FFFFFF" />
+	<TextView
+		android:id="@+id/fragment_main_ip_textview"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center"
+		android:paddingBottom="12dp"
+		android:textSize="25sp"
+		android:textStyle="bold"
+		android:text="@string/share_stopped"
+		android:textColor="#FFFFFF" />
+	<ImageView
+		android:id="@+id/share_illustration"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:maxHeight="180dp"
+		android:layout_marginTop="12dp"
+		android:adjustViewBounds="true"
+		android:scaleType="fitCenter"
+		android:contentDescription="@null"
+		android:src="@drawable/ic_undraw_all"
+		android:visibility="gone" />
+</LinearLayout>

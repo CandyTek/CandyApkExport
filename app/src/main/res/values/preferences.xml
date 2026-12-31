@@ -72,7 +72,7 @@
 	<string name="pref_web">文件传输 网页端</string>
 	<string name="pref_web_port">分享服务器 端口号</string>
 	<string name="pref_uploads">允许上传</string>
-	<string name="pref_uploads_hint">仅允许已配对的浏览器上传到 WebShare 目录，单个请求最大 1 GiB</string>
+	<string name="pref_uploads_hint">允许浏览器向当前目录上传文件，单个请求最大 1 GiB。仅在文件模式生效</string>
 	<string name="pref_experimental">可能不稳定</string>
 	<string name="pref_ranges">启用对多线程和断点续传的支持(实验性)</string>
 	<string name="pref_reset_sessions">重置所有客户端会话</string>
@@ -160,4 +160,15 @@
 	<string name="update_preview_summary">同时检查正式版和测试版。测试版可能不稳定。</string>
 	<string name="update_fallback">使用备用清单</string>
 	<string name="update_fallback_summary">GitHub API 不可用时，尝试读取最新正式版附带的 updates.json。</string>
+	<string name="pref_web_code">使用一次性码</string>
+	<string name="pref_web_code_on">扫码即可验证。每次使用或 5 分钟后换码</string>
+	<string name="pref_web_code_off">使用访问密码。若未设置密码，局域网内任何人都可访问</string>
+	<string name="pref_password">网页访问密码</string>
+	<string name="pref_password_set">已设置，关闭一次性码后生效</string>
+	<string name="pref_password_empty">未设置。关闭一次性码后将允许免登录访问</string>
+	<string name="pref_password_hint">关闭一次性码后使用此密码。更改正在使用的密码或目录会停止分享。请勿重复使用其他账号的密码。</string>
+	<string name="pref_password_clear">移除密码</string>
+	<string name="pref_password_required">请输入密码</string>
+	<string name="pref_password_failed">未能保存密码，请重试</string>
+	<string name="pref_web_folder">网页可访问目录</string>
 </resources>

@@ -18,6 +18,44 @@ public class SessionTest {
 		return store.pair(store.pairingCode());
 	}
 
+	@Test public void optionalPasswordCannotBeBypassedWithAnEmptyCodeAndGuestSessionsStaySeparate() throws Exception {
+		WebPassword password = WebPassword.encode("中文 + &%", true);
+		Session.Store protectedStore = new Session.Store(() -> now, false, password);
+		assertEquals("", protectedStore.pairingCode());
+		assertNull(protectedStore.pair(""));
+		assertNull(protectedStore.guest());
+		assertNull(protectedStore.signIn(""));
+		assertNull(protectedStore.signIn("invalid"));
+		assertNotNull(protectedStore.signIn("中文 + &%"));
+		Session.Store oneTime = new Session.Store(() -> now, true, password);
+		assertNull(oneTime.guest());
+		assertNull(oneTime.signIn("中文 + &%"));
+		String first = oneTime.pairingCode();
+		oneTime.rotateCode();
+		assertNull(oneTime.pair(first));
+		assertNotNull(oneTime.pair(oneTime.pairingCode()));
+		Session.Store open = new Session.Store(() -> now, false, null);
+		assertEquals("", open.pairingCode());
+		assertNull(open.pair(""));
+		Session a = open.guest();
+		Session b = open.guest();
+		assertNotEquals(a.getToken(), b.getToken());
+		a.enterDir("test");
+		assertEquals("/", b.getPath());
+		assertNull(b.getRealPath(a.createDownloadToken("a.txt")));
+		open.clear();
+		assertFalse(a.isActive());
+		assertFalse(b.isActive());
+	}
+
+	@Test public void passwordAttemptsAreThrottledOnOlderDevicesToo() throws Exception {
+		Session.Store guarded = new Session.Store(() -> now, false, WebPassword.encode("test", false));
+		for (int i = 0; i < 5; i++) assertNull(guarded.signIn(""));
+		assertNull(guarded.signIn("test"));
+		now = 30_000;
+		assertNotNull(guarded.signIn("test"));
+	}
+
 	@Test public void onlyOneBrowserCanRedeemTheSameCodeConcurrently() throws Exception {
 		ExecutorService pool = Executors.newFixedThreadPool(2);
 		CountDownLatch ready = new CountDownLatch(2);

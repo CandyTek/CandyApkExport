@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:gravity="center_horizontal">
+	<TextView
+		android:id="@+id/share_scope"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center"
+		android:lineSpacingExtra="3dp"
+		android:paddingTop="14dp"
+		android:paddingBottom="8dp"
+		android:textSize="15sp"
+		android:textColor="#FFFFFF" />
+	<TextView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center"
+		android:paddingTop="6dp"
+		android:text="@string/share_notice"
+		android:textSize="13sp"
+		android:textColor="#EFE8FF" />
+</LinearLayout>

@@ -29,7 +29,7 @@ import java.util.List;
  * Subclasses provide what differs between sharing files and sharing APKs.
  */
 abstract class BaseHttpHandler implements Runnable {
-	private static final int BUFSIZE = 8192;
+	private static final int BUFSIZE = 128 * 1024;
 	private static final int SOCKET_TIMEOUT_MS = 60_000;
 
 	protected final Context ctx;
@@ -57,9 +57,6 @@ abstract class BaseHttpHandler implements Runnable {
 	protected abstract void handleGetFiles(String requestedDir) throws Exception;
 
 	protected abstract void handleCreateDownloadLink(String requestedName) throws Exception;
-
-	/** Sends the main page to a signed-in client. */
-	protected abstract void sendMainPage() throws IOException;
 
 	protected abstract void handleUpload() throws Exception;
 
@@ -99,12 +96,18 @@ abstract class BaseHttpHandler implements Runnable {
 	private void routeGet(String path) throws Exception {
 		if (path.startsWith("/res/")) {
 			hr.sendResFile(path);
-		} else if (path.equals("/")) {
-			if (session == null) {
-				hr.sendResFile("login.html");
-			} else {
-				sendMainPage();
+		} else if (path.equals("/") || path.startsWith("/?code=")) {
+			if (!path.equals("/")) {
+				// Redeem once and remove the credential before loading the file list or any resources.
+				if (session == null && path.matches("/\\?code=[0-9]{8}")) session = store.pair(path.substring(7));
+				if (session != null) {
+					hr.redirectToRoot(session.getToken());
+					return;
+				}
 			}
+			if (session == null) session = store.guest();
+			if (session != null) hr.sendResFile("main.html", session.getToken());
+			else hr.sendResFile(store.requiresPassword() ? "password.html" : "login.html");
 		} else if (session == null) {
 			hr.sendStatus("401 Unauthorized", "");
 		} else {
@@ -130,17 +133,27 @@ abstract class BaseHttpHandler implements Runnable {
 
 	private void routePost(String path) throws Exception {
 		if (path.equals("/dologin")) {
-			if (postLength > 64) {
+			if (postLength > (store.requiresPassword() ? 2048 : 64)) {
 				hr.sendStatus("413 Payload Too Large", "");
 				return;
 			}
 			byte[] data = new byte[postLength];
 			sis.readFully(data);
 			String body = new String(data, StandardCharsets.UTF_8);
-			Session paired = body.startsWith("code=") ? store.pair(body.substring(5)) : null;
+			Session paired = null;
+			if (body.startsWith("code=")) paired = store.pair(body.substring(5));
+			else if (body.startsWith("password=") && store.requiresPassword()) {
+				try {
+					paired = store.signIn(URLDecoder.decode(body.substring(9), "UTF-8"));
+				} catch (IllegalArgumentException malformed) {
+					hr.sendStatus("400 Bad Request", "");
+					return;
+				}
+			}
 			if (paired == null) {
 				hr.sendContent(new JSONObject().put("status", 1)
-						.put("message", ctx.getString(R.string.pairing_rejected)).toString());
+						.put("message", ctx.getString(store.requiresPassword()
+								? R.string.password_rejected : R.string.pairing_rejected)).toString());
 			} else {
 				hr.sendContent("{\"status\":0}", paired.getToken());
 			}

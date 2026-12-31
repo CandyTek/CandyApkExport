@@ -43,7 +43,13 @@ public class SPUtil {
 	}
 
 	public static boolean allowWebUploads(Context context) {
+		SharedPreferences prefs = getGlobalSharedPreferences(context);
+		if (!prefs.contains("webUploadEnabled")) return booleanValue(context, "allowUpload", true);
 		return booleanValue(context, "webUploadEnabled", false);
+	}
+
+	public static boolean useWebCode(Context context) {
+		return booleanValue(context, "webCodeEnabled", true);
 	}
 
 	public static File webFolder(Context context) {

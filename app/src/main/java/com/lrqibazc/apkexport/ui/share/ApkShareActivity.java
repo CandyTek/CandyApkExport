@@ -12,10 +12,12 @@ import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.ServiceConnection;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.DisplayMetrics;
 import android.os.IBinder;
 import android.os.Looper;
 import android.view.Menu;
@@ -30,7 +32,7 @@ import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.databinding.ActivityQrcodetestBinding;
 import com.lrqibazc.apkexport.util.ShowToast;
 
-import java.util.Hashtable;
+import java.util.Collections;
 
 public class ApkShareActivity extends BaseActivity {
 	private final Handler mHandler = new Handler(Looper.getMainLooper());
@@ -40,7 +42,10 @@ public class ApkShareActivity extends BaseActivity {
 	private boolean bound;
 	private FileServerService server;
 	private String mStrHelpDialogMsg = "";
-	private String mNowUrl = "about:blank";
+	private String mNowUrl;
+	private String displayedIp;
+	private String displayedCode;
+	private String displayedScope;
 
 	private final MyConnection conn = new MyConnection();
 	private ActivityQrcodetestBinding binding;
@@ -51,36 +56,50 @@ public class ApkShareActivity extends BaseActivity {
 		binding = ActivityQrcodetestBinding.inflate(getLayoutInflater());
 		setContentView(binding.getRoot());
 
-		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-			binding.ivQrcodeSharingHugeIllustrations.setVisibility(View.GONE);
-			binding.spaceLessAndroidM.setVisibility(View.VISIBLE);
-		}
+		DisplayMetrics metrics = getResources().getDisplayMetrics();
+		boolean landscape = metrics.widthPixels > metrics.heightPixels;
+		int max = Math.round(metrics.density * (landscape ? 520 : 232));
+		int available = metrics.heightPixels - Math.round(metrics.density * (landscape ? 226 : 462));
+		int size = Math.min(max, Math.max(Math.round(144 * metrics.density), available));
+		binding.shareCard.qrcodeImgbtn1.getLayoutParams().height = size;
+		android.widget.Switch toggle = binding.shareControls.fragmentStatusSwitch;
+		int[][] states = {{android.R.attr.state_checked}, {}};
+		if (toggle.getThumbDrawable() != null) toggle.getThumbDrawable().mutate().setTintList(
+				new ColorStateList(states, new int[]{0xffffffff, 0xffc3b4e3}));
+		if (toggle.getTrackDrawable() != null) toggle.getTrackDrawable().mutate().setTintList(
+				new ColorStateList(states, new int[]{0xff29a389, 0xff422178}));
+		showStopped();
 
 		selection = getIntent();
 		startRequested = savedInstanceState == null && selection.getIntExtra("refresh1", 0) == 1;
 		if (Build.VERSION.SDK_INT >= 23) {
 			getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 		}
-		getWindow().getDecorView().setBackgroundColor(0xff7F01E9);
-		getWindow().setNavigationBarColor(0xff7F01E9);
+		getWindow().getDecorView().setBackgroundColor(0xff601FC5);
+		getWindow().setNavigationBarColor(0xff601FC5);
 		ThemeUtil.setActionBarHomeIndicator(this);
 
 		// 长按按钮 复制链接
-		binding.qrcodeImgbtn1.setOnLongClickListener(v -> {
+		binding.shareCard.qrcodeImgbtn1.setOnLongClickListener(v -> {
 			copyUrl();
 			return true;
 		});
 		// 点击按钮 刷新二维码
-		binding.qrcodeImgbtn1.setOnClickListener(v -> {
-			ShowToast.toast(ApkShareActivity.this,getString(R.string.share_refreshed));
-			binding.qrcodeImgbtn1.setVisibility(View.INVISIBLE);
-			if (binding.fragmentStatusSwitch.isChecked()) {
-				mHandler.postDelayed(this::refreshQR,100);
+		binding.shareCard.qrcodeImgbtn1.setOnClickListener(v -> {
+			if (server == null || !server.isReady()) return;
+			if (server.getCode().isEmpty()) {
+				copyUrl();
+				return;
 			}
+			server.rotateCode();
+			displayedCode = null;
+			renderShare();
+			ShowToast.toast(this, getString(R.string.share_refreshed));
 		});
+		binding.shareCard.shareAddress.setOnClickListener(v -> copyUrl());
 		// 开关 switch 事件
-		binding.fragmentStatusSwitch.setOnClickListener(view -> {
-			if (binding.fragmentStatusSwitch.isChecked()) {
+		binding.shareControls.fragmentStatusSwitch.setOnClickListener(view -> {
+			if (binding.shareControls.fragmentStatusSwitch.isChecked()) {
 				connect(true);
 			} else {
 				stopSharing();
@@ -107,23 +126,26 @@ public class ApkShareActivity extends BaseActivity {
 			bound = bindService(service, conn, 0);
 		}
 		if (bound) {
-			binding.progressBar.setVisibility(View.VISIBLE);
-			binding.fragmentStatusSwitch.setChecked(true);
-			binding.fragmentStatusSwitch.setEnabled(false);
+			binding.shareControls.progressBar.setVisibility(View.VISIBLE);
+			binding.shareControls.fragmentStatusSwitch.setChecked(true);
+			binding.shareControls.fragmentStatusSwitch.setEnabled(false);
 		} else {
 			showStopped();
 		}
 	}
 
 	private void showStopped() {
-		binding.progressBar.setVisibility(View.INVISIBLE);
-		binding.fragmentStatusSwitch.setChecked(false);
-		binding.fragmentStatusSwitch.setEnabled(true);
-		binding.qrcodeImgbtn1.setImageBitmap(null);
-		binding.qrcodeImgbtn1.setVisibility(View.INVISIBLE);
-		binding.fragmentMainIpTextview.setText(R.string.share_stopped);
-		binding.shareScope.setText(R.string.share_notice);
-		mNowUrl = "about:blank";
+		binding.shareControls.progressBar.setVisibility(View.INVISIBLE);
+		binding.shareControls.fragmentStatusSwitch.setChecked(false);
+		binding.shareControls.fragmentStatusSwitch.setEnabled(true);
+		binding.shareCard.qrcodeImgbtn1.setImageBitmap(null);
+		binding.shareCard.getRoot().setVisibility(View.GONE);
+		binding.shareControls.fragmentMainIpTextview.setText(R.string.share_stopped);
+		if (Build.VERSION.SDK_INT >= 23) binding.shareControls.shareIllustration.setVisibility(View.VISIBLE);
+		binding.shareDetails.shareScope.setText(R.string.ui_connect_both_devices_to_the_same_wi_fi_network_or_hotspot);
+		displayedCode = null;
+		mNowUrl = null;
+		displayedIp = null;
 		mStrHelpDialogMsg = getString(R.string.share_notice);
 	}
 
@@ -154,20 +176,46 @@ public class ApkShareActivity extends BaseActivity {
 					.setNegativeButton(android.R.string.cancel, null).show();
 			return;
 		}
-		String code = server.getCode();
-		if (code.isEmpty()) {
+		if (server.isClosed()) {
+			disconnect();
+			return;
+		}
+		if (!server.isReady()) {
 			mHandler.postDelayed(this::updateStatus, 100);
 			return;
 		}
-		binding.fragmentMainIpTextview.setText(getString(R.string.share_code, code));
-		if (!binding.fragmentStatusSwitch.isEnabled()) {
+		if (!binding.shareControls.fragmentStatusSwitch.isEnabled()) {
 			selection = server.getSelection();
-			binding.progressBar.setVisibility(View.INVISIBLE);
-			binding.fragmentStatusSwitch.setEnabled(true);
-			binding.shareScope.setText(getString(R.string.share_scope_notice, server.getScope(), getString(R.string.share_notice)));
-			refreshQR();
+			binding.shareControls.progressBar.setVisibility(View.INVISIBLE);
+			binding.shareControls.fragmentStatusSwitch.setEnabled(true);
+			displayedCode = null;
 		}
+		renderShare();
 		mHandler.postDelayed(this::updateStatus, 1000);
+	}
+
+	private void renderShare() {
+		String code = server.getCode();
+		String ip = selection.getBooleanExtra("loopbackOnly", false) ? "127.0.0.1" : ServerUtils.getLocalIpAddress();
+		String scope = server.getScope();
+		if (code.equals(displayedCode) && ip.equals(displayedIp) && scope.equals(displayedScope)) return;
+		displayedScope = scope;
+		displayedIp = ip;
+		displayedCode = code;
+		binding.shareControls.shareIllustration.setVisibility(View.GONE);
+		int notice;
+		if (!code.isEmpty()) {
+			binding.shareControls.fragmentMainIpTextview.setText(getString(R.string.share_code, code));
+			notice = R.string.share_code_notice;
+		} else if (server.requiresPassword()) {
+			binding.shareControls.fragmentMainIpTextview.setText(R.string.share_password);
+			notice = R.string.share_password_notice;
+		} else {
+			binding.shareControls.fragmentMainIpTextview.setText(R.string.share_open);
+			notice = R.string.share_open_notice;
+		}
+		binding.shareDetails.shareScope.setText(getString(R.string.share_scope_notice, scope, getString(notice)));
+		refreshQR(code, ip);
 	}
 
 	@Override
@@ -201,63 +249,50 @@ public class ApkShareActivity extends BaseActivity {
 		}
 	}
 
-	//██ 刷新二维码 ██
-	private void refreshQR() {
-		if (server != null) {
-			String ip = selection.getBooleanExtra("loopbackOnly", false) ? "127.0.0.1" : ServerUtils.getLocalIpAddress();
-			if (ip.equals("0")) {
-				ShowToast.toast(this,getString(R.string.no_internet));
-				binding.qrcodeImgbtn1.setVisibility(View.GONE);
-			} else {
-				String url = "http://" + ip + ":" + server.getPort();
-				mStrHelpDialogMsg = String.format(getString(R.string.server_started),url);
-				mNowUrl = url;
-				Hashtable<EncodeHintType,Object> hints = new Hashtable<>();
-				hints.put(EncodeHintType.CHARACTER_SET,"utf-8");
-				hints.put(EncodeHintType.MARGIN,0);  // 设置二维码的边距为0
-				//图像数据转换，使用了矩阵转换
-				try {
-					int qrcodeWidth = binding.qrcodeImgbtn1.getWidth();
-					int qrcodeHeight = binding.qrcodeImgbtn1.getHeight();
-					if (qrcodeWidth <= 0 || qrcodeHeight <= 0) {
-						qrcodeWidth = 200;
-						qrcodeHeight = 200;
-					}
-
-					BitMatrix bitMatrix = new QRCodeWriter().encode(url,BarcodeFormat.QR_CODE,qrcodeWidth,
-							qrcodeHeight,hints);
-					int[] pixels = new int[qrcodeWidth * qrcodeHeight];
-					//下面这里按照二维码的算法，逐个生成二维码的图片，
-					//两个for循环是图片横列扫描的结果
-					for (int y = 0;y < qrcodeHeight;y++) {
-						for (int x = 0;x < qrcodeWidth;x++) {
-							if (bitMatrix.get(x,y)) {
-								pixels[y * qrcodeWidth + x] = 0xff212121;
-							} else {
-								pixels[y * qrcodeWidth + x] = 0xffffffff;
-							}
-						}
-					}
-					//生成二维码图片的格式，使用ARGB_8888
-					Bitmap bitmap = Bitmap.createBitmap(qrcodeWidth,qrcodeHeight,
-							Bitmap.Config.RGB_565);
-					bitmap.setPixels(pixels,0,qrcodeWidth,0,0,qrcodeWidth,
-							qrcodeHeight);
-					binding.qrcodeImgbtn1.setImageBitmap(bitmap);
-					binding.qrcodeImgbtn1.setVisibility(View.VISIBLE);
-				}
-				catch (Exception e) {
-					ShowToast.toast(this,String.format(getString(R.string.genqr_fail),url));
-				}
-			}
-		} else {
-			binding.qrcodeImgbtn1.setVisibility(View.GONE);
+	private void refreshQR(String code, String ip) {
+		if ("0".equals(ip)) {
+			binding.shareCard.getRoot().setVisibility(View.GONE);
+			binding.shareDetails.shareScope.setText(R.string.no_internet);
+			mNowUrl = null;
+			mStrHelpDialogMsg = getString(R.string.no_internet);
+			return;
 		}
+		String address = "http://" + ip + ":" + server.getPort() + "/";
+		binding.shareCard.shareAddress.setText(address);
+		binding.shareCard.qrcodeImgbtn1.setContentDescription(getString(
+				code.isEmpty() ? R.string.ui_copy_link : R.string.qr_actions));
+		mStrHelpDialogMsg = getString(R.string.server_started, address);
+		mNowUrl = code.isEmpty() ? address : address + "?code=" + code;
+		try {
+			int size = Math.min(1024, binding.shareCard.qrcodeImgbtn1.getLayoutParams().height);
+			BitMatrix matrix = new QRCodeWriter().encode(mNowUrl, BarcodeFormat.QR_CODE, size, size,
+					Collections.singletonMap(EncodeHintType.MARGIN, 4));
+			int[] pixels = new int[size * size];
+			for (int y = 0; y < size; y++) {
+				for (int x = 0; x < size; x++) pixels[y * size + x] = matrix.get(x, y) ? 0xff18151e : 0xffffffff;
+			}
+			binding.shareCard.qrcodeImgbtn1.setImageBitmap(Bitmap.createBitmap(pixels, size, size, Bitmap.Config.RGB_565));
+			binding.shareCard.qrcodeImgbtn1.setVisibility(View.VISIBLE);
+		} catch (com.google.zxing.WriterException | IllegalArgumentException failed) {
+			binding.shareCard.qrcodeImgbtn1.setVisibility(View.GONE);
+			ShowToast.toast(this, getString(R.string.genqr_fail, address));
+		}
+		binding.shareCard.getRoot().setVisibility(View.VISIBLE);
 	}
 
 	private void copyUrl() {
-		AppUtil.copyCip(this,mNowUrl);
-		ShowToast.toast(this,getString(R.string.clipboard_value, mNowUrl));
+		// A scan on another device may have used the code since the last UI refresh.
+		if (server == null || !server.isReady()) return;
+		renderShare();
+		if (mNowUrl == null) return;
+		AppUtil.copyCip(this, mNowUrl);
+		ShowToast.toast(this, getString(R.string.snack_bar_clipboard));
+	}
+
+	@Override public boolean onPrepareOptionsMenu(Menu menu) {
+		menu.findItem(R.id.action_copy_url).setEnabled(mNowUrl != null);
+		menu.findItem(R.id.action_goto_url).setEnabled(mNowUrl != null);
+		return super.onPrepareOptionsMenu(menu);
 	}
 
 	//██ 创建菜单 ██
@@ -277,7 +312,7 @@ public class ApkShareActivity extends BaseActivity {
 		} else if (item.getItemId() == R.id.action_copy_url) {
 			copyUrl();
 		} else if (item.getItemId() == R.id.action_goto_url) {
-			AppUtil.openUri(this,mNowUrl);
+			if (mNowUrl != null) AppUtil.openUri(this, mNowUrl);
 		} else if (item.getItemId() == R.id.action_ap) {
 			EnvironmentUtil.goToApPageActivity(this);
 		}

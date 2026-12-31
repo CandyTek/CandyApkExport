@@ -34,7 +34,25 @@
 			android:summary="@string/pref_web_port"
 			/>
 		<SwitchPreference
-			android:defaultValue="false"
+			android:defaultValue="true"
+			android:key="webCodeEnabled"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_qrcode_iconfont"
+			android:title="@string/pref_web_code"
+			android:summaryOn="@string/pref_web_code_on"
+			android:summaryOff="@string/pref_web_code_off" />
+		<Preference
+			android:key="webPassword"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_web_password"
+			android:title="@string/pref_password" />
+		<Preference
+			android:key="webFolder"
+			android:layout="@layout/preference_item2"
+			android:icon="@drawable/ic_outline_folder_24"
+			android:title="@string/pref_web_folder" />
+		<SwitchPreference
+			android:defaultValue="true"
 			android:key="webUploadEnabled"
 			android:layout="@layout/preference_item2"
 			android:icon="@drawable/ic_outline_publish_24"

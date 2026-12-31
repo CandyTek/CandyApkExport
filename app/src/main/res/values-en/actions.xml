@@ -7,6 +7,7 @@
 	<string name="upload_unavailable">Uploads are disabled or the upload format is invalid.</string>
 	<string name="upload_missing">No file received.</string>
 	<string name="upload_invalid">The name is invalid or already in use, or your session has expired.</string>
+	<string name="upload_create_failed">Cannot create file. Check the name length, folder permissions and free space.</string>
 	<string name="upload_one">Upload canceled. Upload one file at a time.</string>
 	<string name="activities_unavailable">Could not load activities</string>
 	<string name="shortcut_permission">Allow this app to create shortcuts in system settings.</string>

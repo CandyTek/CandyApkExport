@@ -79,10 +79,10 @@
 	<string name="activity_send_no_device_att1">No devices found</string>
 	<string name="activity_send_no_device_att2">View help</string>
 
-	<string name="help_send">Install the same version on both devices. Connect them to the same Wi-Fi network or hotspot. On the receiving device, choose Receive files in the side menu.\n\nIf the other device joined your hotspot, try Hotspot mode.</string>
-	<string name="help_receive">Use the same app version and network on both devices. Select apps on the sending device, choose Send directly, then select this device.\n\nFor a shared hotspot, try Hotspot mode. If discovery fails, tap Broadcast again and check whether your router isolates wireless clients.\n\nReceived files go to the export folder. Duplicate filenames are renamed. Use a file manager to view them. Network speed, storage and CPU performance can limit transfer speed.</string>
-	<string name="app_PrivacyPolicy">Privacy\n\nAfter you accept, the app reads installed apps and stores names, package IDs and hidden entries locally. Browsing works without storage access. Exports and incoming files need a writable folder and may survive uninstall.\n\nStore queries and the store page send the selected package ID to the requested sites. Freezing uses Brevent.\n\nManual or opt-in launch checks contact GitHub over HTTPS without sending your app list. Downloads require confirmation. Android prompts you before installation.\n\nDirect transfer advertises the device name on the LAN and requires confirmation. HTTP sharing serves selected APKs or the WebShare folder. Both are unencrypted. Use a trusted network and stop sharing when finished.</string>
-	<string name="updateLog">2.0 RC4 (unreleased)\nCheck for updates in Settings → About or enable daily or weekly checks on launch. Automatic checks are off by default. Skip a release or disable reminders.\nThe first scan loads all apps and icons. Split apps have a small Android icon. SDK filters reflect installed API levels.\nChoose or import a list font in Settings → Customize. Long-press an activity to copy its name, launch it, create a shortcut or open app settings.\nBoth peers must upgrade for confirmed direct transfers. Preserves hidden apps on upgrade and improves batch exports, split installation and landscape sharing. Icon exports preserve existing files. Text previews reopen after rotation.\n\n2.0 RC3\nAdded folder browsing and downloads of the current page. Fixed custom filenames when sharing, stopping QR sharing, landscape QR layout, Android 5 compatibility and crashes on some Android TVs.\n\n2.0 RC2\nAdded custom share names and random themes. Improved range selection, file naming, transfers and resource extraction.\n\nPrevious versions introduced themes, app hiding, icon caching, batch export and app icons.</string>
+	<string name="help_send">Earlier versions of APK Export are supported. Connect both devices to the same trusted Wi-Fi network or hotspot. On the receiving device, choose Receive files in the side menu.\n\nIf the other device joined your hotspot, try Hotspot mode.</string>
+	<string name="help_receive">Connect both devices to the same trusted network. Older senders may time out after 10 seconds. Select apps on the sending device, choose Send directly, then select this device.\n\nFor a shared hotspot, try Hotspot mode. If discovery fails, tap Broadcast again and check whether your router isolates wireless clients.\n\nReceived files go to the export folder. Duplicate filenames are renamed. Use a file manager to view them. Network speed, storage and CPU performance can limit transfer speed.</string>
+	<string name="app_PrivacyPolicy">Privacy\n\nAfter you accept, the app reads installed apps and stores names, package IDs and hidden entries locally. Browsing works without storage access. Exports and incoming files need a writable folder and may survive uninstall.\n\nStore queries and the store page send the selected package ID to the requested sites. Freezing uses Brevent.\n\nManual or opt-in launch checks contact GitHub over HTTPS without sending your app list. Downloads require confirmation. Android prompts you before installation.\n\nDirect transfer advertises the device name on the LAN and requires confirmation. HTTP sharing serves selected APKs or a folder. File mode defaults to the shared storage root with uploads enabled. One-time codes are on by default. Turning them off without setting a password allows anyone on the network to connect. Both are unencrypted. Use a trusted network and stop sharing when finished.</string>
+	<string name="updateLog">2.0 RC4 (unreleased)\nCheck for updates in Settings → About or enable daily or weekly checks on launch. Automatic checks are off by default. Skip a release or disable reminders.\nThe first scan loads all apps and icons. Split apps have a small Android icon. SDK filters reflect installed API levels.\nChoose or import a list font in Settings → Customize. Long-press an activity to copy its name, launch it, create a shortcut or open app settings.\nOlder LAN peers are supported. Faster batch transfers show speed and time remaining. Browse folders, search or sort files.\nScan to sign in to web sharing. Without a code or password, access is open. File sharing defaults to the shared storage root with uploads enabled.\nPreserves hidden apps on upgrade and improves batch exports, split installation and landscape sharing. Icon exports preserve existing files. Text previews reopen after rotation.\n\n2.0 RC3\nAdded folder browsing and downloads of the current page. Fixed custom filenames when sharing, stopping QR sharing, landscape QR layout, Android 5 compatibility and crashes on some Android TVs.\n\n2.0 RC2\nAdded custom share names and random themes. Improved range selection, file naming, transfers and resource extraction.\n\nPrevious versions introduced themes, app hiding, icon caching, batch export and app icons.</string>
 	<string name="snack_bar_clipboard">Copied to clipboard</string>
 	<string name="hint_filename_apk">Exported APK naming rule</string>
 	<string name="zip_level_att">Compression level</string>
@@ -105,10 +105,10 @@
 	<string name="dialog_help_message">APK Exporter saves installed packages only. App data is excluded. Received files are in the export folder. Grant storage access in settings. Sizes use 1024 bytes per KB and may differ from Android file sizes.\n\nFor direct transfers and QR sharing, connect both devices to the same network or hotspot. Use Send directly and Receive files, share by QR code in a browser, or use the Android share sheet. XML previews are for reference only.\n\nFreezing requires a working Brevent installation with Stop apps enabled. Grant the Brevent permission in miscellaneous settings. On devices without a permission prompt, the original instructions specify this ADB shell command.\n\npm grant com.lrqibazc.apkexport me.piebridge.brevent.permission.BREVENT_DISABLED</string>
 	<string name="open_permission_tips">Storage and installed-app access are required for the main features. Only APK files are backed up. App data is excluded.</string>
 	<string name="picture">Image</string>
-	<string name="start_server">Start service</string>
-	<string name="genqr_fail">Cannot create QR code. Tap to retry or open %s to access shared files.</string>
-	<string name="server_started">Scan on a trusted network or open %1$s and enter the pairing code shown here. Logging out or stopping the service invalidates old links.</string>
-	<string name="no_internet">No IPv4 connection. Connect to Wi-Fi or enable a hotspot, then tap to retry.</string>
+	<string name="start_server">Enable sharing</string>
+	<string name="genqr_fail">Cannot create the QR code. Open %s in a browser.</string>
+	<string name="server_started">On a trusted network, scan the QR code or open %1$s and follow the prompts. Stopping the share invalidates all sessions and download links.</string>
+	<string name="no_internet">No IPv4 address. The QR code will update automatically when you connect to Wi-Fi or enable a hotspot.</string>
 	<string name="dot">.</string>
 	<string name="url">Link</string>
 	<string name="activity_detail_is_debuggable">Debuggable</string>
@@ -120,16 +120,16 @@
 	<string name="bundle_install_invalid">No installable APKs in this file.</string>
 	<string name="share_revoke_hint">Reset the one-time code, sign out all browsers and invalidate download links</string>
 	<string name="share_revoked">Browser access revoked</string>
-	<string name="share_code">Pairing code %1$s</string>
-	<string name="share_notice">Codes expire after 5 minutes and change after login. Sessions last 30 minutes. HTTP is unencrypted. Use trusted networks only.</string>
+	<string name="share_code">One-time code %1$s</string>
+	<string name="share_notice">HTTP traffic is unencrypted. Use only on a trusted network.</string>
 	<plurals name="share_apks">
 		<item quantity="one">Sharing only the %1$d selected app</item>
 		<item quantity="other">Sharing only the %1$d selected apps</item>
 	</plurals>
-	<string name="share_folder">Sharing only %1$s</string>
+	<string name="share_folder">Sharing %1$s</string>
 	<string name="share_stopped">Sharing stopped</string>
 	<string name="share_failed">Unable to start sharing</string>
-	<string name="share_folder_failed">Cannot access WebShare. Check storage permissions and the export folder.</string>
+	<string name="share_folder_failed">Cannot access this folder. Check storage permissions or choose a folder in transfer settings.</string>
 	<string name="share_selection_failed">Select apps to share and try again.</string>
 	<string name="share_running">File sharing is running</string>
 	<string name="share_channel">View current share</string>
@@ -140,4 +140,12 @@
 	<string name="media_refresh_starting">Looking for media files…</string>
 	<string name="media_refresh_queued">Files submitted to the media scanner — %1$d</string>
 	<string name="media_refresh_failed">Some files could not be scanned. Check the folder and storage permission.</string>
+	<string name="share_code_notice">Scan to sign in or enter the code manually. Each code is valid for 5 minutes or one use.</string>
+	<string name="share_password">Password required</string>
+	<string name="share_password_notice">Scan and enter the web access password set by the sender.</string>
+	<string name="share_open">No sign-in required</string>
+	<string name="share_open_notice">Anyone on this network can access the share. Turn it off when finished.</string>
+	<string name="share_upload_enabled">Uploads allowed</string>
+	<string name="share_upload_disabled">Downloads only</string>
+	<string name="password_rejected">Incorrect password. After 5 failed attempts, wait 30 seconds and try again.</string>
 </resources>

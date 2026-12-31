@@ -106,7 +106,7 @@ close_forward() {
 pair_browser() {
 	local code response
 	ad shell uiautomator dump "$RUN_DIR/pair.xml" >/dev/null || return 1
-	code=$(ad exec-out cat "$RUN_DIR/pair.xml" | sed -nE 's/.*text="(配对码|Pairing code) ([0-9]{8})".*/\2/p' | tr -d '\r\n')
+	code=$(ad exec-out cat "$RUN_DIR/pair.xml" | sed -nE 's/.*text="(一次性码|One-time code|配对码|Pairing code) ([0-9]{8})".*/\2/p' | tr -d '\r\n')
 	[[ "$code" =~ ^[0-9]{8}$ ]] || { echo 'No pairing code on the share screen'; return 1; }
 	response=$(printf 'code=%s' "$code" | curl -fsS -m 15 -H 'X-Requested-With: XMLHttpRequest' \
 		-c "$J" --data-binary @- "$U/dologin") || return 1

@@ -3,6 +3,7 @@ package com.lrqibazc.apkexport.server;
 import com.lrqibazc.apkexport.R;
 
 import android.content.Context;
+import com.lrqibazc.apkexport.util.FileMgr;
 import com.lrqibazc.apkexport.util.SPUtil;
 
 import androidx.documentfile.provider.DocumentFile;
@@ -13,6 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.BufferedOutputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.Socket;
@@ -20,7 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** All paths are relative to the WebShare folder captured when the service started. */
+/** All paths are relative to the folder captured when the service started. */
 class FileHttpHandler extends BaseHttpHandler {
 	private static final Pattern BOUNDARY = Pattern.compile(
 			"multipart/form-data;\\s*boundary=\"?([a-zA-Z0-9'()+_,./:=?-]{1,70})\"?", Pattern.CASE_INSENSITIVE);
@@ -30,12 +32,12 @@ class FileHttpHandler extends BaseHttpHandler {
 
 	FileHttpHandler(Socket client, Context ctx, Session.Store store, File root) throws IOException {
 		super(client, ctx, store);
-		this.root = root.getCanonicalFile();
+		this.root = root;
 	}
 
 	private File resolve(String path) throws IOException {
 		File child = new File(root, path).getCanonicalFile();
-		return child.equals(root) || child.getPath().startsWith(root.getPath() + File.separator) ? child : null;
+		return FileMgr.inside(root, child) ? child : null;
 	}
 
 	@Override
@@ -66,7 +68,8 @@ class FileHttpHandler extends BaseHttpHandler {
 			(file.getDocumentFile().isDirectory() ? dirs : files).put(file.getName());
 		}
 		hr.sendContent(new JSONObject().put("status", 0).put("dir", dirs).put("files", files)
-				.put("NeedUploadBtn", uploadAllowed() ? 1 : 0).toString());
+				.put("path", session.getPath()).put("public", session.isPublic())
+				.put("NeedUploadBtn", uploadAllowed() && folder.canWrite() ? 1 : 0).toString());
 	}
 
 	@Override
@@ -75,11 +78,6 @@ class FileHttpHandler extends BaseHttpHandler {
 		File file = Session.isChildName(name) ? resolve(path) : null;
 		String token = file != null && file.isFile() ? session.createDownloadToken(path) : null;
 		hr.sendContent(new JSONObject().put("status", token == null ? 1 : 0).put("token", token).toString());
-	}
-
-	@Override
-	protected void sendMainPage() throws IOException {
-		hr.sendResFile("main.html");
 	}
 
 	private boolean uploadAllowed() {
@@ -113,17 +111,26 @@ class FileHttpHandler extends BaseHttpHandler {
 				name = matcher.group(1);
 			}
 		}
-		File target = Session.isChildName(name) ? resolve(session.getPath() + name) : null;
-		if (target == null || !session.isActive() || !target.createNewFile()) {
+		File target = null;
+		int failure = R.string.upload_invalid;
+		try {
+			if (Session.isChildName(name) && session.isActive() && uploadAllowed()) {
+				File file = resolve(session.getPath() + name);
+				if (file != null && file.createNewFile()) target = file;
+			}
+		} catch (IOException | SecurityException unavailable) {
+			failure = R.string.upload_create_failed;
+		}
+		if (target == null) {
 			parts.discardBodyData();
 			parts.readBoundary();
-			refuseUpload(ctx.getString(R.string.upload_invalid));
+			refuseUpload(ctx.getString(failure));
 			return;
 		}
 		// Reserve the name atomically and only keep a complete single-part upload.
 		boolean complete = false;
 		try {
-			try (FileOutputStream out = new FileOutputStream(target)) {
+			try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(target), 128 * 1024)) {
 				parts.readBodyData(out);
 			}
 			complete = !parts.readBoundary() && session.isActive() && uploadAllowed();
