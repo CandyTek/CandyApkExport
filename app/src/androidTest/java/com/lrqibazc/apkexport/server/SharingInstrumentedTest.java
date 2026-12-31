@@ -26,6 +26,7 @@ import com.lrqibazc.apkexport.testing.Ui;
 import com.lrqibazc.apkexport.ui.share.ApkShareActivity;
 import com.lrqibazc.apkexport.util.AppUtil;
 import com.lrqibazc.apkexport.util.ExportUtil;
+import com.lrqibazc.apkexport.util.FileMgr;
 import com.lrqibazc.apkexport.util.FileUtil;
 import com.lrqibazc.apkexport.util.SPUtil;
 
@@ -538,7 +539,7 @@ public class SharingInstrumentedTest {
 			Runnable handler = apkMode
 					? new ApkHttpHandler(client, context, store, list("test.fixture"), list("Fixture"),
 							list(new File(root, "sample.txt").getPath()), "")
-					: new FileHttpHandler(client, context, store, root);
+					: new FileHttpHandler(client, context, store, FileMgr.resolveWithin(fixture, root));
 			new Thread(handler).start();
 			ByteArrayOutputStream response = new ByteArrayOutputStream();
 			byte[] bytes = new byte[4096];

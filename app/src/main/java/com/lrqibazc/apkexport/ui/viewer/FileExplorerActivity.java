@@ -182,6 +182,8 @@ public class FileExplorerActivity extends ImmersiveBaseActivity {
 		views.useFolder.setAlpha(enabled ? 1 : 0.45f);
 	}
 
+	File storageRoot() { return root; }
+
 	void preparing(boolean active) {
 		if (active) views.directorySpace.setText(R.string.explorer_preparing);
 		else if (listing != null && listing.readable && space != null)

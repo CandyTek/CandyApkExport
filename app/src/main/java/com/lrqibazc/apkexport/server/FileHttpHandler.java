@@ -30,9 +30,9 @@ class FileHttpHandler extends BaseHttpHandler {
 			"Content-Disposition: form-data; name=\"[^\"]+\"; filename=\"([^\"]+)\"", Pattern.CASE_INSENSITIVE);
 	private final File root;
 
-	FileHttpHandler(Socket client, Context ctx, Session.Store store, File root) throws IOException {
+	FileHttpHandler(Socket client, Context ctx, Session.Store store, File canonicalRoot) throws IOException {
 		super(client, ctx, store);
-		this.root = root;
+		this.root = canonicalRoot;
 	}
 
 	private File resolve(String path) throws IOException {

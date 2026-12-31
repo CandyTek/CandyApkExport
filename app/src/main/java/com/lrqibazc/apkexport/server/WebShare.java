@@ -40,6 +40,7 @@ final class WebShare implements Runnable {
 	final ArrayList<String> paths;
 	final String icon;
 	final File root;
+	private File servedFolder;
 	private final CountDownLatch stopped = new CountDownLatch(1);
 	private volatile ServerSocket listener;
 	volatile boolean closed;
@@ -63,7 +64,9 @@ final class WebShare implements Runnable {
 	public void run() {
 		try {
 			if (root != null) {
-				if (!FileMgr.readableDirectory(Environment.getExternalStorageDirectory(), root)) {
+				// Keep the same canonical boundary for the entire run, including later HTTP requests.
+				servedFolder = FileMgr.resolveWithin(Environment.getExternalStorageDirectory(), root);
+				if (servedFolder == null || !servedFolder.isDirectory() || !servedFolder.canRead()) {
 					throw new IOException(context.getString(R.string.share_folder_failed));
 				}
 				scope = context.getString(R.string.share_folder, root.getPath());
@@ -115,7 +118,7 @@ final class WebShare implements Runnable {
 		try {
 			if (!closed) {
 				Runnable handler = root != null
-						? new FileHttpHandler(socket, context, sessions, root)
+						? new FileHttpHandler(socket, context, sessions, servedFolder)
 						: new ApkHttpHandler(socket, context, sessions, packages, labels, paths, icon);
 				CLIENTS.execute(() -> {
 					try {

@@ -15,6 +15,7 @@ import com.lrqibazc.apkexport.util.ApkBundle;
 import com.lrqibazc.apkexport.util.AppUtil;
 import com.lrqibazc.apkexport.util.BackgroundWork;
 import com.lrqibazc.apkexport.util.ExportUtil;
+import com.lrqibazc.apkexport.util.FileMgr;
 import com.lrqibazc.apkexport.util.SettingUtil;
 
 import java.io.File;
@@ -57,10 +58,12 @@ final class ExplorerFiles {
 			return;
 		}
 		Context app = screen.getApplicationContext();
+		File root = screen.storageRoot();
 		screen.preparing(true);
 		preparing = BackgroundWork.submit(screen, () -> {
 			try {
-				if (file.isFile() && file.equals(file.getCanonicalFile())) return ExportUtil.cacheForInstaller(app, file);
+				File source = FileMgr.resolveWithin(root, file);
+				if (source != null && source.isFile()) return ExportUtil.cacheForInstaller(app, source);
 			} catch (IOException | SecurityException unavailable) {
 				// Fail closed if a path was replaced while its directory was on screen.
 			}

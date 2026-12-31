@@ -13,6 +13,19 @@ import static org.junit.Assert.*;
 public class FileMgrTest {
 	@Rule public TemporaryFolder folder = new TemporaryFolder();
 
+	@Test public void normalizesOnlyTheSystemSuppliedRootAndRejectsAliasesBelowIt() throws Exception {
+		File storage = folder.newFolder("storage");
+		File trusted = new File(storage, ".");
+		File child = new File(trusted, "share");
+		assertTrue(child.mkdir());
+		assertTrue(FileMgr.readableDirectory(trusted, trusted));
+		assertTrue(FileMgr.readableDirectory(trusted, child));
+		assertEquals(child.getCanonicalFile(), FileMgr.resolveWithin(trusted, child));
+		assertNull(FileMgr.resolveWithin(trusted, new File(child, "..")));
+		assertNull(FileMgr.resolveWithin(trusted, new File(trusted, "./share")));
+		assertNull(FileMgr.resolveWithin(trusted, new File(trusted, "../other")));
+	}
+
 	@Test public void ordersFoldersFirstAndSearchesTheSnapshotWithoutReadingAgain() throws Exception {
 		File root = folder.getRoot().getCanonicalFile();
 		File child = folder.newFolder("Icons").getCanonicalFile();

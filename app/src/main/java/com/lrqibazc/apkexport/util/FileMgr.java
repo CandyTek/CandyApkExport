@@ -43,10 +43,16 @@ public final class FileMgr {
 		return file.equals(root) || file.getPath().startsWith(root.getPath() + File.separator);
 	}
 
-	/** Reject traversal, storage aliases and links that would change the selected scope. */
+	/** Android can alias the storage root itself. Nothing below that root may change on resolution. */
+	public static File resolveWithin(File root, File file) throws IOException {
+		if (!file.isAbsolute() || !inside(root, file)) return null;
+		String relative = file.getPath().substring(root.getPath().length());
+		File resolved = file.getCanonicalFile();
+		return resolved.getPath().equals(root.getCanonicalPath() + relative) ? resolved : null;
+	}
+
 	public static boolean readableDirectory(File root, File file) throws IOException {
-		return file.isAbsolute() && inside(root, file) && file.getCanonicalFile().equals(file)
-				&& file.isDirectory() && file.canRead();
+		return resolveWithin(root, file) != null && file.isDirectory() && file.canRead();
 	}
 
 	public static FileMgr scan(File root, File directory, boolean foldersOnly, boolean hidden,
