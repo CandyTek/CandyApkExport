@@ -263,11 +263,11 @@ public class Han2Pin{
 
 	/** 词组解析,把词组转换成拼音 */
 	public static String getSelling(String chs) {
-		StringBuilder buffer = new StringBuilder();
+		StringBuilder buffer = new StringBuilder(chs.length());
 		for (int i = 0; i < chs.length(); i++) {
-			String key = chs.substring(i, i + 1);
-			String value = key.getBytes().length >= 2 ? convert(key) : key;
-			buffer.append(value);
+			char c = chs.charAt(i);
+			if (c < 128) buffer.append(c);
+			else buffer.append(convert(String.valueOf(c)));
 		}
 		return buffer.toString();
 	}

@@ -136,7 +136,7 @@ public class IconPkg {
 	}
 
 	/** Index icon pack support without allocating bitmaps for offscreen rows. */
-	String drawableName(String pkg) {
+	synchronized String drawableName(String pkg) {
 		if (!mLoaded) load();
 		if (iconPackRes == null) return null;
 		Intent launch = pm.getLaunchIntentForPackage(pkg);

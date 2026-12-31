@@ -178,6 +178,7 @@ public class ListDeviceTest {
 			}
 			assertTrue(sort.seekbar2.getWidth() > 0);
 			int target = Math.round(48 * density);
+			assertEquals(sort.filterRbAllSU.getHeight(), sort.filterCBAllTwoDir.getHeight());
 			assertTrue(folder.getLineCount() > 1);
 			assertTrue(folder.getHeight() >= target);
 			assertTrue(folder.getRight() <= sort.filterRGApkTwoDir.getWidth());

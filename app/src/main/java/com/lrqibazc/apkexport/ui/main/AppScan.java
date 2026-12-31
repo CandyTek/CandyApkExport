@@ -1,7 +1,6 @@
 package com.lrqibazc.apkexport.ui.main;
 
 import android.os.Build;
-import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 
@@ -40,7 +39,7 @@ final class AppScan {
 		host.binding.scanStatus.setText(R.string.scan_loading);
 		host.binding.scanStatus.setOnClickListener(null);
 		if (host.isOpenFirstApp) {
-			new FirstScan(id, sort).run();
+			firstScan(id, sort);
 			return;
 		}
 		host.executor.execute(() -> {
@@ -58,40 +57,21 @@ final class AppScan {
 		});
 	}
 
-	/** Start all requests on the main thread after consent, without waiting for any row to be visible. */
-	private final class FirstScan implements Runnable {
-		private final int id, sort;
-		private final long started = System.currentTimeMillis();
-		private AppListLoader loader;
-		private AppListLoader.IconRequest icons;
-
-		FirstScan(int id, int sort) {
-			this.id = id;
-			this.sort = sort;
+	/** After consent, finish every row (including offscreen icons) before publishing the list. */
+	private void firstScan(int id, int sort) {
+		long started = System.currentTimeMillis();
+		List<AppInfo> rows;
+		try {
+			AppListLoader loader = new AppListLoader(host.getApplicationContext(), host.helper,
+					SettingUtil.lastLabelUpdate());
+			rows = loader.readAll(host.isDispAppIcon ? host.iconExporter.preload(loader.packageCount()) : null);
+			AppSorter.mainListInfoSort(rows, sort);
+		} catch (RuntimeException error) {
+			failed(id, error);
+			return;
 		}
-
-		@Override public void run() {
-			if (!current(id)) return;
-			List<AppInfo> rows;
-			try {
-				if (loader == null) {
-					loader = new AppListLoader(host.getApplicationContext(), host.helper, SettingUtil.lastLabelUpdate());
-					if (host.isDispAppIcon) icons = host.iconExporter.preload(loader.packageCount());
-				}
-				// Requeue immediately to let input and drawing run even with hundreds of packages.
-				rows = loader.readUntil(SystemClock.uptimeMillis() + 12, icons);
-				if (rows == null) {
-					host.mHandler.post(this);
-					return;
-				}
-				AppSorter.mainListInfoSort(rows, sort);
-			} catch (RuntimeException error) {
-				failed(id, error);
-				return;
-			}
-			host.mIsIconLoadDone = true;
-			display(rows, started);
-		}
+		host.mIsIconLoadDone = true;
+		display(rows, started);
 	}
 
 	private void failed(int id, RuntimeException error) {
