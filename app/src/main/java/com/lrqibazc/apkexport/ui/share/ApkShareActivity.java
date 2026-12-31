@@ -24,15 +24,10 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.EncodeHintType;
 import com.google.zxing.common.BitMatrix;
-import com.google.zxing.qrcode.QRCodeWriter;
 import com.lrqibazc.apkexport.R;
 import com.lrqibazc.apkexport.databinding.ActivityQrcodetestBinding;
 import com.lrqibazc.apkexport.util.ShowToast;
-
-import java.util.Collections;
 
 public class ApkShareActivity extends BaseActivity {
 	private final Handler mHandler = new Handler(Looper.getMainLooper());
@@ -265,8 +260,7 @@ public class ApkShareActivity extends BaseActivity {
 		mNowUrl = code.isEmpty() ? address : address + "?code=" + code;
 		try {
 			int size = Math.min(1024, binding.shareCard.qrcodeImgbtn1.getLayoutParams().height);
-			BitMatrix matrix = new QRCodeWriter().encode(mNowUrl, BarcodeFormat.QR_CODE, size, size,
-					Collections.singletonMap(EncodeHintType.MARGIN, 4));
+			BitMatrix matrix = ShareQr.encode(mNowUrl, size);
 			int[] pixels = new int[size * size];
 			for (int y = 0; y < size; y++) {
 				for (int x = 0; x < size; x++) pixels[y * size + x] = matrix.get(x, y) ? 0xff18151e : 0xffffffff;
